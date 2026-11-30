@@ -688,23 +688,3 @@ table.mini .em { color: var(--accent); font-weight: 600; }
   .guide.reveal { opacity: 1; transform: none; }
 }
 
-/* ---------- ad units ---------- */
-.ad-banner-728x90 {
-  max-width: 100%;
-  overflow-x: hidden;
-  margin-block: 22px;
-  clear: both;
-}
-.ad-banner-728x90 iframe {
-  max-width: 100%;
-}
-.ad-native-wrap {
-  margin-block: 30px;
-  max-width: 100%;
-  clear: both;
-}
-#container-4eab3cb91e63a2bbedc3d618261e8cb5 {
-  width: 100%;
-  min-height: 90px;
-}
-
