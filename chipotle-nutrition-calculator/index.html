@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" data-subnav="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chipotle Nutrition Calculator | EatOutNutrition</title>
+<meta name="description" content="Build any Chipotle bowl, burrito, salad or tacos and see exact calories, protein, carbs, fat and sodium as you pick each scoop. Free, no signup, built from Chipotle's own published nutrition data.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eatoutnutrition.com/chipotle-nutrition-calculator/">
+<meta name="theme-color" content="#A6320B">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:title" content="Chipotle Nutrition Calculator">
+<meta property="og:description" content="Build any Chipotle order and see exact calories, protein, carbs, fat and sodium. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eatoutnutrition.com/chipotle-nutrition-calculator/">
+<meta property="og:site_name" content="EatOutNutrition">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://eatoutnutrition.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EatOutNutrition — Chipotle Nutrition Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chipotle Nutrition Calculator">
+<meta name="twitter:description" content="Build any Chipotle order and see exact calories, protein, carbs, fat and sodium. Free, no signup.">
+<meta name="twitter:image" content="https://eatoutnutrition.com/og-image.png">
+<meta name="twitter:image:alt" content="EatOutNutrition — Chipotle Nutrition Calculator">
+
+<!-- Icons -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="theme.css">
+<script src="../early.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-709GQK4L75"></script>
+<script src="../analytics.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EatOutNutrition — Chipotle Nutrition Calculator",
+  "url": "https://eatoutnutrition.com/chipotle-nutrition-calculator/",
+  "description": "Build any Chipotle bowl, burrito, salad or tacos and see exact calories, protein, carbs, fat and sodium as you pick each scoop. Free, no signup.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "EatOutNutrition", "url": "https://eatoutnutrition.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's the healthiest thing to order at Chipotle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A chicken or sofritas bowl with fajita veggies, black beans, tomatillo-green salsa and no rice, cheese or sour cream lands around 400–450 calories with 30g+ of protein. Skip the tortilla to keep carbs down, and use salsa instead of dressing or sour cream for flavor at almost no calorie cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories are in a Chipotle burrito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chipotle's own range is 740–1,210 calories, and that's before double protein or extra guac. The flour tortilla alone is 320 calories — about as much as the rice and beans combined — which is why the same fillings in a bowl instead of a burrito can save 300+ calories. Build your exact order in the calculator above for the precise number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories does double protein add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A second 4oz scoop adds exactly what the first one costs: 150 calories for steak or sofritas, 170 for barbacoa, 180 for chicken, up to 210 for carnitas. It's a straight doubling — Chipotle doesn't reduce the second scoop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Chipotle guacamole unhealthy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A regular 4oz scoop is 230 calories and 22g of fat, almost all of it unsaturated fat from avocado — nutritionally closer to olive oil than to a typical high-calorie topping. It's calorie-dense, not 'unhealthy' in the saturated-fat or sodium sense; queso, at 120–240 calories with 6–12g of saturated fat, is the topping that actually moves your saturated fat number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the lowest-calorie bowl you can order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sofritas or chicken, fajita veggies, a light salsa, no rice, no beans, no cheese or sour cream gets you under 400 calories. Add black beans for fiber and you're still under 550. The calculator's sodium flag will warn you if a build crosses 1,725mg (75% of the daily value)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are these numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every figure is Chipotle's own published per-ingredient nutrition data, summed exactly the way this page describes. Because every order is hand-scooped, your actual bowl will vary by however generous the person behind the counter is with the scoop — treat this as a close estimate, not a laboratory measurement."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#builder">Skip to the calculator</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">EatOut<em>Nutrition</em></span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="../jersey-mikes-nutrition-calculator/">Jersey Mike's</a>
+      <a href="#top">Chipotle</a>
+      <a href="../five-guys-nutrition-calculator/">Five Guys</a>
+      <a href="../faq/">Calorie FAQ</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="On this page">
+  <div class="wrap subnav-inner">
+    <a href="#builder">Calculator</a>
+    <a href="#sidesdrinks">Sides &amp; drinks</a>
+    <a href="#guides">Guides</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="kicker">Chipotle Mexican Grill</p>
+      <h1>Chipotle Nutrition Calculator</h1>
+      <p class="lede">Pick your format, then scoop by scoop — protein, rice, beans, salsa, guac — and watch calories, protein, carbs and sodium update live. Chipotle's own published range for a burrito is <strong>740&ndash;1,210 calories</strong>; a bowl is <strong>420&ndash;910</strong>. Here's exactly where your build falls.</p>
+      <ul class="hero-facts">
+        <li><b id="stat-formats">&mdash;</b><span>formats</span></li>
+        <li><b id="stat-ing">&mdash;</b><span>ingredients tracked</span></li>
+        <li><b id="stat-drinks">&mdash;</b><span>drinks listed</span></li>
+        <li><b>Free</b><span>no signup</span></li>
+      </ul>
+    </div>
+    <figure class="hero-media">
+      <img src="../images/chipotle-hero.jpg" width="1200" height="900" alt="A burrito bowl topped with guacamole, sour cream, salsa and lettuce" loading="eager" fetchpriority="high">
+      <figcaption>Photo: <a href="https://www.flickr.com/photos/7633518@N08/52493469421" rel="license noopener" target="_blank">sarahstierch</a> / <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></figcaption>
+    </figure>
+  </section>
+
+  <div
+    class="ad-banner-728x90"
+    style="
+      min-height: 90px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    "
+  >
+    <script type="text/javascript">
+      atOptions = {
+        key: "49843310905e7d6aaf13a47fb47e8623",
+        format: "iframe",
+        height: 90,
+        width: 728,
+        params: {},
+      };
+    </script>
+    <script
+      type="text/javascript"
+      src="https://www.highrevenueformat.com/49843310905e7d6aaf13a47fb47e8623/invoke.js"
+    ></script>
+  </div>
+
+  <!-- ============ BUILDER ============ -->
+  <section id="builder" class="wrap tool" aria-labelledby="builder-h">
+    <div class="section-head">
+      <h2 id="builder-h">Build your order</h2>
+      <p>Choose a format, then add ingredients scoop by scoop. Protein, rice, beans, guac and queso can go up to a double scoop &mdash; everything else is a single on/off topping, just like the line at the counter.</p>
+    </div>
+
+    <div class="tool-grid">
+
+      <div class="panel build">
+        <div class="formatrow">
+          <p class="formatrow-label">Burritos, bowls, salads &amp; tacos</p>
+          <div class="chiprow" id="f-format"></div>
+        </div>
+        <div class="formatrow">
+          <p class="formatrow-label">Kid's menu</p>
+          <div class="chiprow" id="f-format-kids"></div>
+        </div>
+
+        <div class="quickrow">
+          <button type="button" id="btn-reset" class="chip-btn ghost">Clear this build</button>
+        </div>
+
+        <div id="groups" class="groups"></div>
+      </div>
+
+      <div class="panel results" id="results">
+        <div class="res-head">
+          <p class="res-name" id="r-name">&mdash;</p>
+          <p class="res-sub" id="r-sub">&mdash;</p>
+        </div>
+
+        <div class="cal-block">
+          <div class="cal-figure">
+            <b id="r-cal">0</b>
+            <span>calories</span>
+          </div>
+          <div class="donut-wrap">
+            <svg id="donut" viewBox="0 0 120 120" role="img" aria-labelledby="donut-t">
+              <title id="donut-t">Share of calories from protein, carbohydrate and fat</title>
+              <circle class="donut-track" cx="60" cy="60" r="46" fill="none" stroke-width="15"></circle>
+              <circle id="arc-p" class="arc" cx="60" cy="60" r="46" fill="none" stroke-width="15" transform="rotate(-90 60 60)"></circle>
+              <circle id="arc-c" class="arc" cx="60" cy="60" r="46" fill="none" stroke-width="15" transform="rotate(-90 60 60)"></circle>
+              <circle id="arc-f" class="arc" cx="60" cy="60" r="46" fill="none" stroke-width="15" transform="rotate(-90 60 60)"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <ul class="legend" id="legend">
+          <li><i class="sw sw-p"></i>Protein <b id="r-protein">0g</b><span id="r-protein-pc">0%</span></li>
+          <li><i class="sw sw-c"></i>Carbs <b id="r-carb">0g</b><span id="r-carb-pc">0%</span></li>
+          <li><i class="sw sw-f"></i>Fat <b id="r-fat">0g</b><span id="r-fat-pc">0%</span></li>
+        </ul>
+
+        <div id="sodium-flag" class="flag" hidden></div>
+
+        <table class="nutri">
+          <caption class="vh">Full nutrition for the current build</caption>
+          <tbody id="nutri-body"></tbody>
+        </table>
+
+        <p class="allergen-line" id="r-allergens"></p>
+
+        <div class="res-actions">
+          <button type="button" id="btn-compare" class="btn">Add to compare</button>
+          <button type="button" id="btn-copy" class="btn ghost">Copy for tracker</button>
+          <button type="button" id="btn-link" class="btn ghost">Copy link</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div id="compare" class="compare" hidden>
+      <div class="section-head tight">
+        <h3>Side by side</h3>
+        <button type="button" id="btn-clearcmp" class="linkish">Clear all</button>
+      </div>
+      <div class="cmp-scroll"><table class="cmp" id="cmp-table"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ SIDES & DRINKS ============ -->
+  <section id="sidesdrinks" class="wrap" aria-labelledby="sd-h">
+    <div class="section-head">
+      <h2 id="sd-h">Sides &amp; drinks</h2>
+      <p>Chips, guac, queso and the full fountain lineup — as standalone items, not part of a build. Fountain sodas vary by location: some restaurants pour Coca-Cola products, others Pepsi. Sort by any column.</p>
+    </div>
+
+    <div class="filters">
+      <div class="field-row sd-filters">
+        <div class="field compact">
+          <label for="sd-size">Drink size</label>
+          <select id="sd-size">
+            <option value="22">22 fl oz (regular)</option>
+            <option value="32">32 fl oz (large)</option>
+          </select>
+        </div>
+        <div class="field compact grow">
+          <label for="sd-search">Search</label>
+          <input id="sd-search" type="search" placeholder="Filter by name&hellip;" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="menu" id="sd-table">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="name" class="sortable">Item</th>
+            <th scope="col" data-sort="cal" class="sortable num">Cal</th>
+            <th scope="col" data-sort="protein" class="sortable num">Protein</th>
+            <th scope="col" data-sort="carb" class="sortable num">Carbs</th>
+            <th scope="col" data-sort="fat" class="sortable num">Fat</th>
+            <th scope="col" data-sort="sodium" class="sortable num">Sodium</th>
+          </tr>
+        </thead>
+        <tbody id="sd-body"><tr><td>Coca-Cola Zero Sugar<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">0</td><td class="num">0g</td><td class="num">0g</td><td class="num">0g</td><td class="num">75mg</td></tr>
+<tr><td>Diet Coke<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">0</td><td class="num">0g</td><td class="num">0g</td><td class="num">0g</td><td class="num">75mg</td></tr>
+<tr><td>Diet Coke, Caffeine Free<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">0</td><td class="num">0g</td><td class="num">0g</td><td class="num">0g</td><td class="num">90mg</td></tr>
+<tr><td>Diet Pepsi<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">0</td><td class="num">0g</td><td class="num">0g</td><td class="num">0g</td><td class="num">70mg</td></tr>
+<tr><td>Diet Mountain Dew<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">0</td><td class="num">0g</td><td class="num">0g</td><td class="num">0g</td><td class="num">110mg</td></tr>
+<tr><td>Diet Dr. Pepper<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">0</td><td class="num">0g</td><td class="num">0g</td><td class="num">0g</td><td class="num">110mg</td></tr>
+<tr><td>Sobe Yumberry Pomegranate<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">0</td><td class="num">0g</td><td class="num">0g</td><td class="num">0g</td><td class="num">85mg</td></tr>
+<tr><td>Chipotle Unsweetened Iced Tea<span class="cat">22 fl oz · all locations</span></td><td class="num">10</td><td class="num">0g</td><td class="num">3g</td><td class="num">0g</td><td class="num">0mg</td></tr>
+<tr><td>Chipotle Sweet Iced Tea<span class="cat">22 fl oz · all locations</span></td><td class="num">150</td><td class="num">0g</td><td class="num">45g</td><td class="num">0g</td><td class="num">0mg</td></tr>
+<tr><td>Coca-Cola Life<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">170</td><td class="num">0g</td><td class="num">44g</td><td class="num">0g</td><td class="num">70mg</td></tr>
+<tr><td>Maine Root Root Beer<span class="cat">22 fl oz · all locations</span></td><td class="num">170</td><td class="num">0g</td><td class="num">62g</td><td class="num">0g</td><td class="num">45mg</td></tr>
+<tr><td>Tractor Lemonade<span class="cat">22 fl oz · all locations</span></td><td class="num">170</td><td class="num">0g</td><td class="num">43g</td><td class="num">0g</td><td class="num">10mg</td></tr>
+<tr><td>Tractor Mandarin Agua Fresca<span class="cat">22 fl oz · all locations</span></td><td class="num">190</td><td class="num">0g</td><td class="num">47g</td><td class="num">0g</td><td class="num">0mg</td></tr>
+<tr><td>Tractor Berry Agua Fresca<span class="cat">22 fl oz · all locations</span></td><td class="num">200</td><td class="num">0g</td><td class="num">50g</td><td class="num">0g</td><td class="num">10mg</td></tr>
+<tr><td>Lipton Raspberry Brisk Iced Tea<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">220</td><td class="num">0g</td><td class="num">58g</td><td class="num">0g</td><td class="num">70mg</td></tr>
+<tr><td>Guacamole<span class="cat">4 oz (side)</span></td><td class="num">230</td><td class="num">2g</td><td class="num">8g</td><td class="num">22g</td><td class="num">370mg</td></tr>
+<tr><td>Tractor Watermelon Limeade<span class="cat">22 fl oz · all locations</span></td><td class="num">230</td><td class="num">0g</td><td class="num">56g</td><td class="num">0g</td><td class="num">5mg</td></tr>
+<tr><td>Queso Blanco<span class="cat">4 oz (side)</span></td><td class="num">240</td><td class="num">10g</td><td class="num">7g</td><td class="num">18g</td><td class="num">490mg</td></tr>
+<tr><td>Coca-Cola Classic<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">260</td><td class="num">0g</td><td class="num">70g</td><td class="num">0g</td><td class="num">85mg</td></tr>
+<tr><td>Pibb Xtra<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">260</td><td class="num">0g</td><td class="num">70g</td><td class="num">0g</td><td class="num">75mg</td></tr>
+<tr><td>Sprite<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">260</td><td class="num">0g</td><td class="num">70g</td><td class="num">0g</td><td class="num">120mg</td></tr>
+<tr><td>Barq's Root Beer<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">280</td><td class="num">0g</td><td class="num">85g</td><td class="num">0g</td><td class="num">130mg</td></tr>
+<tr><td>Minute Maid Lemonade<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">280</td><td class="num">0g</td><td class="num">75g</td><td class="num">0g</td><td class="num">95mg</td></tr>
+<tr><td>Powerade Mountain Berry Blast<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">280</td><td class="num">0g</td><td class="num">75g</td><td class="num">0g</td><td class="num">95mg</td></tr>
+<tr><td>Pepsi<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">280</td><td class="num">0g</td><td class="num">77g</td><td class="num">0g</td><td class="num">55mg</td></tr>
+<tr><td>Tropicana Lemonade<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">280</td><td class="num">0g</td><td class="num">74g</td><td class="num">0g</td><td class="num">290mg</td></tr>
+<tr><td>Sierra Mist<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">280</td><td class="num">0g</td><td class="num">74g</td><td class="num">0g</td><td class="num">55mg</td></tr>
+<tr><td>Mug Root Beer<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">280</td><td class="num">0g</td><td class="num">72g</td><td class="num">0g</td><td class="num">40mg</td></tr>
+<tr><td>Dr. Pepper<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">280</td><td class="num">0g</td><td class="num">73g</td><td class="num">0g</td><td class="num">110mg</td></tr>
+<tr><td>Fanta Orange<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">290</td><td class="num">0g</td><td class="num">80g</td><td class="num">0g</td><td class="num">80mg</td></tr>
+<tr><td>Mello Yello<span class="cat">22 fl oz · Coke lineup</span></td><td class="num">290</td><td class="num">0g</td><td class="num">80g</td><td class="num">0g</td><td class="num">100mg</td></tr>
+<tr><td>Mountain Dew<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">300</td><td class="num">0g</td><td class="num">80g</td><td class="num">0g</td><td class="num">95mg</td></tr>
+<tr><td>Crush Orange<span class="cat">22 fl oz · Pepsi lineup</span></td><td class="num">300</td><td class="num">0g</td><td class="num">79g</td><td class="num">0g</td><td class="num">130mg</td></tr>
+<tr><td>Guacamole<span class="cat">8 oz (large side)</span></td><td class="num">460</td><td class="num">4g</td><td class="num">16g</td><td class="num">44g</td><td class="num">740mg</td></tr>
+<tr><td>Queso Blanco<span class="cat">8 oz (large side)</span></td><td class="num">480</td><td class="num">20g</td><td class="num">14g</td><td class="num">37g</td><td class="num">980mg</td></tr>
+<tr><td>Chips<span class="cat">4 oz (regular, serves 2)</span></td><td class="num">540</td><td class="num">7g</td><td class="num">73g</td><td class="num">25g</td><td class="num">390mg</td></tr>
+<tr><td>Chips<span class="cat">6 oz (large, serves 3)</span></td><td class="num">810</td><td class="num">11g</td><td class="num">110g</td><td class="num">38g</td><td class="num">590mg</td></tr></tbody>
+      </table>
+    </div>
+    <p class="tablenote" id="sd-count"></p>
+    <p class="tablenote">Chips &amp; Guacamole and Chips &amp; Queso Blanco are simply the Chips row plus the Guacamole or Queso row above &mdash; Chipotle's published combo totals (770/1,270 for chips+guac, 780/1,290 for chips+queso) match that sum exactly. Chips &amp; Salsa runs 560&ndash;620 cal (serves 2); beer runs 110&ndash;170 cal; bottled drinks run 0&ndash;280 cal &mdash; Chipotle doesn't itemize exact figures for those three.</p>
+  </section>
+
+  <!-- ============ GUIDES ============ -->
+  <section id="guides" class="wrap guides" aria-labelledby="guides-h">
+    <h2 id="guides-h" class="vh">Guides</h2>
+
+    <article class="guide reveal">
+      <h3>The five proteins, side by side</h3>
+      <p>Same 4oz scoop, five very different nutrition profiles. Sofritas is the lightest and the only vegan option; carnitas is the heaviest by a clear margin.</p>
+      <div class="table-scroll">
+        <table class="mini" id="protein-table"><caption class="vh">Chipotle protein comparison, 4oz scoop</caption></table>
+      </div>
+      <p class="takeaway">Chicken gives you the most protein per scoop (32g). If sodium is your limiting factor rather than calories, steak and sofritas run 200mg+ lower than barbacoa.</p>
+    </article>
+
+    <article class="guide reveal">
+      <h3>Burrito, bowl, salad or tacos: what the container actually costs</h3>
+      <p>Same chicken, rice, black beans, tomato salsa and cheese — only the format changes.</p>
+      <div class="table-scroll">
+        <table class="mini" id="container-table"><caption class="vh">Same fillings across every format</caption></table>
+      </div>
+      <p>The flour tortilla is the single biggest lever on this whole menu: 320 calories before you've added a single filling. Order the same food as a bowl and it disappears entirely. Tacos split the difference — three crispy corn tortillas cost less than one burrito tortilla.</p>
+    </article>
+
+    <article class="guide reveal">
+      <h3>The sodium problem</h3>
+      <p>Calories get all the attention. On this menu, sodium adds up faster than most people expect — the FDA daily value is 2,300mg.</p>
+      <div id="sodium-chart" class="bars"></div>
+      <p>Barbacoa alone is nearly a quarter of your daily sodium in one scoop. Salsas swing wildly: tomatillo-red carries more sodium than the flour tortilla itself, while going easy on queso and salsa is a bigger lever than skipping rice.</p>
+    </article>
+
+    <article class="guide reveal">
+      <h3>What "extra" actually costs</h3>
+      <p>Double protein, double rice, a large guac — these are the upgrades everyone asks about. Here's the exact math, straight from Chipotle's own published scoop sizes.</p>
+      <div class="table-scroll">
+        <table class="mini" id="double-table"><caption class="vh">Cost of common upgrades</caption></table>
+      </div>
+      <p class="takeaway">Every "large" or "double" option Chipotle sells is a clean multiple of the single-scoop value — there's no bulk discount on nutrition. Large guac (8oz) is exactly 2× a regular scoop; side queso (4oz) is exactly 2× the 2oz entrée portion.</p>
+    </article>
+
+    <article class="guide reveal">
+      <h3>Ordering lighter without ordering sad</h3>
+      <ol class="steps">
+        <li><b>Skip the tortilla.</b> Order a bowl instead of a burrito and save 320 calories and 50g of carbs, filling untouched.</li>
+        <li><b>Salsa over sour cream or cheese.</b> Any salsa is 15&ndash;80 calories; cheese and sour cream are both around 110.</li>
+        <li><b>Sofritas or chicken over carnitas.</b> Same scoop size, up to 60 fewer calories and noticeably less saturated fat.</li>
+        <li><b>Fajita veggies are nearly free.</b> 20 calories for a full 2oz scoop &mdash; the best volume-for-calories add-on on the menu.</li>
+        <li><b>Watch queso, not guac.</b> Guac's fat is mostly unsaturated; queso brings 6&ndash;12g of saturated fat per scoop, more than double any other topping.</li>
+      </ol>
+    </article>
+
+    <article class="guide reveal">
+      <h3>The "veggie" order: how it actually works</h3>
+      <p>Chipotle's menu board lists a Veggie option at 230 calories per 4oz — but there's no separate "veggie" ingredient in the nutrition chart. It's shorthand for: skip the meat, and Chipotle includes a scoop of guacamole and your choice of beans at no extra charge instead. Build it in the calculator above by leaving Protein empty, adding a scoop of Guacamole, and picking a bean &mdash; that's the real nutrition behind the menu-board number.</p>
+    </article>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="wrap" aria-labelledby="faq-h">
+    <div class="section-head">
+      <h2 id="faq-h">Questions people actually ask</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What's the healthiest thing to order at Chipotle?</summary>
+        <p>A chicken or sofritas bowl with fajita veggies, black beans, tomatillo-green salsa and no rice, cheese or sour cream lands around 400&ndash;450 calories with 30g+ of protein. Skip the tortilla to keep carbs down, and use salsa instead of dressing or sour cream for flavor at almost no calorie cost.</p>
+      </details>
+      <details>
+        <summary>How many calories are in a Chipotle burrito?</summary>
+        <p>Chipotle's own range is 740&ndash;1,210 calories, and that's before double protein or extra guac. The flour tortilla alone is 320 calories &mdash; about as much as the rice and beans combined &mdash; which is why the same fillings in a bowl instead of a burrito can save 300+ calories. Build your exact order in the calculator above for the precise number.</p>
+      </details>
+      <details>
+        <summary>How many calories does double protein add?</summary>
+        <p>A second 4oz scoop adds exactly what the first one costs: 150 calories for steak or sofritas, 170 for barbacoa, 180 for chicken, up to 210 for carnitas. It's a straight doubling &mdash; Chipotle doesn't reduce the second scoop.</p>
+      </details>
+      <details>
+        <summary>Is Chipotle guacamole unhealthy?</summary>
+        <p>A regular 4oz scoop is 230 calories and 22g of fat, almost all of it unsaturated fat from avocado &mdash; nutritionally closer to olive oil than to a typical high-calorie topping. It's calorie-dense, not "unhealthy" in the saturated-fat or sodium sense; queso, at 120&ndash;240 calories with 6&ndash;12g of saturated fat, is the topping that actually moves your saturated fat number.</p>
+      </details>
+      <details>
+        <summary>What's the lowest-calorie bowl you can order?</summary>
+        <p>Sofritas or chicken, fajita veggies, a light salsa, no rice, no beans, no cheese or sour cream gets you under 400 calories. Add black beans for fiber and you're still under 550. The calculator's sodium flag will warn you if a build crosses 1,725mg &mdash; 75% of the daily value.</p>
+      </details>
+      <details>
+        <summary>How accurate are these numbers?</summary>
+        <p>Every figure is Chipotle's own published per-ingredient nutrition data, summed exactly the way this page describes. Because every order is hand-scooped, your actual bowl will vary by however generous the person behind the counter is with the scoop &mdash; treat this as a close estimate, not a laboratory measurement.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="wrap ad-native-wrap" style="margin-block: 28px; text-align: center;">
+    <script async="async" data-cfasync="false" src="https://pl31845987.profitableratecpmnetwork.com/4eab3cb91e63a2bbedc3d618261e8cb5/invoke.js"></script>
+    <div id="container-4eab3cb91e63a2bbedc3d618261e8cb5"></div>
+  </div>
+
+  <section class="wrap method" aria-labelledby="method-h">
+    <h2 id="method-h">Where these numbers come from</h2>
+    <p>Every figure on this page comes from Chipotle's own published nutrition facts chart (revisions OCT-2024-US-CK and OCT-2024-US-PPS), the same document Chipotle prints in-restaurant and links from chipotle.com. Unlike some menus, Chipotle publishes one fixed nutrition value per ingredient regardless of which entrée it goes into — a scoop of chicken is a scoop of chicken whether it's in a bowl, a burrito or a taco — so a build's totals are just the sum of whichever scoops and toppings you've switched on.</p>
+    <p>"Extra" and "large" portions are modeled as exact multiples of the single-scoop value, which lines up precisely with Chipotle's own published large-size figures (large guacamole is exactly 2× a regular scoop; side queso is exactly 2× the entrée portion) &mdash; a useful check that the underlying data holds together.</p>
+    <p>Data captured <b id="m-date">&mdash;</b>. Menus and formulations change; if you spot a discrepancy against in-store labelling or chipotle.com, trust the store.</p>
+    <p class="disclaim"><strong>Independent tool.</strong> EatOutNutrition is not affiliated with, endorsed by, or connected to Chipotle Mexican Grill, Inc. "Chipotle" and "Chipotle Mexican Grill" are trademarks of their respective owner and are used here only to describe the menu this calculator covers. Nutrition information is provided for general reference and is not medical or dietary advice.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <a class="brand" href="../#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">EatOut<em>Nutrition</em></span>
+        </a>
+        <p class="foot-tag">Restaurant nutrition, calculated properly &mdash; built from Chipotle's own published data, not a rough menu average.</p>
+        <a class="foot-badge" href="https://twelve.tools" target="_blank"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40"></a>
+      </div>
+
+      <nav class="foot-col" aria-label="Calculators">
+        <h3>Calculators</h3>
+        <ul>
+          <li><a href="../jersey-mikes-nutrition-calculator/">Jersey Mike's</a></li>
+          <li><a href="#top">Chipotle</a></li>
+          <li><a href="../five-guys-nutrition-calculator/">Five Guys</a></li>
+          <li><span class="foot-soon">More restaurants soon</span></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-label="Resources">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="../faq/">Calorie Calculator FAQ</a></li>
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="low-carb/">Keto &amp; low-carb</a></li>
+          <li><a href="high-protein/">High protein</a></li>
+          <li><a href="low-sodium/">Low sodium</a></li>
+          <li><a href="gluten-free/">Gluten free</a></li>
+          <li><a href="vegetarian/">Vegetarian</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot-col">
+        <h3>Legal</h3>
+        <p class="foot-legal">Independent tool. Not affiliated with, endorsed by, or connected to Jersey Mike's Franchise Systems, Inc. or Chipotle Mexican Grill, Inc. Nutrition info is general reference, not medical advice.</p>
+        <ul class="foot-legal-links">
+          <li><a href="../privacy-policy/">Privacy Policy</a></li>
+          <li><a href="../terms-of-service/">Terms of Service</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>&copy; 2026 EatOutNutrition</p>
+      <a href="#top" class="totop" id="totop">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </div>
+</footer>
+
+<button type="button" id="fab-top" class="fab-top" aria-label="Back to top" hidden>&uarr;</button>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../ui.js"></script>
+</body>
+</html>

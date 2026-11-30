@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurant Nutrition Calculators | EatOutNutrition</title>
+    <meta
+      name="description"
+      content="Build your exact order at Jersey Mike's, Chipotle or Five Guys — real calories, protein, carbs and sodium, ingredient by ingredient. Free, no signup."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://eatoutnutrition.com/" />
+    <meta name="theme-color" content="#0B6B58" />
+
+    <!-- Open Graph / Twitter -->
+    <meta
+      property="og:title"
+      content="Restaurant Nutrition Calculators — Jersey Mike's, Chipotle & Five Guys"
+    />
+    <meta
+      property="og:description"
+      content="Build your exact order and see real calories, protein, carbs and sodium — ingredient by ingredient. Free, no signup."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eatoutnutrition.com/" />
+
+    <meta property="og:site_name" content="EatOutNutrition" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:image"
+      content="https://eatoutnutrition.com/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="EatOutNutrition — Restaurant Nutrition Calculators"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Restaurant Nutrition Calculators — Jersey Mike's, Chipotle & Five Guys"
+    />
+    <meta
+      name="twitter:description"
+      content="Build your exact order and see real calories, protein, carbs and sodium. Free, no signup."
+    />
+    <meta
+      name="twitter:image"
+      content="https://eatoutnutrition.com/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="EatOutNutrition — Restaurant Nutrition Calculators"
+    />
+
+    <!-- Icons -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="hub.css" />
+    <script src="early.js"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-709GQK4L75"
+    ></script>
+    <script src="analytics.js"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "EatOutNutrition",
+        "url": "https://eatoutnutrition.com/",
+        "description": "Free restaurant nutrition calculators — build your exact order and see real calories, protein, carbs and sodium, ingredient by ingredient."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/",
+            "name": "Jersey Mike's Nutrition Calculator"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://eatoutnutrition.com/chipotle-nutrition-calculator/",
+            "name": "Chipotle Nutrition Calculator"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://eatoutnutrition.com/five-guys-nutrition-calculator/",
+            "name": "Five Guys Nutrition Calculator"
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which restaurants can I calculate nutrition for on EatOutNutrition?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jersey Mike's, Chipotle and Five Guys so far, each with a full build-your-order calculator covering every size, format and ingredient the chain publishes. More restaurants are on the way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are these calculators affiliated with Jersey Mike's, Chipotle or Five Guys?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. EatOutNutrition is an independent project, not affiliated with, endorsed by, or connected to any of these companies. Each calculator is built from that brand's own published nutrition data, restructured so you can build a real order and see the totals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is EatOutNutrition free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, every calculator on the site is free, with no signup and no account required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate are the numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every figure comes from the restaurant's own published per-ingredient nutrition data, summed the same way this site describes on each calculator's page. Because food is hand-assembled, your actual order will vary slightly depending on how it's made — treat the numbers as a close estimate, not a laboratory measurement."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will you add more restaurants?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — Jersey Mike's, Chipotle and Five Guys are live so far. New calculators get added to this homepage as they ship."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#calculators">Skip to the calculators</a>
+
+    <header class="site">
+      <div class="wrap bar">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">EatOut<em>Nutrition</em></span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="jersey-mikes-nutrition-calculator/">Jersey Mike's</a>
+          <a href="chipotle-nutrition-calculator/">Chipotle</a>
+          <a href="five-guys-nutrition-calculator/">Five Guys</a>
+          <a href="faq/">Calorie FAQ</a>
+          <a href="about/">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="kicker">EatOutNutrition</p>
+          <h1>Restaurant Nutrition Calculators</h1>
+          <p class="lede">
+            Pick a restaurant, build your exact order — every size, every scoop,
+            every topping — and see the real calories, protein, carbs and sodium
+            behind it. Each calculator is built from that chain's
+            <strong>own published nutrition data</strong>, not a rough menu
+            average.
+          </p>
+          <ul class="hero-facts">
+            <li><b>3</b><span>restaurants</span></li>
+            <li><b>266</b><span>ingredients tracked</span></li>
+            <li><b>93</b><span>items &amp; formats</span></li>
+            <li><b>Free</b><span>no signup</span></li>
+          </ul>
+        </div>
+        <figure class="hero-media">
+          <img
+            src="images/hub-hero.jpg"
+            width="1200"
+            height="900"
+            alt="Fresh ingredients — avocado, tomatoes, eggs, mushrooms and greens — laid out on a cutting board"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+
+      <div
+        class="ad-banner-728x90"
+        style="
+          min-height: 90px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        "
+      >
+        <script type="text/javascript">
+          atOptions = {
+            key: "49843310905e7d6aaf13a47fb47e8623",
+            format: "iframe",
+            height: 90,
+            width: 728,
+            params: {},
+          };
+        </script>
+        <script
+          type="text/javascript"
+          src="https://www.highrevenueformat.com/49843310905e7d6aaf13a47fb47e8623/invoke.js"
+        ></script>
+      </div>
+      <!-- ============ CALCULATORS ============ -->
+      <section id="calculators" class="wrap tool" aria-labelledby="calc-h">
+        <div class="section-head">
+          <h2 id="calc-h">Choose a calculator</h2>
+          <p>
+            Each one is a full build-your-order tool, not a static chart — pick
+            your item and toppings and every number updates instantly.
+          </p>
+        </div>
+
+        <div class="brand-grid">
+          <a
+            class="brand-card panel jm"
+            href="jersey-mikes-nutrition-calculator/"
+          >
+            <div class="brand-card-top">
+              <span class="brand-dot" aria-hidden="true"></span>
+              <div>
+                <h3>Jersey Mike's</h3>
+                <p class="tag">Subs &amp; sides</p>
+              </div>
+            </div>
+            <p class="desc">
+              Every sub, every size from Mini to Giant, Mike's Way on or off,
+              sub in a tub. A regular sub runs 820&ndash;1,160 calories once
+              it's made Mike's Way &mdash; see exactly where yours lands.
+            </p>
+            <div class="brand-stats">
+              <div><b>85</b><span>menu items</span></div>
+              <div><b>193</b><span>ingredients</span></div>
+            </div>
+            <span class="btn">Open Jersey Mike's calculator</span>
+          </a>
+
+          <a class="brand-card panel cx" href="chipotle-nutrition-calculator/">
+            <div class="brand-card-top">
+              <span class="brand-dot" aria-hidden="true"></span>
+              <div>
+                <h3>Chipotle</h3>
+                <p class="tag">Bowls, burritos, tacos &amp; salads</p>
+              </div>
+            </div>
+            <p class="desc">
+              Build scoop by scoop &mdash; protein, rice, beans, salsa, guac
+              &mdash; across burritos, bowls, salads, tacos and the kids' menu.
+              A burrito officially runs 740&ndash;1,210 calories; find out where
+              yours falls.
+            </p>
+            <div class="brand-stats">
+              <div><b>6</b><span>formats</span></div>
+              <div><b>51</b><span>ingredients</span></div>
+            </div>
+            <span class="btn">Open Chipotle calculator</span>
+          </a>
+
+          <a class="brand-card panel fg" href="five-guys-nutrition-calculator/">
+            <div class="brand-card-top">
+              <span class="brand-dot" aria-hidden="true"></span>
+              <div>
+                <h3>Five Guys</h3>
+                <p class="tag">Burgers, hot dogs &amp; fries</p>
+              </div>
+            </div>
+            <p class="desc">
+              Patties, bun, cheese, bacon, egg, free toppings and sauces &mdash;
+              plus fries on the side. A Regular order of fries alone runs 953
+              calories, more than most burgers here.
+            </p>
+            <div class="brand-stats">
+              <div><b>9</b><span>free toppings</span></div>
+              <div><b>6</b><span>sauces</span></div>
+            </div>
+            <span class="btn">Open Five Guys calculator</span>
+          </a>
+        </div>
+
+        <p class="roadmap-note">
+          More restaurants are in the works. This page will list each new
+          calculator as it ships.
+        </p>
+      </section>
+
+      <!-- ============ DIET LANDING PAGES ============ -->
+      <section id="diets" class="wrap" aria-labelledby="diets-h">
+        <div class="section-head">
+          <h2 id="diets-h">Eating a particular way?</h2>
+          <p>
+            The same published data, filtered to one question and ranked. Every
+            figure on these pages is calculated exactly the way the calculators
+            calculate it.
+          </p>
+        </div>
+        <p class="tablenote"><strong>Jersey Mike's</strong></p>
+        <div class="chiprow">
+          <a class="chip-btn" href="jersey-mikes-nutrition-calculator/low-carb/"
+            >Keto &amp; low-carb</a
+          ><a
+            class="chip-btn"
+            href="jersey-mikes-nutrition-calculator/high-protein/"
+            >High protein</a
+          ><a
+            class="chip-btn"
+            href="jersey-mikes-nutrition-calculator/low-sodium/"
+            >Low sodium</a
+          ><a
+            class="chip-btn"
+            href="jersey-mikes-nutrition-calculator/gluten-free/"
+            >Gluten free</a
+          ><a
+            class="chip-btn"
+            href="jersey-mikes-nutrition-calculator/vegetarian/"
+            >Vegetarian</a
+          >
+        </div>
+        <p class="tablenote"><strong>Chipotle</strong></p>
+        <div class="chiprow">
+          <a class="chip-btn" href="chipotle-nutrition-calculator/low-carb/"
+            >Keto &amp; low-carb</a
+          ><a
+            class="chip-btn"
+            href="chipotle-nutrition-calculator/high-protein/"
+            >High protein</a
+          ><a class="chip-btn" href="chipotle-nutrition-calculator/low-sodium/"
+            >Low sodium</a
+          ><a class="chip-btn" href="chipotle-nutrition-calculator/gluten-free/"
+            >Gluten free</a
+          ><a class="chip-btn" href="chipotle-nutrition-calculator/vegetarian/"
+            >Vegetarian</a
+          >
+        </div>
+      </section>
+
+      <!-- ============ WHY ============ -->
+      <section class="wrap method" aria-labelledby="why-h">
+        <h2 id="why-h">
+          Why these numbers are different from a menu-board average
+        </h2>
+        <p>
+          Most "nutrition calculators" you'll find are really just a static
+          chart of pre-built menu items. These are ingredient-level engines:
+          each item is stored as a list of its components, each with its own
+          nutrition values, and a build's totals are the sum of whatever you've
+          actually switched on. Change the bread, drop the oil, double the
+          protein, add a scoop of guac &mdash; every number updates, not just
+          the calorie count.
+        </p>
+        <p>
+          That only works because both brands publish real per-ingredient data
+          rather than just per-item totals. Where a brand doesn't publish that
+          level of detail, we don't build a calculator for it &mdash; a guess
+          dressed up as a number is worse than no number.
+        </p>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section id="faq" class="wrap" aria-labelledby="faq-h">
+        <div class="section-head">
+          <h2 id="faq-h">Quick questions</h2>
+          <p>
+            The short version. For the full story, see
+            <a href="about/">About</a> &mdash; and for calorie and macro
+            questions, see the <a href="faq/">Calorie Calculator FAQ</a>.
+          </p>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>
+              Which restaurants can I calculate nutrition for on
+              EatOutNutrition?
+            </summary>
+            <p>
+              Jersey Mike's, Chipotle and Five Guys so far, each with a full
+              build-your-order calculator covering every size, format and
+              ingredient the chain publishes. More restaurants are on the way.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Are these calculators affiliated with Jersey Mike's, Chipotle or
+              Five Guys?
+            </summary>
+            <p>
+              No. EatOutNutrition is an independent project, not affiliated
+              with, endorsed by, or connected to any of these companies. Each
+              calculator is built from that brand's own published nutrition
+              data, restructured so you can build a real order and see the
+              totals.
+            </p>
+          </details>
+          <details>
+            <summary>Is EatOutNutrition free to use?</summary>
+            <p>
+              Yes, every calculator on the site is free, with no signup and no
+              account required.
+            </p>
+          </details>
+          <details>
+            <summary>How accurate are the numbers?</summary>
+            <p>
+              Every figure comes from the restaurant's own published
+              per-ingredient nutrition data, summed the same way this site
+              describes on each calculator's page. Because food is
+              hand-assembled, your actual order will vary slightly depending on
+              how it's made &mdash; treat the numbers as a close estimate, not a
+              laboratory measurement.
+            </p>
+          </details>
+          <details>
+            <summary>Will you add more restaurants?</summary>
+            <p>
+              Yes &mdash; Jersey Mike's, Chipotle and Five Guys are live so far.
+              New calculators get added to this homepage as they ship.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <div class="wrap ad-native-wrap" style="margin-block: 28px; text-align: center;">
+        <script async="async" data-cfasync="false" src="https://pl31845987.profitableratecpmnetwork.com/4eab3cb91e63a2bbedc3d618261e8cb5/invoke.js"></script>
+        <div id="container-4eab3cb91e63a2bbedc3d618261e8cb5"></div>
+      </div>
+
+      <section class="wrap method" aria-labelledby="method-h">
+        <h2 id="method-h" class="vh">Independent tool</h2>
+        <p class="disclaim">
+          <strong>Independent tool.</strong> EatOutNutrition is not affiliated
+          with, endorsed by, or connected to Jersey Mike's Franchise Systems,
+          Inc. or Chipotle Mexican Grill, Inc. Brand names are used only to
+          describe the menus each calculator covers. Nutrition information is
+          provided for general reference and is not medical or dietary advice.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand-col">
+            <a class="brand" href="#top">
+              <span class="brand-mark" aria-hidden="true"></span>
+              <span class="brand-name">EatOut<em>Nutrition</em></span>
+            </a>
+            <p class="foot-tag">
+              Restaurant nutrition, calculated properly &mdash; built from each
+              chain's own published data, not a rough menu average.
+            </p>
+            <a class="foot-badge" href="https://twelve.tools" target="_blank"
+              ><img
+                src="https://twelve.tools/badge0-white.svg"
+                alt="Featured on Twelve Tools"
+                width="148"
+                height="40"
+            /></a>
+          </div>
+
+          <nav class="foot-col" aria-label="Calculators">
+            <h3>Calculators</h3>
+            <ul>
+              <li>
+                <a href="jersey-mikes-nutrition-calculator/">Jersey Mike's</a>
+              </li>
+              <li><a href="chipotle-nutrition-calculator/">Chipotle</a></li>
+              <li><a href="five-guys-nutrition-calculator/">Five Guys</a></li>
+              <li><span class="foot-soon">More restaurants soon</span></li>
+            </ul>
+          </nav>
+
+          <nav class="foot-col" aria-label="Resources">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="blog/">Blog</a></li>
+              <li><a href="faq/">Calorie Calculator FAQ</a></li>
+              <li><a href="about/">About this site</a></li>
+            </ul>
+          </nav>
+
+          <div class="foot-col">
+            <h3>Legal</h3>
+            <p class="foot-legal">
+              Independent tool. Not affiliated with, endorsed by, or connected
+              to Jersey Mike's Franchise Systems, Inc. or Chipotle Mexican
+              Grill, Inc. Nutrition info is general reference, not medical
+              advice.
+            </p>
+            <ul class="foot-legal-links">
+              <li><a href="privacy-policy/">Privacy Policy</a></li>
+              <li><a href="terms-of-service/">Terms of Service</a></li>
+              <li><a href="contact/">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="foot-bottom">
+          <p>&copy; 2026 EatOutNutrition</p>
+          <a href="#top" class="totop" id="totop"
+            >Back to top <span aria-hidden="true">&uarr;</span></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <button
+      type="button"
+      id="fab-top"
+      class="fab-top"
+      aria-label="Back to top"
+      hidden
+    >
+      &uarr;
+    </button>
+
+    <script src="ui.js"></script>
+    <script src="https://pl31756017.profitableratecpmnetwork.com/c9/52/ae/c952aef428e10cfd8778b8a77675fe30.js"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+# Netlify / Cloudflare Pages redirects (both read this file automatically).
+# Collapses the *.html duplicate of every page onto its canonical, trailing-slash
+# URL — without this, a page's "/index.html" path and its "/" path can both
+# serve 200 as separate URLs, splitting link equity and wasting crawl budget
+# even though <link rel="canonical"> already tells Google which one is real.
+
+/index.html                                     /                                    301
+/jersey-mikes-nutrition-calculator/index.html    /jersey-mikes-nutrition-calculator/    301
+/chipotle-nutrition-calculator/index.html        /chipotle-nutrition-calculator/        301
+/five-guys-nutrition-calculator/index.html       /five-guys-nutrition-calculator/       301
+/faq/index.html                                  /faq/                                  301
+/about/index.html                                /about/                                301
+/blog/index.html                                 /blog/                                 301
+/blog/healthy-fast-food-options/index.html       /blog/healthy-fast-food-options/       301
+/jersey-mikes-nutrition-calculator/low-carb/index.html   /jersey-mikes-nutrition-calculator/low-carb/ 301
+/jersey-mikes-nutrition-calculator/high-protein/index.html /jersey-mikes-nutrition-calculator/high-protein/ 301
+/jersey-mikes-nutrition-calculator/low-sodium/index.html /jersey-mikes-nutrition-calculator/low-sodium/ 301
+/jersey-mikes-nutrition-calculator/gluten-free/index.html /jersey-mikes-nutrition-calculator/gluten-free/ 301
+/jersey-mikes-nutrition-calculator/vegetarian/index.html /jersey-mikes-nutrition-calculator/vegetarian/ 301
+/chipotle-nutrition-calculator/low-carb/index.html       /chipotle-nutrition-calculator/low-carb/   301
+/chipotle-nutrition-calculator/high-protein/index.html   /chipotle-nutrition-calculator/high-protein/ 301
+/chipotle-nutrition-calculator/low-sodium/index.html     /chipotle-nutrition-calculator/low-sodium/ 301
+/chipotle-nutrition-calculator/gluten-free/index.html    /chipotle-nutrition-calculator/gluten-free/ 301
+/chipotle-nutrition-calculator/vegetarian/index.html     /chipotle-nutrition-calculator/vegetarian/ 301

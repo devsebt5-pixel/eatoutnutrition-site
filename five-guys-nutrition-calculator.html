@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Guys Nutrition Calculator — Build Your Order | EatOutNutrition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#0B6B58;
+    --green-700:#128066;
+    --green-050:#EAF4F1;
+    --green-025:#F4F9F7;
+    --ink:#16211D;
+    --paper:#FFFFFF;
+    --muted:#5B6B66;
+    --line:#DCE7E3;
+    --rust:#B4532A;
+    --rust-bg:#FBEEE7;
+    --radius:14px;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#12201B; --ink:#EAF3EF; --muted:#9BB0AA; --line:#264038;
+      --green-050:#17332A; --green-025:#132821; --rust-bg:#3A241B;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#12201B; --ink:#EAF3EF; --muted:#9BB0AA; --line:#264038;
+    --green-050:#17332A; --green-025:#132821; --rust-bg:#3A241B;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:var(--green-900);}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px 80px;}
+
+  header.top{border-bottom:1px solid var(--line);padding:22px 20px;}
+  header.top .brand{max-width:1100px;margin:0 auto;display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:1.15rem;}
+  header.top .brand small{font-family:var(--sans);font-size:0.78rem;color:var(--muted);font-weight:500;}
+  header.top .brand em{font-style:normal;color:var(--green-900);}
+
+  .hero{padding:44px 0 28px;}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.12;margin:0 0 14px;max-width:16ch;}
+  .hero p{max-width:56ch;color:var(--muted);font-size:1.02rem;margin:0;}
+  .hero .tag{display:inline-block;background:var(--green-050);color:var(--green-900);border-radius:999px;padding:5px 14px;font-size:0.82rem;font-weight:600;margin-bottom:16px;}
+
+  .layout{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start;}
+  @media (max-width:880px){ .layout{grid-template-columns:1fr;} }
+
+  .card{background:var(--green-025);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px;}
+  .card h2{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:0 0 4px;}
+  .card .sub{color:var(--muted);font-size:0.88rem;margin:0 0 16px;}
+
+  .mode-tabs{display:flex;gap:8px;margin-bottom:18px;}
+  .mode-tabs button{flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:600;font-size:0.92rem;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+  .mode-tabs button.active{background:var(--green-900);border-color:var(--green-900);color:#fff;}
+
+  .row-label{font-weight:600;font-size:0.9rem;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;}
+  .row-label .hint{font-weight:400;color:var(--muted);font-size:0.8rem;}
+
+  .stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:max-content;background:var(--paper);}
+  .stepper button{width:38px;height:38px;border:none;background:transparent;font-size:1.15rem;cursor:pointer;color:var(--green-900);}
+  .stepper button:hover{background:var(--green-050);}
+  .stepper .val{min-width:96px;text-align:center;font-weight:600;font-size:0.92rem;padding:0 6px;}
+
+  .pill-toggle{display:flex;gap:8px;flex-wrap:wrap;}
+  .pill-toggle label{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-size:0.88rem;cursor:pointer;display:flex;align-items:center;gap:7px;user-select:none;transition:background .15s,border-color .15s;}
+  .pill-toggle input{accent-color:var(--green-900);}
+  .pill-toggle label:has(input:checked){background:var(--green-050);border-color:var(--green-900);}
+
+  .grid-check{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+  .grid-check label{display:flex;align-items:center;gap:8px;font-size:0.88rem;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 11px;cursor:pointer;transition:border-color .15s,background .15s;}
+  .grid-check input{accent-color:var(--green-900);}
+  .grid-check label:has(input:checked){border-color:var(--green-900);background:var(--green-050);}
+  .grid-check .cal{margin-left:auto;color:var(--muted);font-size:0.76rem;}
+
+  .fries-size{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;}
+  .fries-size button{padding:10px 6px;border-radius:9px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:0.85rem;color:var(--ink);}
+  .fries-size button.active{background:var(--green-900);border-color:var(--green-900);color:#fff;}
+  .fries-style{display:flex;gap:8px;}
+  .fries-style button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600;font-size:0.85rem;}
+  .fries-style button.active{background:var(--rust);border-color:var(--rust);color:#fff;}
+
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+  .presets button{border:1px solid var(--green-900);color:var(--green-900);background:var(--paper);border-radius:999px;padding:8px 15px;font-size:0.84rem;font-weight:600;cursor:pointer;}
+  .presets button:hover{background:var(--green-050);}
+
+  /* Nutrition panel */
+  .label-panel{position:sticky;top:20px;background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:18px 20px 20px;}
+  .label-panel h3{font-family:var(--serif);font-size:1.3rem;margin:0 0 2px;font-weight:600;}
+  .label-panel .meta{font-size:0.78rem;color:var(--muted);border-bottom:8px solid var(--ink);padding-bottom:8px;margin-bottom:8px;}
+  .cal-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:5px solid var(--ink);padding-bottom:8px;margin-bottom:6px;}
+  .cal-row .num{font-family:var(--serif);font-size:2.6rem;font-weight:600;line-height:1;}
+  .cal-row .lbl{font-size:0.95rem;font-weight:700;}
+  .dv-head{display:flex;justify-content:flex-end;font-size:0.72rem;font-weight:700;border-bottom:1px solid var(--ink);padding-bottom:3px;margin-bottom:2px;}
+  .nutri-line{display:flex;justify-content:space-between;font-size:0.86rem;padding:5px 0;border-bottom:1px solid var(--line);}
+  .nutri-line.indent{padding-left:14px;font-size:0.82rem;color:var(--muted);}
+  .nutri-line b{font-weight:700;}
+  .nutri-line .dv{font-weight:700;}
+  .protein-row{padding-top:8px;font-weight:700;font-size:0.92rem;border-top:5px solid var(--ink);margin-top:4px;}
+  .label-foot{font-size:0.7rem;color:var(--muted);margin-top:10px;line-height:1.4;}
+  .sodium-flag{margin-top:10px;background:var(--rust-bg);color:var(--rust);border-radius:8px;padding:9px 11px;font-size:0.78rem;font-weight:600;display:none;}
+  .sodium-flag.show{display:block;}
+
+  .facts{background:var(--green-050);border-radius:var(--radius);padding:24px 26px;margin-top:8px;}
+  .facts h2{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin:0 0 14px;}
+  .facts ul{margin:0;padding-left:20px;}
+  .facts li{margin-bottom:10px;font-size:0.94rem;}
+  .facts li:last-child{margin-bottom:0;}
+
+  footer{border-top:1px solid var(--line);margin-top:50px;padding-top:22px;font-size:0.78rem;color:var(--muted);line-height:1.6;}
+  .ad-banner-728x90{max-width:100%;overflow-x:hidden;margin:22px auto;clear:both;}
+  .ad-banner-728x90 iframe{max-width:100%;}
+  .ad-native-wrap{margin:28px auto;max-width:100%;clear:both;}
+  #container-4eab3cb91e63a2bbedc3d618261e8cb5{width:100%;min-height:90px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">EatOut<em>Nutrition</em> <small>Restaurant nutrition calculators</small></div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="tag">New calculator</span>
+    <h1>Build your Five Guys order, ingredient by ingredient</h1>
+    <p>Every patty, bun, topping and sauce below comes from Five Guys' own published Nutrition &amp; Allergen Guide — not a rough menu average. Pick your build and the label updates instantly.</p>
+  </div>
+
+  <div
+    class="ad-banner-728x90"
+    style="
+      min-height: 90px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    "
+  >
+    <script type="text/javascript">
+      atOptions = {
+        key: "49843310905e7d6aaf13a47fb47e8623",
+        format: "iframe",
+        height: 90,
+        width: 728,
+        params: {},
+      };
+    </script>
+    <script
+      type="text/javascript"
+      src="https://www.highrevenueformat.com/49843310905e7d6aaf13a47fb47e8623/invoke.js"
+    ></script>
+  </div>
+
+  <div class="layout">
+    <div>
+
+      <div class="card">
+        <h2>Build your order</h2>
+        <p class="sub">Choose a burger or hot dog base — every topping and sauce below is free at Five Guys.</p>
+
+        <div class="mode-tabs">
+          <button id="tab-burger" class="active" onclick="setMode('burger')">Burger</button>
+          <button id="tab-dog" onclick="setMode('dog')">Hot dog</button>
+        </div>
+
+        <div id="burger-controls">
+          <div class="row-label">Patties <span class="hint">"Little" = 1 patty · standard Five Guys size = 2</span></div>
+          <div class="stepper">
+            <button onclick="changeVal('patties',-1)">–</button>
+            <span class="val" id="patties-val">2 patties</span>
+            <button onclick="changeVal('patties',1)">+</button>
+          </div>
+        </div>
+
+        <div id="dog-controls" style="display:none;">
+          <div class="row-label">Hot dogs</div>
+          <div class="stepper">
+            <button onclick="changeVal('dogs',-1)">–</button>
+            <span class="val" id="dogs-val">1 hot dog</span>
+            <button onclick="changeVal('dogs',1)">+</button>
+          </div>
+        </div>
+
+        <div class="row-label">Bun <span class="hint">skip it for a lower-carb, lettuce-wrapped order</span></div>
+        <div class="pill-toggle">
+          <label><input type="radio" name="bun" value="1" checked onchange="render()"> On a bun</label>
+          <label><input type="radio" name="bun" value="0" onchange="render()"> No bun</label>
+        </div>
+
+        <div class="row-label">Cheese</div>
+        <div class="stepper">
+          <button onclick="changeVal('cheese',-1)">–</button>
+          <span class="val" id="cheese-val">0 slices</span>
+          <button onclick="changeVal('cheese',1)">+</button>
+        </div>
+
+        <div class="row-label">Extras</div>
+        <div class="pill-toggle">
+          <label><input type="checkbox" id="bacon" onchange="render()"> Bacon (2 strips)</label>
+          <label><input type="checkbox" id="egg" onchange="render()"> Fried egg</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Free toppings</h2>
+        <p class="sub">Every one of these is unlimited and free — load up.</p>
+        <div class="grid-check" id="toppings-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Sauces</h2>
+        <div class="grid-check" id="sauces-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Add fries</h2>
+        <p class="sub">Fries are hand-cut and cooked in 100% peanut oil — sold separately, added here.</p>
+        <div class="fries-size" id="fries-size"></div>
+        <div class="fries-style" id="fries-style"></div>
+      </div>
+
+      <div class="card">
+        <h2>Quick picks</h2>
+        <p class="sub">Jump straight to a common goal, then keep customizing.</p>
+        <div class="presets">
+          <button onclick="applyPreset('protein')">Highest protein</button>
+          <button onclick="applyPreset('lowcal')">Lowest calorie</button>
+          <button onclick="applyPreset('lowsodium')">Lower sodium</button>
+          <button onclick="applyPreset('reset')">Start over</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="label-panel">
+      <h3>Nutrition Facts</h3>
+      <div class="meta" id="serving-meta">Your build</div>
+      <div class="cal-row"><span class="lbl">Calories</span><span class="num" id="out-cal">0</span></div>
+      <div class="dv-head">% Daily Value*</div>
+      <div class="nutri-line"><span><b>Total Fat</b> <span id="out-fat">0g</span></span><span class="dv" id="dv-fat">0%</span></div>
+      <div class="nutri-line indent"><span>Saturated Fat <span id="out-satfat">0g</span></span><span class="dv" id="dv-satfat">0%</span></div>
+      <div class="nutri-line indent"><span>Trans Fat <span id="out-transfat">0g</span></span><span></span></div>
+      <div class="nutri-line"><span><b>Cholesterol</b> <span id="out-chol">0mg</span></span><span class="dv" id="dv-chol">0%</span></div>
+      <div class="nutri-line"><span><b>Sodium</b> <span id="out-sodium">0mg</span></span><span class="dv" id="dv-sodium">0%</span></div>
+      <div class="nutri-line"><span><b>Total Carbohydrate</b> <span id="out-carb">0g</span></span><span class="dv" id="dv-carb">0%</span></div>
+      <div class="nutri-line indent"><span>Dietary Fiber <span id="out-fiber">0g</span></span><span class="dv" id="dv-fiber">0%</span></div>
+      <div class="nutri-line indent"><span>Sugars <span id="out-sugar">0g</span></span><span></span></div>
+      <div class="protein-row">Protein <span id="out-protein">0g</span></div>
+      <div class="sodium-flag" id="sodium-flag">This build is over half the FDA's recommended daily sodium limit.</div>
+      <div class="label-foot">*% Daily Value based on a 2,000 calorie diet. Values sourced from Five Guys' official U.S. Nutrition &amp; Allergen Guide. Made-to-order by hand, so your actual meal may vary slightly.</div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <h2>Numbers worth knowing before you order</h2>
+    <ul>
+      <li><b>Fries can outweigh the burger.</b> A Regular order of fries is 953 calories on its own — more than a Cheeseburger. A Large hits 1,314 calories, before you've picked a burger at all.</li>
+      <li><b>"Little" is the easiest cut on the menu.</b> Dropping from two patties to one saves roughly 300 calories and 16g of protein — before touching a single topping.</li>
+      <li><b>Cajun fries and regular fries cost about the same in calories, not sodium.</b> Regular-size Cajun fries carry about 1,293mg of sodium versus 962mg for the same size plain — a 330mg jump for the seasoning alone.</li>
+      <li><b>The free toppings really are free.</b> Lettuce, tomatoes, grilled onions, mushrooms and peppers each run 3–11 calories — the ordering line's "free" claim holds up against the published data.</li>
+      <li><b>Bacon adds more sodium than fat.</b> Two strips add about 210mg of sodium for roughly 5g of fat — worth knowing if you're watching sodium rather than calories.</li>
+    </ul>
+  </div>
+
+  <div class="ad-native-wrap" style="margin-block: 28px; text-align: center;">
+    <script async="async" data-cfasync="false" src="https://pl31845987.profitableratecpmnetwork.com/4eab3cb91e63a2bbedc3d618261e8cb5/invoke.js"></script>
+    <div id="container-4eab3cb91e63a2bbedc3d618261e8cb5"></div>
+  </div>
+
+  <footer>
+    <p><b>Independent tool.</b> EatOutNutrition is not affiliated with, endorsed by, or connected to Five Guys Enterprises, LLC. Nutrition values are drawn from Five Guys' official U.S. Nutrition &amp; Allergen Guide and rounded per FDA convention; because every item is made to order by hand, your actual meal may vary. This information is for general reference only and is not medical or dietary advice.</p>
+  </footer>
+
+</div>
+
+<script>
+// ---- Ingredient data (Five Guys official U.S. Nutrition & Allergen Guide) ----
+// Each item: cal, fat(g), satFat(g), transFat(g), chol(mg), sodium(mg), carb(g), fiber(g), sugar(g), protein(g)
+const PATTY   = {cal:302, fat:17, satFat:8,   transFat:1, chol:60, sodium:50,  carb:0,  fiber:0, sugar:0, protein:16};
+const BUN     = {cal:120, fat:3,  satFat:1,   transFat:0, chol:2,  sodium:170, carb:20, fiber:1, sugar:4, protein:3};
+const DOGBUN  = {cal:220, fat:7,  satFat:2,   transFat:0, chol:4,  sodium:290, carb:33, fiber:1, sugar:6, protein:6};
+const HOTDOG  = {cal:260, fat:25, satFat:9,   transFat:1, chol:60, sodium:750, carb:1,  fiber:0, sugar:0, protein:11};
+const CHEESE  = {cal:70,  fat:6,  satFat:3.5, transFat:0, chol:20, sodium:300, carb:1,  fiber:0, sugar:0, protein:4};
+const BACON   = {cal:73,  fat:5,  satFat:2,   transFat:0, chol:11, sodium:213, carb:0,  fiber:0, sugar:0, protein:6};
+const EGG     = {cal:160, fat:11, satFat:3.5, transFat:0, chol:400,sodium:130, carb:1,  fiber:0, sugar:0, protein:13};
+
+const TOPPINGS = {
+  lettuce:  {label:'Lettuce',        cal:3,  fat:0,satFat:0,transFat:0,chol:0,sodium:1,  carb:1,fiber:0,sugar:0,protein:0},
+  tomatoes: {label:'Tomatoes',       cal:6,  fat:0,satFat:0,transFat:0,chol:0,sodium:50, carb:1,fiber:0,sugar:1,protein:0},
+  grilledOnions:{label:'Grilled onions',cal:3,fat:0,satFat:0,transFat:0,chol:0,sodium:3, carb:1,fiber:0,sugar:1,protein:0},
+  onions:   {label:'Onions',         cal:3,  fat:0,satFat:0,transFat:0,chol:0,sodium:0,  carb:1,fiber:0,sugar:0,protein:0},
+  mushrooms:{label:'Grilled mushrooms',cal:8,fat:0,satFat:0,transFat:0,chol:0,sodium:3,  carb:2,fiber:0,sugar:1,protein:0},
+  peppers:  {label:'Green peppers',  cal:11, fat:0,satFat:0,transFat:0,chol:0,sodium:1,  carb:2,fiber:0,sugar:1,protein:0},
+  jalapenos:{label:'Jalapeño peppers',cal:27,fat:0,satFat:0,transFat:0,chol:0,sodium:105,carb:7,fiber:0,sugar:1,protein:0},
+  pickles:  {label:'Pickles',        cal:0,  fat:0,satFat:0,transFat:0,chol:0,sodium:200,carb:0,fiber:0,sugar:0,protein:0},
+  relish:   {label:'Relish',         cal:30, fat:0,satFat:0,transFat:0,chol:0,sodium:160,carb:5,fiber:0,sugar:4,protein:0},
+};
+
+const SAUCES = {
+  mayo:      {label:'Mayonnaise',    cal:111,fat:11,satFat:1.5,transFat:0,chol:10,sodium:70, carb:0,fiber:0,sugar:0,protein:0},
+  ketchup:   {label:'Ketchup',       cal:16, fat:0, satFat:0,  transFat:0,chol:0, sodium:85, carb:4,fiber:0,sugar:3,protein:0},
+  mustard:   {label:'Mustard',       cal:0,  fat:0, satFat:0,  transFat:0,chol:0, sodium:55, carb:0,fiber:0,sugar:0,protein:0},
+  hotSauce:  {label:'Hot sauce',     cal:0,  fat:0, satFat:0,  transFat:0,chol:0, sodium:2,  carb:0,fiber:0,sugar:0,protein:0},
+  fgSauce:   {label:'Five Guys sauce',cal:169,fat:15,satFat:2.8,transFat:0,chol:10,sodium:300,carb:4,fiber:0,sugar:3,protein:0},
+  cheeseSauce:{label:'Cheese sauce', cal:92, fat:6, satFat:3,  transFat:0,chol:10,sodium:622,carb:7,fiber:0,sugar:2,protein:4},
+};
+
+const FRIES = {
+  none:        {label:'No fries', cal:0,fat:0,satFat:0,transFat:0,chol:0,sodium:0,carb:0,fiber:0,sugar:0,protein:0},
+  little_reg:  {label:'Little · Five Guys style', cal:526, fat:23,satFat:4, transFat:0,chol:0,sodium:531, carb:72, fiber:8, sugar:2,protein:8},
+  regular_reg: {label:'Regular · Five Guys style',cal:953, fat:41,satFat:7, transFat:0,chol:0,sodium:962, carb:131,fiber:15,sugar:4,protein:15},
+  large_reg:   {label:'Large · Five Guys style',  cal:1314,fat:57,satFat:10,transFat:0,chol:0,sodium:1327,carb:181,fiber:21,sugar:6,protein:20},
+  little_cajun:{label:'Little · Cajun style',     cal:540, fat:28,satFat:4, transFat:0,chol:0,sodium:862, carb:75, fiber:8, sugar:2,protein:8},
+  regular_cajun:{label:'Regular · Cajun style',   cal:967, fat:41,satFat:7, transFat:0,chol:0,sodium:1293,carb:134,fiber:15,sugar:4,protein:15},
+  large_cajun: {label:'Large · Cajun style',      cal:1328,fat:57,satFat:10,transFat:0,chol:0,sodium:1658,carb:184,fiber:21,sugar:6,protein:20},
+};
+
+const DV = {fat:78, satFat:20, chol:300, sodium:2300, carb:275, fiber:28};
+
+let state = {
+  mode:'burger',
+  patties:2,
+  dogs:1,
+  cheese:0,
+  bacon:false,
+  egg:false,
+  toppings:new Set(),
+  sauces:new Set(),
+  friesSize:'none',
+  friesStyle:'reg',
+};
+
+function buildGrid(container, dataObj, stateSet, kind){
+  container.innerHTML = '';
+  Object.keys(dataObj).forEach(key=>{
+    const item = dataObj[key];
+    const label = document.createElement('label');
+    label.innerHTML = `<input type="checkbox" data-kind="${kind}" data-key="${key}"> ${item.label} <span class="cal">${item.cal} cal</span>`;
+    container.appendChild(label);
+  });
+  container.querySelectorAll('input').forEach(inp=>{
+    inp.addEventListener('change', e=>{
+      const k = e.target.dataset.key;
+      if(e.target.checked) stateSet.add(k); else stateSet.delete(k);
+      render();
+    });
+  });
+}
+
+function buildFriesControls(){
+  const sizeBox = document.getElementById('fries-size');
+  const sizes = [['none','None'],['little','Little'],['regular','Regular'],['large','Large']];
+  sizeBox.innerHTML = sizes.map(([k,l])=>`<button data-size="${k}" class="${state.friesSize===k?'active':''}">${l}</button>`).join('');
+  sizeBox.querySelectorAll('button').forEach(btn=>{
+    btn.onclick = ()=>{ state.friesSize = btn.dataset.size; buildFriesControls(); render(); };
+  });
+
+  const styleBox = document.getElementById('fries-style');
+  styleBox.innerHTML = `<button data-style="reg" class="${state.friesStyle==='reg'?'active':''}">Five Guys style</button>
+                         <button data-style="cajun" class="${state.friesStyle==='cajun'?'active':''}">Cajun style</button>`;
+  styleBox.querySelectorAll('button').forEach(btn=>{
+    btn.onclick = ()=>{ state.friesStyle = btn.dataset.style; buildFriesControls(); render(); };
+  });
+}
+
+function setMode(m){
+  state.mode = m;
+  document.getElementById('tab-burger').classList.toggle('active', m==='burger');
+  document.getElementById('tab-dog').classList.toggle('active', m==='dog');
+  document.getElementById('burger-controls').style.display = m==='burger' ? 'block':'none';
+  document.getElementById('dog-controls').style.display = m==='dog' ? 'block':'none';
+  render();
+}
+
+function changeVal(field, delta){
+  if(field==='patties'){ state.patties = Math.max(0, Math.min(4, state.patties+delta)); document.getElementById('patties-val').textContent = state.patties + (state.patties===1?' patty':' patties'); }
+  if(field==='dogs'){ state.dogs = Math.max(0, Math.min(3, state.dogs+delta)); document.getElementById('dogs-val').textContent = state.dogs + (state.dogs===1?' hot dog':' hot dogs'); }
+  if(field==='cheese'){ state.cheese = Math.max(0, Math.min(4, state.cheese+delta)); document.getElementById('cheese-val').textContent = state.cheese + (state.cheese===1?' slice':' slices'); }
+  render();
+}
+
+function friesKey(){
+  if(state.friesSize==='none') return 'none';
+  return state.friesSize + '_' + (state.friesStyle==='cajun' ? 'cajun' : 'reg');
+}
+
+function sumAll(){
+  const totals = {cal:0,fat:0,satFat:0,transFat:0,chol:0,sodium:0,carb:0,fiber:0,sugar:0,protein:0};
+  function add(item, qty=1){
+    Object.keys(totals).forEach(k=> totals[k]+= (item[k]||0)*qty );
+  }
+  const bunOn = document.querySelector('input[name="bun"]:checked').value === '1';
+
+  if(state.mode==='burger'){
+    add(PATTY, state.patties);
+    if(bunOn) add(BUN, 1);
+  } else {
+    add(HOTDOG, state.dogs);
+    if(bunOn) add(DOGBUN, state.dogs);
+  }
+  add(CHEESE, state.cheese);
+  if(state.bacon) add(BACON, 1);
+  if(state.egg) add(EGG, 1);
+  state.toppings.forEach(k=> add(TOPPINGS[k]));
+  state.sauces.forEach(k=> add(SAUCES[k]));
+  add(FRIES[friesKey()]);
+
+  return totals;
+}
+
+function pct(val, dv){ return Math.round((val/dv)*100); }
+
+function render(){
+  document.getElementById('bacon').checked = state.bacon;
+  document.getElementById('egg').checked = state.egg;
+
+  const t = sumAll();
+  document.getElementById('out-cal').textContent = Math.round(t.cal);
+  document.getElementById('out-fat').textContent = round1(t.fat)+'g';
+  document.getElementById('out-satfat').textContent = round1(t.satFat)+'g';
+  document.getElementById('out-transfat').textContent = round1(t.transFat)+'g';
+  document.getElementById('out-chol').textContent = Math.round(t.chol)+'mg';
+  document.getElementById('out-sodium').textContent = Math.round(t.sodium)+'mg';
+  document.getElementById('out-carb').textContent = Math.round(t.carb)+'g';
+  document.getElementById('out-fiber').textContent = Math.round(t.fiber)+'g';
+  document.getElementById('out-sugar').textContent = Math.round(t.sugar)+'g';
+  document.getElementById('out-protein').textContent = Math.round(t.protein)+'g';
+
+  document.getElementById('dv-fat').textContent = pct(t.fat, DV.fat)+'%';
+  document.getElementById('dv-satfat').textContent = pct(t.satFat, DV.satFat)+'%';
+  document.getElementById('dv-chol').textContent = pct(t.chol, DV.chol)+'%';
+  document.getElementById('dv-sodium').textContent = pct(t.sodium, DV.sodium)+'%';
+  document.getElementById('dv-carb').textContent = pct(t.carb, DV.carb)+'%';
+  document.getElementById('dv-fiber').textContent = pct(t.fiber, DV.fiber)+'%';
+
+  document.getElementById('sodium-flag').classList.toggle('show', t.sodium >= DV.sodium*0.5);
+
+  const desc = state.mode==='burger'
+    ? `${state.patties} patt${state.patties===1?'y':'ies'}${state.cheese?', '+state.cheese+' cheese':''}${state.bacon?', bacon':''}`
+    : `${state.dogs} hot dog${state.dogs===1?'':'s'}${state.cheese?', '+state.cheese+' cheese':''}${state.bacon?', bacon':''}`;
+  document.getElementById('serving-meta').textContent = desc + (FRIES[friesKey()].cal ? ' + ' + FRIES[friesKey()].label.toLowerCase() : '');
+}
+
+function round1(n){ return Math.round(n*10)/10; }
+
+function applyPreset(name){
+  state.toppings.clear(); state.sauces.clear();
+  document.querySelectorAll('#toppings-grid input, #sauces-grid input').forEach(i=>i.checked=false);
+
+  if(name==='protein'){
+    setMode('burger'); state.patties=2; state.cheese=2; state.bacon=true; state.egg=true;
+    document.querySelector('input[name="bun"][value="1"]').checked=true;
+  } else if(name==='lowcal'){
+    setMode('burger'); state.patties=1; state.cheese=0; state.bacon=false; state.egg=false;
+    document.querySelector('input[name="bun"][value="0"]').checked=true;
+    state.toppings.add('lettuce'); state.toppings.add('tomatoes'); state.toppings.add('grilledOnions');
+    document.querySelectorAll('#toppings-grid input').forEach(i=>{ if(['lettuce','tomatoes','grilledOnions'].includes(i.dataset.key)) i.checked=true; });
+    state.friesSize='none';
+  } else if(name==='lowsodium'){
+    setMode('burger'); state.patties=1; state.cheese=0; state.bacon=false; state.egg=false;
+    document.querySelector('input[name="bun"][value="1"]').checked=true;
+    state.toppings.add('lettuce'); state.toppings.add('tomatoes'); state.toppings.add('onions');
+    document.querySelectorAll('#toppings-grid input').forEach(i=>{ if(['lettuce','tomatoes','onions'].includes(i.dataset.key)) i.checked=true; });
+    state.friesSize='none';
+  } else if(name==='reset'){
+    setMode('burger'); state.patties=2; state.cheese=0; state.bacon=false; state.egg=false;
+    document.querySelector('input[name="bun"][value="1"]').checked=true;
+    state.friesSize='none';
+  }
+  document.getElementById('patties-val').textContent = state.patties + (state.patties===1?' patty':' patties');
+  document.getElementById('cheese-val').textContent = state.cheese + (state.cheese===1?' slice':' slices');
+  buildFriesControls();
+  render();
+}
+
+// init
+buildGrid(document.getElementById('toppings-grid'), TOPPINGS, state.toppings, 'topping');
+buildGrid(document.getElementById('sauces-grid'), SAUCES, state.sauces, 'sauce');
+buildFriesControls();
+render();
+</script>
+<script src="https://pl31756017.profitableratecpmnetwork.com/c9/52/ae/c952aef428e10cfd8778b8a77675fe30.js"></script>
+</body>
+</html>

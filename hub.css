@@ -1,0 +1,58 @@
+/* Brand picker cards — loaded after styles.css. Used by the homepage hub
+   and the About page (both feature a Jersey Mike's / Chipotle picker);
+   the brand pages themselves don't load this file. */
+
+.brand-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
+}
+@media (max-width: 700px) { .brand-grid { grid-template-columns: 1fr; } }
+
+.brand-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 14px;
+  text-decoration: none; color: inherit;
+  transition: transform var(--dur-lg) var(--ease), box-shadow var(--dur-lg) var(--ease), border-color var(--dur) var(--ease);
+}
+.brand-card::before {
+  content: ""; position: absolute; z-index: 0; inset: -40% -30% auto auto; width: 220px; height: 220px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--dot-a) 22%, transparent), transparent 70%);
+  opacity: .8; transition: opacity var(--dur-lg) var(--ease), transform var(--dur-lg) var(--ease);
+  pointer-events: none;
+}
+.brand-card > * { position: relative; z-index: 1; }
+.brand-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--dot-a) 40%, var(--hair)); }
+.brand-card:hover::before { opacity: 1; transform: scale(1.12); }
+.brand-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.brand-card-top { display: flex; align-items: center; gap: 12px; }
+.brand-dot {
+  width: 40px; height: 40px; border-radius: var(--r); flex-shrink: 0;
+  background: linear-gradient(155deg, var(--dot-a), var(--dot-b));
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--dot-a) 60%, transparent), inset 0 0 0 1px rgba(255,255,255,.18);
+  display: grid; place-items: center; font-size: 19px;
+}
+.brand-card.jm .brand-dot::before { content: "🥪"; }
+.brand-card.cx .brand-dot::before { content: "🌯"; }
+.brand-card.jm { --dot-a: #0B6B58; --dot-b: #3FA98C; }
+.brand-card.cx { --dot-a: #C0430F; --dot-b: #E0670F; }
+.brand-card.fg { --dot-a: #B3241D; --dot-b: #E3B23C; }
+.brand-card.fg .brand-dot::before { content: "🍔"; }
+
+.brand-card h3 { font-size: 20px; margin: 0; }
+.brand-card .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 2px 0 0; }
+.brand-card p.desc { color: var(--ink-2); font-size: 14.5px; margin: 0; flex-grow: 1; }
+
+.brand-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+.brand-stats div { display: flex; flex-direction: column; }
+.brand-stats b { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--dot-a); }
+.brand-stats span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+
+.brand-card .btn { align-self: flex-start; margin-top: 2px; }
+.brand-card .btn { background: linear-gradient(135deg, var(--dot-a), var(--dot-b)); border-color: transparent; }
+.brand-card .btn:hover { box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--dot-a) 65%, transparent); }
+
+.roadmap-note {
+  display: flex; align-items: center; gap: 10px; margin-top: 20px;
+  padding: 12px 14px; border: 1px dashed var(--hair); border-radius: var(--r);
+  font-size: 13.5px; color: var(--ink-2);
+}

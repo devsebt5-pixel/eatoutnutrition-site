@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" data-subnav="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jersey Mike's Nutrition Calculator | EatOutNutrition</title>
+<meta name="description" content="Jersey Mike's nutrition calculator built from the brand's published ingredient data. Customize any sub and see calories, protein, carbs and sodium instantly.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/">
+<meta name="theme-color" content="#0B6B58">
+
+<!-- Open Graph / Twitter -->
+<meta property="og:title" content="Jersey Mike's Nutrition Calculator">
+<meta property="og:description" content="Build any Jersey Mike's order and see exact calories, protein, carbs, fat and sodium. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/">
+<meta property="og:site_name" content="EatOutNutrition">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://eatoutnutrition.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EatOutNutrition — Jersey Mike's Nutrition Calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jersey Mike's Nutrition Calculator">
+<meta name="twitter:description" content="Build any Jersey Mike's order and see exact calories, protein, carbs, fat and sodium. Free, no signup.">
+<meta name="twitter:image" content="https://eatoutnutrition.com/og-image.png">
+<meta name="twitter:image:alt" content="EatOutNutrition — Jersey Mike's Nutrition Calculator">
+
+<!-- Icons -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<script src="../early.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-709GQK4L75"></script>
+<script src="../analytics.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EatOutNutrition — Jersey Mike's Nutrition Calculator",
+  "url": "https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/",
+  "description": "Build any Jersey Mike's order and see exact calories, protein, carbs, fat and sodium. Every size, every bread, Mike's Way on or off, sub in a tub. Free, no signup.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any (runs in browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "EatOutNutrition", "url": "https://eatoutnutrition.com/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's the healthiest thing to order at Jersey Mike's?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A mini chicken sub — the Chicken Philly or a grilled chicken cheese steak — ordered with light oil and no mayo. You land near 400 calories with 25–30g of protein. If sodium is your concern rather than calories, the hot veggie options run noticeably lower than anything cured."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the lowest calorie item on the menu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Among the subs, the lightest regular is around 600 calories and the lightest mini is closer to 400. Turn the oil down and a mini drops under 350. The calculator shows you the exact figure for any combination — the menu table also sorts by calories if you want the full ranking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many calories does Mike's Way add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 280 on a regular sub, 144 on a mini, and over 550 on a giant. Almost all of it is the olive oil blend — the onions, lettuce and tomatoes together add under 30 calories."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a sub in a tub actually lower calorie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, by roughly 300 calories on a regular, because you're removing about 310 calories of bread. The bigger change is carbohydrate: from roughly 70g down to under 15g. Protein and fat stay essentially the same."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free PDF of Jersey Mike's nutrition information?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Jersey Mike's publishes its nutrition data on its own site, and this calculator is built directly from it. The table gives you the same numbers in a form you can sort and filter, which a PDF can't do. Use your browser's print function if you want a paper copy of any view."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are these numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They come from Jersey Mike's published per-ingredient data, summed the same way the brand's own calculator sums them. Real sandwiches are made by hand, so the amount of oil, meat or cheese you actually get will vary. Treat the figures as a close estimate, not a laboratory measurement."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#builder">Skip to the calculator</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">EatOut<em>Nutrition</em></span>
+    </a>
+    <nav class="nav" aria-label="Site">
+      <a href="#top">Jersey Mike's</a>
+      <a href="../chipotle-nutrition-calculator/">Chipotle</a>
+      <a href="../five-guys-nutrition-calculator/">Five Guys</a>
+      <a href="../faq/">Calorie FAQ</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="On this page">
+  <div class="wrap subnav-inner">
+    <a href="#builder">Calculator</a>
+    <a href="#menu">Full menu</a>
+    <a href="#guides">Guides</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="kicker">Jersey Mike's</p>
+      <h1>Jersey Mike's Nutrition Calculator</h1>
+      <p class="lede">Build your exact order — size, bread, toppings, extras — and watch the calories, protein, carbs and sodium update as you go. A regular sub runs <strong>about 820&ndash;1,160 calories</strong> once it's made Mike's Way. Here's what yours actually costs.</p>
+      <ul class="hero-facts">
+        <li><b id="stat-items">&mdash;</b><span>menu items</span></li>
+        <li><b id="stat-sizes">&mdash;</b><span>sizes &amp; formats</span></li>
+        <li><b id="stat-ing">&mdash;</b><span>ingredients tracked</span></li>
+        <li><b>Free</b><span>no signup</span></li>
+      </ul>
+    </div>
+    <figure class="hero-media">
+      <img src="../images/jersey-mikes-hero.jpg" width="1200" height="900" alt="A cold-cut sub sandwich with banana peppers, red onion and provolone" loading="eager" fetchpriority="high">
+      <figcaption>Photo: <a href="https://www.flickr.com/photos/89575217@N00/4845597086" rel="license noopener" target="_blank">Sean Hackbarth</a> / <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a></figcaption>
+    </figure>
+  </section>
+
+  <div
+    class="ad-banner-728x90"
+    style="
+      min-height: 90px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    "
+  >
+    <script type="text/javascript">
+      atOptions = {
+        key: "49843310905e7d6aaf13a47fb47e8623",
+        format: "iframe",
+        height: 90,
+        width: 728,
+        params: {},
+      };
+    </script>
+    <script
+      type="text/javascript"
+      src="https://www.highrevenueformat.com/49843310905e7d6aaf13a47fb47e8623/invoke.js"
+    ></script>
+  </div>
+
+  <!-- ============ BUILDER ============ -->
+  <section id="builder" class="wrap tool" aria-labelledby="builder-h">
+    <div class="section-head">
+      <h2 id="builder-h">Build your order</h2>
+      <p>Pick an item, then turn ingredients on and off. Everything recalculates instantly.</p>
+    </div>
+
+    <div class="tool-grid">
+
+      <div class="panel build">
+        <div class="field-row">
+          <div class="field">
+            <label for="f-cat">Menu section</label>
+            <select id="f-cat"></select>
+          </div>
+          <div class="field">
+            <label for="f-size">Size / format</label>
+            <select id="f-size"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-search">Item</label>
+          <input id="f-search" type="search" placeholder="Search 85 items — try &ldquo;club&rdquo; or &ldquo;philly&rdquo;" autocomplete="off">
+          <div id="f-list" class="itemlist" role="listbox" aria-label="Menu items"></div>
+        </div>
+
+        <div class="quickrow">
+          <button type="button" id="btn-mw" class="chip-btn" aria-pressed="true">Mike's Way</button>
+          <button type="button" id="btn-nobread" class="chip-btn" aria-pressed="false">No bread</button>
+          <button type="button" id="btn-reset" class="chip-btn ghost">Reset to standard</button>
+        </div>
+
+        <div id="groups" class="groups"></div>
+      </div>
+
+      <div class="panel results" id="results">
+        <div class="res-head">
+          <p class="res-name" id="r-name">&mdash;</p>
+          <p class="res-sub" id="r-sub">&mdash;</p>
+        </div>
+
+        <div class="cal-block">
+          <div class="cal-figure">
+            <b id="r-cal">0</b>
+            <span>calories</span>
+          </div>
+          <div class="donut-wrap">
+            <svg id="donut" viewBox="0 0 120 120" role="img" aria-labelledby="donut-t">
+              <title id="donut-t">Share of calories from protein, carbohydrate and fat</title>
+              <circle class="donut-track" cx="60" cy="60" r="46" fill="none" stroke-width="15"></circle>
+              <circle id="arc-p" class="arc" cx="60" cy="60" r="46" fill="none" stroke-width="15" transform="rotate(-90 60 60)"></circle>
+              <circle id="arc-c" class="arc" cx="60" cy="60" r="46" fill="none" stroke-width="15" transform="rotate(-90 60 60)"></circle>
+              <circle id="arc-f" class="arc" cx="60" cy="60" r="46" fill="none" stroke-width="15" transform="rotate(-90 60 60)"></circle>
+            </svg>
+          </div>
+        </div>
+
+        <ul class="legend" id="legend">
+          <li><i class="sw sw-p"></i>Protein <b id="r-protein">0g</b><span id="r-protein-pc">0%</span></li>
+          <li><i class="sw sw-c"></i>Carbs <b id="r-carb">0g</b><span id="r-carb-pc">0%</span></li>
+          <li><i class="sw sw-f"></i>Fat <b id="r-fat">0g</b><span id="r-fat-pc">0%</span></li>
+        </ul>
+
+        <div id="sodium-flag" class="flag" hidden></div>
+
+        <table class="nutri">
+          <caption class="vh">Full nutrition for the current build</caption>
+          <tbody id="nutri-body"></tbody>
+        </table>
+
+        <p class="allergen-line" id="r-allergens"></p>
+
+        <div class="res-actions">
+          <button type="button" id="btn-compare" class="btn">Add to compare</button>
+          <button type="button" id="btn-copy" class="btn ghost">Copy for tracker</button>
+          <button type="button" id="btn-link" class="btn ghost">Copy link</button>
+        </div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div id="compare" class="compare" hidden>
+      <div class="section-head tight">
+        <h3>Side by side</h3>
+        <button type="button" id="btn-clearcmp" class="linkish">Clear all</button>
+      </div>
+      <div class="cmp-scroll"><table class="cmp" id="cmp-table"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ MENU EXPLORER ============ -->
+  <section id="menu" class="wrap" aria-labelledby="menu-h">
+    <div class="section-head">
+      <h2 id="menu-h">Full menu, sorted how you need it</h2>
+      <p>Every item as it's normally served. Click a column to sort — protein per 100 calories is the one the gym crowd wants and nobody else publishes.</p>
+    </div>
+
+    <div class="filters">
+      <div class="field compact">
+        <label for="m-size">Size</label>
+        <select id="m-size"></select>
+      </div>
+      <div class="field compact grow">
+        <label for="m-search">Search</label>
+        <input id="m-search" type="search" placeholder="Filter by name…" autocomplete="off">
+      </div>
+      <div class="field compact">
+        <label for="m-allergen">Exclude allergen</label>
+        <select id="m-allergen">
+          <option value="">None</option>
+          <option value="milk">Milk</option>
+          <option value="wheat">Wheat</option>
+          <option value="egg">Egg</option>
+          <option value="soy">Soy</option>
+          <option value="fish">Fish</option>
+          <option value="shellfish">Shellfish</option>
+          <option value="peanut">Peanut</option>
+          <option value="tree_nuts">Tree nuts</option>
+          <option value="sesame">Sesame</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chiprow" id="diet-chips">
+      <button type="button" class="chip-btn" data-diet="lowcal" aria-pressed="false">Under 600 cal</button>
+      <button type="button" class="chip-btn" data-diet="protein" aria-pressed="false">30g+ protein</button>
+      <button type="button" class="chip-btn" data-diet="lowcarb" aria-pressed="false">Under 25g carbs</button>
+      <button type="button" class="chip-btn" data-diet="lowsodium" aria-pressed="false">Under 1,200mg sodium</button>
+    </div>
+
+    <div class="table-scroll">
+      <table class="menu" id="menu-table">
+        <thead>
+          <tr>
+            <th scope="col" data-sort="name" class="sortable">Item</th>
+            <th scope="col" data-sort="cal" class="sortable num">Cal</th>
+            <th scope="col" data-sort="protein" class="sortable num">Protein</th>
+            <th scope="col" data-sort="carb" class="sortable num">Carbs</th>
+            <th scope="col" data-sort="fat" class="sortable num">Fat</th>
+            <th scope="col" data-sort="sodium" class="sortable num">Sodium</th>
+            <th scope="col" data-sort="ppc" class="sortable num">Pro/100cal</th>
+          </tr>
+        </thead>
+        <tbody id="menu-body"><tr><td><a class="linkish" href="../#b=716.2.371" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">GF Snickerdoodle</a><span class="cat">Sides, Drinks, &amp; Desserts</span></td><td class="num">210</td><td class="num">1g</td><td class="num">34g</td><td class="num">8g</td><td class="num">150mg</td><td class="num">0.5</td></tr>
+<tr><td><a class="linkish" href="../#b=169.2.187" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Juice</a><span class="cat">Sides, Drinks, &amp; Desserts</span></td><td class="num">210</td><td class="num">3g</td><td class="num">51g</td><td class="num">0g</td><td class="num">30mg</td><td class="num">1.4</td></tr>
+<tr><td><a class="linkish" href="../#b=116.2.447" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Tastykake</a><span class="cat">Sides, Drinks, &amp; Desserts</span></td><td class="num">220</td><td class="num">2g</td><td class="num">39g</td><td class="num">7g</td><td class="num">150mg</td><td class="num">0.9</td></tr>
+<tr><td><a class="linkish" href="../#b=117.2.205" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Chips</a><span class="cat">Sides, Drinks, &amp; Desserts</span></td><td class="num">240</td><td class="num">3g</td><td class="num">23g</td><td class="num">16g</td><td class="num">250mg</td><td class="num">1.3</td></tr>
+<tr><td><a class="linkish" href="../#b=87.2.331" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Fountain Drink</a><span class="cat">Sides, Drinks, &amp; Desserts</span></td><td class="num">279</td><td class="num">0g</td><td class="num">76g</td><td class="num">0g</td><td class="num">59mg</td><td class="num">0</td></tr>
+<tr><td><a class="linkish" href="../#b=113.2.473" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Cookie</a><span class="cat">Sides, Drinks, &amp; Desserts</span></td><td class="num">280</td><td class="num">3g</td><td class="num">37g</td><td class="num">14g</td><td class="num">220mg</td><td class="num">1.1</td></tr>
+<tr><td><a class="linkish" href="../#b=115.2.180" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Brownie</a><span class="cat">Sides, Drinks, &amp; Desserts</span></td><td class="num">500</td><td class="num">5g</td><td class="num">62g</td><td class="num">28g</td><td class="num">181mg</td><td class="num">1.1</td></tr>
+<tr><td><a class="linkish" href="../#b=603.2.16-22-64-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#87 Teriyaki Chicken</a><span class="cat">Miscellaneous</span></td><td class="num">605</td><td class="num">46g</td><td class="num">65g</td><td class="num">17g</td><td class="num">1,721mg</td><td class="num">7.6</td></tr>
+<tr><td><a class="linkish" href="../#b=140.2.2-22-65-176" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#4 Ham, Egg and Cheese</a><span class="cat">Breakfast</span></td><td class="num">635</td><td class="num">39g</td><td class="num">64g</td><td class="num">25g</td><td class="num">2,100mg</td><td class="num">6.2</td></tr>
+<tr><td><a class="linkish" href="../#b=695.2.22-32-65-291-402" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#16 Halal Chicken Philly</a><span class="cat">Hot Subs</span></td><td class="num">661</td><td class="num">49g</td><td class="num">69g</td><td class="num">20g</td><td class="num">1,901mg</td><td class="num">7.3</td></tr>
+<tr><td><a class="linkish" href="../#b=143.2.1-23-31-65-70-176" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#7 Bacon, Egg, Cheese, Peppers and Mushrooms</a><span class="cat">Breakfast</span></td><td class="num">662</td><td class="num">37g</td><td class="num">61g</td><td class="num">30g</td><td class="num">1,487mg</td><td class="num">5.6</td></tr>
+<tr><td><a class="linkish" href="../#b=138.2.1-22-65-176" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#2 Bacon, Egg and Cheese</a><span class="cat">Breakfast</span></td><td class="num">672</td><td class="num">35g</td><td class="num">62g</td><td class="num">32g</td><td class="num">1,801mg</td><td class="num">5.3</td></tr>
+<tr><td><a class="linkish" href="../#b=12.2.16-22-32-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#16 Mike's Chicken Philly</a><span class="cat">Hot Subs</span></td><td class="num">684</td><td class="num">48g</td><td class="num">73g</td><td class="num">22g</td><td class="num">2,188mg</td><td class="num">7.1</td></tr>
+<tr><td><a class="linkish" href="../#b=27.2.16-22-32-64-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Teriyaki Chicken Sub</a><span class="cat">Hot Subs</span></td><td class="num">684</td><td class="num">48g</td><td class="num">73g</td><td class="num">22g</td><td class="num">2,188mg</td><td class="num">7.1</td></tr>
+<tr><td><a class="linkish" href="../#b=144.2.1-2-23-31-65-70-176" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#8 Cheese, Ham, Bacon, Peppers and Mushrooms</a><span class="cat">Breakfast</span></td><td class="num">701</td><td class="num">43g</td><td class="num">62g</td><td class="num">31g</td><td class="num">1,819mg</td><td class="num">6.1</td></tr>
+<tr><td><a class="linkish" href="../#b=141.2.17-22-65-176" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#5 Steak, Egg and Cheese</a><span class="cat">Breakfast</span></td><td class="num">706</td><td class="num">53g</td><td class="num">62g</td><td class="num">26g</td><td class="num">1,544mg</td><td class="num">7.5</td></tr>
+<tr><td><a class="linkish" href="../#b=158.2.17-28-65" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#19 BBQ Beef</a><span class="cat">Hot Subs</span></td><td class="num">708</td><td class="num">60g</td><td class="num">87g</td><td class="num">11g</td><td class="num">1,811mg</td><td class="num">8.5</td></tr>
+<tr><td><a class="linkish" href="../#b=602.2.23-24-31-65-70-73-75-198-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#54 Big Kahuna Hot Veggie</a><span class="cat">Miscellaneous</span></td><td class="num">715</td><td class="num">39g</td><td class="num">67g</td><td class="num">33g</td><td class="num">1,307mg</td><td class="num">5.5</td></tr>
+<tr><td><a class="linkish" href="../#b=731.2.2-8-10-23-65-73-75-158-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Mike's Hot Italian</a><span class="cat">Hot Subs</span></td><td class="num">716</td><td class="num">43g</td><td class="num">72g</td><td class="num">29g</td><td class="num hi">3,068mg</td><td class="num">5.9</td></tr>
+<tr><td><a class="linkish" href="../#b=733.2.2-8-10-23-65-73-75-158-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Mike's Hot Italian</a><span class="cat">Deals</span></td><td class="num">716</td><td class="num">43g</td><td class="num">72g</td><td class="num">29g</td><td class="num hi">3,068mg</td><td class="num">5.9</td></tr>
+<tr><td><a class="linkish" href="../#b=697.2.22-29-31-32-65-291-402" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#55 Halal Big Kahuna Chicken Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">719</td><td class="num">51g</td><td class="num">72g</td><td class="num">25g</td><td class="num hi">2,454mg</td><td class="num">7.1</td></tr>
+<tr><td><a class="linkish" href="../#b=19.2.7-24-39-57-65" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#20 Grilled Pastrami Reuben</a><span class="cat">Hot Subs</span></td><td class="num">721</td><td class="num">42g</td><td class="num">74g</td><td class="num">30g</td><td class="num">1,915mg</td><td class="num">5.8</td></tr>
+<tr><td><a class="linkish" href="../#b=16.2.16-22-29-31-32-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#55 Big Kahuna Chicken Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">741</td><td class="num">51g</td><td class="num">75g</td><td class="num">26g</td><td class="num hi">2,741mg</td><td class="num">6.9</td></tr>
+<tr><td><a class="linkish" href="../#b=11.2.15-22-32-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#17 Mike's Famous Philly</a><span class="cat">Hot Subs</span></td><td class="num">748</td><td class="num">46g</td><td class="num">74g</td><td class="num">30g</td><td class="num">2,165mg</td><td class="num">6.1</td></tr>
+<tr><td><a class="linkish" href="../#b=692.2.22-32-65-291-401" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#17 Halal Steak Philly</a><span class="cat">Hot Subs</span></td><td class="num">756</td><td class="num">42g</td><td class="num">69g</td><td class="num">31g</td><td class="num">1,992mg</td><td class="num">5.6</td></tr>
+<tr><td><a class="linkish" href="../#b=22.2.1-35-65-73-75" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#1 BLT</a><span class="cat">Cold Subs</span></td><td class="num">788</td><td class="num">29g</td><td class="num">64g</td><td class="num">48g</td><td class="num">1,633mg</td><td class="num">3.6</td></tr>
+<tr><td><a class="linkish" href="../#b=663.2.23-26-27-38-42-65-73-75-76-317" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#7 Halal Turkey Breast and Provolone</a><span class="cat">Miscellaneous</span></td><td class="num">795</td><td class="num">39g</td><td class="num">71g</td><td class="num">40g</td><td class="num">1,986mg</td><td class="num">5</td></tr>
+<tr><td><a class="linkish" href="../#b=15.2.15-22-29-31-32-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#56 Big Kahuna Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">803</td><td class="num">49g</td><td class="num">76g</td><td class="num">35g</td><td class="num hi">2,717mg</td><td class="num">6.1</td></tr>
+<tr><td><a class="linkish" href="../#b=23.2.3-9-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#4 The Number Four</a><span class="cat">Cold Subs</span></td><td class="num">806</td><td class="num">37g</td><td class="num">70g</td><td class="num">43g</td><td class="num">1,851mg</td><td class="num">4.6</td></tr>
+<tr><td><a class="linkish" href="../#b=694.2.22-29-31-32-65-291-401" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#56 Halal Big Kahuna Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">811</td><td class="num">45g</td><td class="num">71g</td><td class="num">35g</td><td class="num hi">2,545mg</td><td class="num">5.5</td></tr>
+<tr><td><a class="linkish" href="../#b=2.2.2-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#3 Ham and Provolone</a><span class="cat">Cold Subs</span></td><td class="num">817</td><td class="num">38g</td><td class="num">68g</td><td class="num">44g</td><td class="num">1,962mg</td><td class="num">4.7</td></tr>
+<tr><td><a class="linkish" href="../#b=5.2.11-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#7 Turkey and Provolone</a><span class="cat">Cold Subs</span></td><td class="num">817</td><td class="num">45g</td><td class="num">67g</td><td class="num">41g</td><td class="num">1,976mg</td><td class="num">5.5</td></tr>
+<tr><td><a class="linkish" href="../#b=1.2.2-3-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#2 Jersey Shore's Favorite</a><span class="cat">Cold Subs</span></td><td class="num">824</td><td class="num">39g</td><td class="num">69g</td><td class="num">44g</td><td class="num">2,009mg</td><td class="num">4.8</td></tr>
+<tr><td><a class="linkish" href="../#b=662.2.23-26-27-38-42-65-73-75-76-316" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#6 Halal Roast Beef and Provolone</a><span class="cat">Miscellaneous</span></td><td class="num">830</td><td class="num">44g</td><td class="num">70g</td><td class="num">43g</td><td class="num">1,974mg</td><td class="num">5.3</td></tr>
+<tr><td><a class="linkish" href="../#b=665.2.23-26-27-38-42-65-73-75-76-318" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Halal Sliced Buffalo Chicken Sub</a><span class="cat">Miscellaneous</span></td><td class="num">834</td><td class="num">43g</td><td class="num">70g</td><td class="num">41g</td><td class="num">1,967mg</td><td class="num">5.2</td></tr>
+<tr><td><a class="linkish" href="../#b=4.2.2-3-9-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#5 The Super Sub</a><span class="cat">Cold Subs</span></td><td class="num">837</td><td class="num">42g</td><td class="num">70g</td><td class="num">44g</td><td class="num">2,121mg</td><td class="num">5</td></tr>
+<tr><td><a class="linkish" href="../#b=137.2.22-65-175-176" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#1 Porkroll, Egg and Cheese</a><span class="cat">Breakfast</span></td><td class="num">838</td><td class="num">40g</td><td class="num">64g</td><td class="num">48g</td><td class="num">2,257mg</td><td class="num">4.8</td></tr>
+<tr><td><a class="linkish" href="../#b=698.2.22-52-55-65-73-75-402" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#44 Halal Buffalo Chicken Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">872</td><td class="num">50g</td><td class="num">69g</td><td class="num">43g</td><td class="num hi">3,302mg</td><td class="num">5.8</td></tr>
+<tr><td><a class="linkish" href="../#b=24.2.2-10-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#11 Stickball Special</a><span class="cat">Cold Subs</span></td><td class="num">887</td><td class="num">39g</td><td class="num">68g</td><td class="num">51g</td><td class="num">2,171mg</td><td class="num">4.4</td></tr>
+<tr><td><a class="linkish" href="../#b=571.2.16-22-52-55-65-73-75" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#44 Buffalo Chicken Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">894</td><td class="num">50g</td><td class="num">73g</td><td class="num">44g</td><td class="num hi">3,588mg</td><td class="num">5.6</td></tr>
+<tr><td><a class="linkish" href="../#b=309.2.8-16-22-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">ChixRoni LTO</a><span class="cat">Hot Subs</span></td><td class="num">899</td><td class="num">59g</td><td class="num">73g</td><td class="num">42g</td><td class="num hi">2,952mg</td><td class="num">6.5</td></tr>
+<tr><td><a class="linkish" href="../#b=699.2.22-35-65-73-75-402" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#31 Halal Chicken California</a><span class="cat">Hot Subs</span></td><td class="num">909</td><td class="num">49g</td><td class="num">67g</td><td class="num">49g</td><td class="num">1,861mg</td><td class="num">5.4</td></tr>
+<tr><td><a class="linkish" href="../#b=7.2.17-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#6 Roast Beef and Provolone</a><span class="cat">Cold Subs</span></td><td class="num">913</td><td class="num">57g</td><td class="num">66g</td><td class="num">46g</td><td class="num">1,324mg</td><td class="num">6.2</td></tr>
+<tr><td><a class="linkish" href="../#b=573.2.1-16-22-56-65-73-75" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#26 Bacon Ranch Chicken Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">924</td><td class="num">55g</td><td class="num">72g</td><td class="num">47g</td><td class="num hi">2,485mg</td><td class="num">6</td></tr>
+<tr><td><a class="linkish" href="../#b=569.2.16-22-35-65-73-75" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#31 California Chicken Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">932</td><td class="num">49g</td><td class="num">70g</td><td class="num">51g</td><td class="num">2,148mg</td><td class="num">5.3</td></tr>
+<tr><td><a class="linkish" href="../#b=696.2.22-32-54-65-291-402" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#42 Halal Chipotle Chicken Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">951</td><td class="num">49g</td><td class="num">71g</td><td class="num">52g</td><td class="num">2,260mg</td><td class="num">5.2</td></tr>
+<tr><td><a class="linkish" href="../#b=3.2.23-24-26-27-38-42-65-70-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#14 The Veggie</a><span class="cat">Cold Subs</span></td><td class="num">954</td><td class="num">39g</td><td class="num">69g</td><td class="num">59g</td><td class="num">1,310mg</td><td class="num">4.1</td></tr>
+<tr><td><a class="linkish" href="../#b=729.2.26-27-38-42-65-73-75-76-488" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Chicken Salad</a><span class="cat">Cold Subs</span></td><td class="num">954</td><td class="num">33g</td><td class="num">68g</td><td class="num">61g</td><td class="num">1,479mg</td><td class="num">3.5</td></tr>
+<tr><td><a class="linkish" href="../#b=736.2.26-27-38-42-65-73-75-76-488" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Chicken Salad</a><span class="cat">Deals</span></td><td class="num">954</td><td class="num">33g</td><td class="num">68g</td><td class="num">61g</td><td class="num">1,479mg</td><td class="num">3.5</td></tr>
+<tr><td><a class="linkish" href="../#b=8.2.2-3-8-9-10-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#13 The Original Italian</a><span class="cat">Cold Subs</span></td><td class="num">956</td><td class="num">47g</td><td class="num">71g</td><td class="num">54g</td><td class="num hi">2,571mg</td><td class="num">4.9</td></tr>
+<tr><td><a class="linkish" href="../#b=25.2.8-17-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#12 Cancro Special</a><span class="cat">Cold Subs</span></td><td class="num">966</td><td class="num">59g</td><td class="num">66g</td><td class="num">51g</td><td class="num">1,505mg</td><td class="num">6.1</td></tr>
+<tr><td><a class="linkish" href="../#b=14.2.16-22-32-54-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#42 Chipotle Chicken Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">973</td><td class="num">49g</td><td class="num">75g</td><td class="num">53g</td><td class="num hi">2,547mg</td><td class="num">5</td></tr>
+<tr><td><a class="linkish" href="../#b=402.2.1-11-23-26-27-38-42-65-73-75-76-198" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">California Club Sub</a><span class="cat">Cold Subs</span></td><td class="num">978</td><td class="num">52g</td><td class="num">72g</td><td class="num">55g</td><td class="num">2,241mg</td><td class="num">5.3</td></tr>
+<tr><td><a class="linkish" href="../#b=268.2.8-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Pepperoni &amp; Cheese</a><span class="cat">Cold Subs</span></td><td class="num">1,004</td><td class="num">33g</td><td class="num">69g</td><td class="num">67g</td><td class="num">2,035mg</td><td class="num">3.3</td></tr>
+<tr><td><a class="linkish" href="../#b=13.2.15-22-32-54-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#43 Chipotle Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">1,038</td><td class="num">47g</td><td class="num">76g</td><td class="num">62g</td><td class="num hi">2,524mg</td><td class="num">4.5</td></tr>
+<tr><td><a class="linkish" href="../#b=273.2.10-23-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Salami and Cheese</a><span class="cat">Cold Subs</span></td><td class="num">1,038</td><td class="num">36g</td><td class="num">69g</td><td class="num">69g</td><td class="num hi">2,385mg</td><td class="num">3.5</td></tr>
+<tr><td><a class="linkish" href="../#b=693.2.22-32-54-65-291-401" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#43 Halal Chipotle Cheese Steak</a><span class="cat">Hot Subs</span></td><td class="num">1,046</td><td class="num">43g</td><td class="num">71g</td><td class="num">63g</td><td class="num hi">2,352mg</td><td class="num">4.1</td></tr>
+<tr><td><a class="linkish" href="../#b=6.2.14-26-27-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#10 Tuna Fish</a><span class="cat">Cold Subs</span></td><td class="num">1,062</td><td class="num">33g</td><td class="num">67g</td><td class="num">75g</td><td class="num">1,348mg</td><td class="num">3.1</td></tr>
+<tr><td><a class="linkish" href="../#b=219.2.11-23-26-27-38-42-54-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Chipotle Turkey Sub</a><span class="cat">Cold Subs</span></td><td class="num">1,089</td><td class="num">42g</td><td class="num">68g</td><td class="num">73g</td><td class="num">2,180mg</td><td class="num">3.8</td></tr>
+<tr><td><a class="linkish" href="../#b=139.2.22-65-176-178" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#3 Sausage, Egg and Cheese</a><span class="cat">Breakfast</span></td><td class="num">1,124</td><td class="num">43g</td><td class="num">62g</td><td class="num">77g</td><td class="num">2,264mg</td><td class="num">3.8</td></tr>
+<tr><td><a class="linkish" href="../#b=574.2.1-11-23-26-27-35-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">Turkey Club Sub</a><span class="cat">Cold Subs</span></td><td class="num">1,128</td><td class="num">47g</td><td class="num">67g</td><td class="num">76g</td><td class="num">2,238mg</td><td class="num">4.1</td></tr>
+<tr><td><a class="linkish" href="../#b=9.2.1-2-11-23-26-27-35-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#8 Club Sub</a><span class="cat">Cold Subs</span></td><td class="num">1,163</td><td class="num">50g</td><td class="num">68g</td><td class="num">78g</td><td class="num hi">2,564mg</td><td class="num">4.3</td></tr>
+<tr><td><a class="linkish" href="../#b=664.2.24-26-27-35-38-42-65-73-75-76-316-317-319" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#9 Halal Club Supreme</a><span class="cat">Miscellaneous</span></td><td class="num">1,182</td><td class="num">56g</td><td class="num">75g</td><td class="num">75g</td><td class="num hi">2,660mg</td><td class="num">4.8</td></tr>
+<tr><td><a class="linkish" href="../#b=10.2.1-11-17-24-26-27-35-38-42-65-73-75-76" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#9 Club Supreme</a><span class="cat">Cold Subs</span></td><td class="num">1,191</td><td class="num">59g</td><td class="num">67g</td><td class="num">77g</td><td class="num">2,051mg</td><td class="num">5</td></tr>
+<tr><td><a class="linkish" href="../#b=604.2.15-22-64-65-291" style="text-decoration:none;color:inherit;font-weight:500" title="Open in the calculator">#88 Teriyaki Steak</a><span class="cat">Miscellaneous</span></td><td class="num">1,945</td><td class="num">178g</td><td class="num">90g</td><td class="num">98g</td><td class="num hi">4,310mg</td><td class="num">9.1</td></tr></tbody>
+      </table>
+    </div>
+    <p class="tablenote" id="menu-count"></p>
+  </section>
+
+  <!-- ============ GUIDES ============ -->
+  <section id="guides" class="wrap guides" aria-labelledby="guides-h">
+    <h2 id="guides-h" class="vh">Guides</h2>
+
+    <article class="guide reveal">
+      <h3>What &ldquo;Mike's Way&rdquo; actually adds</h3>
+      <p>Mike's Way is onions, lettuce, tomatoes, oregano, salt, red wine vinegar and the olive oil blend. Four of those are rounding errors. One is not.</p>
+      <div class="table-scroll">
+        <table class="mini" id="mw-table"><caption class="vh">Mike's Way components on a regular sub</caption></table>
+      </div>
+      <p>On a regular sub the whole Mike's Way treatment adds roughly <strong>280 calories</strong> — and about <strong>250 of those are the oil alone</strong>. The vegetables together come to under 30. On a giant it's over 550 calories.</p>
+      <p class="takeaway">If you want one change that matters more than anything else on this menu: ask for <strong>light oil</strong> or no oil. Nothing else you can toggle comes close.</p>
+    </article>
+
+    <article class="guide reveal">
+      <h3>Sub in a tub: what you actually save</h3>
+      <p>Ordering your sub as a bowl drops the bread entirely. That's the second-biggest lever after the oil, and it's the one that changes the carb number rather than the calorie number.</p>
+      <div class="table-scroll">
+        <table class="mini" id="tub-table"><caption class="vh">Regular sub versus the same sub as a bowl</caption></table>
+      </div>
+      <p>The pattern holds across the menu: a tub cuts roughly <strong>300&ndash;330 calories</strong> and takes carbohydrate from around 70g down to under 15g. That's what makes it the default order for anyone eating low-carb or keto here.</p>
+    </article>
+
+    <article class="guide reveal">
+      <h3>Which bread is actually lightest</h3>
+      <p>There's a common assumption that wheat is the healthy choice. On calories it's a wash — the real spread is elsewhere.</p>
+      <div class="table-scroll">
+        <table class="mini" id="bread-table"><caption class="vh">Bread options on a regular sub</caption></table>
+      </div>
+      <p>White and wheat are within two calories of each other; wheat's genuine advantage is roughly double the fiber. Rosemary parmesan is the most expensive choice at about 30 calories more and the most sodium. Gluten-free is the lightest bread on the menu by a wide margin — around 75 calories below white — which is worth knowing even if you don't need it.</p>
+    </article>
+
+    <article class="guide reveal">
+      <h3>The sodium problem</h3>
+      <p>Calories are the number people look at. On this menu sodium is the one that should worry you more.</p>
+      <div id="sodium-chart" class="bars"></div>
+      <p>The FDA daily value is 2,300mg. A regular sub here typically lands between <strong>1,300mg and 2,600mg</strong>, and several hot subs clear the entire day's allowance in one sandwich. A mini is the single most effective fix, followed by skipping cured meats and going easy on cheese.</p>
+    </article>
+
+    <article class="guide reveal">
+      <h3>Ordering lighter without ordering sad</h3>
+      <ol class="steps">
+        <li><b>Light oil, or none.</b> Saves about 250 calories on a regular. The vinegar, oregano and salt carry most of the flavour anyway.</li>
+        <li><b>Drop a size.</b> A mini is roughly 60% of a regular, not half — the bread-to-filling ratio works in your favour.</li>
+        <li><b>Tub it.</b> About 300 calories and 55g of carbs gone, filling untouched.</li>
+        <li><b>Skip the mayo.</b> Where it appears it's worth around 260 calories — nearly as much as the oil.</li>
+        <li><b>Pick a chicken sub over a cured-meat one.</b> You'll typically get more protein for fewer calories and a lot less sodium.</li>
+      </ol>
+    </article>
+
+    <article class="guide reveal">
+      <h3>Highest protein for the calories</h3>
+      <p>If you're eating here around training, this is the table that matters. Protein per 100 calories, regular size, as served.</p>
+      <div class="table-scroll">
+        <table class="mini" id="ppc-table"><caption class="vh">Subs ranked by protein per 100 calories</caption></table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="wrap" aria-labelledby="faq-h">
+    <div class="section-head">
+      <h2 id="faq-h">Questions people actually ask</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What's the healthiest thing to order at Jersey Mike's?</summary>
+        <p>A mini chicken sub — the Chicken Philly or a grilled chicken cheese steak — ordered with light oil and no mayo. You land near 400 calories with 25&ndash;30g of protein. If sodium is your concern rather than calories, the hot veggie options run noticeably lower than anything cured.</p>
+      </details>
+      <details>
+        <summary>What is the lowest calorie item on the menu?</summary>
+        <p>Among the subs, the lightest regular is around 600 calories and the lightest mini is closer to 400. Turn the oil down and a mini drops under 350. The calculator above will show you the exact figure for any combination — the menu table also sorts by calories if you want the full ranking.</p>
+      </details>
+      <details>
+        <summary>How many calories does Mike's Way add?</summary>
+        <p>About 280 on a regular sub, 144 on a mini, and over 550 on a giant. Almost all of it is the olive oil blend — the onions, lettuce and tomatoes together add under 30 calories.</p>
+      </details>
+      <details>
+        <summary>Is a sub in a tub actually lower calorie?</summary>
+        <p>Yes, by roughly 300 calories on a regular, because you're removing about 310 calories of bread. The bigger change is carbohydrate: from roughly 70g down to under 15g. Protein and fat stay essentially the same.</p>
+      </details>
+      <details>
+        <summary>Is there a free PDF of Jersey Mike's nutrition information?</summary>
+        <p>Jersey Mike's publishes its nutrition data on its own site, and this calculator is built directly from it. The table above gives you the same numbers in a form you can sort and filter, which a PDF can't do. Use your browser's print function if you want a paper copy of any view.</p>
+      </details>
+      <details>
+        <summary>How accurate are these numbers?</summary>
+        <p>They come from Jersey Mike's published per-ingredient data, summed the same way the brand's own calculator sums them. Real sandwiches are made by hand, so the amount of oil, meat or cheese you actually get will vary. Treat the figures as a close estimate, not a laboratory measurement.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="wrap ad-native-wrap" style="margin-block: 28px; text-align: center;">
+    <script async="async" data-cfasync="false" src="https://pl31845987.profitableratecpmnetwork.com/4eab3cb91e63a2bbedc3d618261e8cb5/invoke.js"></script>
+    <div id="container-4eab3cb91e63a2bbedc3d618261e8cb5"></div>
+  </div>
+
+  <section class="wrap method" aria-labelledby="method-h">
+    <h2 id="method-h">Where these numbers come from</h2>
+    <p>Every figure on this page is calculated from Jersey Mike's own published per-ingredient nutrition data. Each item is stored as a list of ingredients with individual values for each size, and a build's totals are the sum of whatever is switched on — which is why changing the bread or dropping the oil updates every number rather than just the calories.</p>
+    <p>Data captured <b id="m-date">&mdash;</b>. Menus change; if you spot a discrepancy against in-store labelling, trust the store.</p>
+    <p class="disclaim"><strong>Independent tool.</strong> EatOutNutrition is not affiliated with, endorsed by, or connected to Jersey Mike's Franchise Systems, Inc. &ldquo;Jersey Mike's&rdquo; and &ldquo;Mike's Way&rdquo; are trademarks of their respective owner and are used here only to describe the menu this calculator covers. Nutrition information is provided for general reference and is not medical or dietary advice.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <a class="brand" href="../#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">EatOut<em>Nutrition</em></span>
+        </a>
+        <p class="foot-tag">Restaurant nutrition, calculated properly &mdash; built from Jersey Mike's own published data, not a rough menu average.</p>
+        <a class="foot-badge" href="https://twelve.tools" target="_blank"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40"></a>
+      </div>
+
+      <nav class="foot-col" aria-label="Calculators">
+        <h3>Calculators</h3>
+        <ul>
+          <li><a href="#top">Jersey Mike's</a></li>
+          <li><a href="../chipotle-nutrition-calculator/">Chipotle</a></li>
+          <li><a href="../five-guys-nutrition-calculator/">Five Guys</a></li>
+          <li><span class="foot-soon">More restaurants soon</span></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-label="Resources">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="../faq/">Calorie Calculator FAQ</a></li>
+          <li><a href="../about/">About this site</a></li>
+          <li><a href="low-carb/">Keto &amp; low-carb</a></li>
+          <li><a href="high-protein/">High protein</a></li>
+          <li><a href="low-sodium/">Low sodium</a></li>
+          <li><a href="gluten-free/">Gluten free</a></li>
+          <li><a href="vegetarian/">Vegetarian</a></li>
+        </ul>
+      </nav>
+
+      <div class="foot-col">
+        <h3>Legal</h3>
+        <p class="foot-legal">Independent tool. Not affiliated with, endorsed by, or connected to Jersey Mike's Franchise Systems, Inc. or Chipotle Mexican Grill, Inc. Nutrition info is general reference, not medical advice.</p>
+        <ul class="foot-legal-links">
+          <li><a href="../privacy-policy/">Privacy Policy</a></li>
+          <li><a href="../terms-of-service/">Terms of Service</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <p>&copy; 2026 EatOutNutrition</p>
+      <a href="#top" class="totop" id="totop">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </div>
+</footer>
+
+<button type="button" id="fab-top" class="fab-top" aria-label="Back to top" hidden>&uarr;</button>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="../ui.js"></script>
+<script src="https://pl31756017.profitableratecpmnetwork.com/c9/52/ae/c952aef428e10cfd8778b8a77675fe30.js"></script>
+</body>
+</html>
