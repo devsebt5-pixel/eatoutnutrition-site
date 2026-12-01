@@ -1,6 +1,6 @@
 .vercel
 .env*
 
-# Blog source material — the published pages use the optimized copies in images/blog/
-blog/*.md
+# Blog source material & internal docs
+*.md
 blog/*.png

@@ -8,6 +8,11 @@
       "permanent": true
     },
     {
+      "source": "/five-guys-nutrition-calculator.html",
+      "destination": "/five-guys-nutrition-calculator/",
+      "permanent": true
+    },
+    {
       "source": "/:path+/index.html",
       "destination": "/:path+/",
       "permanent": true

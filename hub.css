@@ -37,6 +37,8 @@
 .brand-card.cx { --dot-a: #C0430F; --dot-b: #E0670F; }
 .brand-card.fg { --dot-a: #B3241D; --dot-b: #E3B23C; }
 .brand-card.fg .brand-dot::before { content: "🍔"; }
+.brand-card.cfa { --dot-a: #C13E2E; --dot-b: #E0670F; }
+.brand-card.cfa .brand-dot::before { content: "🍗"; }
 
 .brand-card h3 { font-size: 20px; margin: 0; }
 .brand-card .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 2px 0 0; }
