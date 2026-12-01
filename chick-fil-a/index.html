@@ -538,7 +538,57 @@
         document.querySelectorAll('#calcCategoryPills .filter-pill').forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
         activeCalcCat = pill.dataset.cat;
-        // Interactive Menu Showcase Carousel
+        renderCalcGrid();
+      });
+    });
+
+    document.getElementById('calcSearch').addEventListener('input', e => {
+      calcSearchQuery = e.target.value;
+      renderCalcGrid();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ids = PRESETS[btn.dataset.preset] || [];
+        order = [];
+        ids.forEach(id => addById(id, false));
+        showToast(`Loaded ${btn.textContent.trim()} preset`);
+      });
+    });
+
+    document.getElementById('copyOrderBtn').addEventListener('click', () => {
+      if (!order.length) { showToast('Add items to your order first.'); return; }
+      const lines = [
+        'Chick-fil-A Order Summary (EatOutNutrition.com):',
+        ...order.map(o => `- ${o.qty}x ${o.name} (${Math.round(o.cal * o.qty)} cal, $${(o.price * o.qty).toFixed(2)})`),
+        `Total: ${document.getElementById('totalCal').textContent} cal | Est. ${document.getElementById('totalPrice').textContent} | Protein: ${document.getElementById('totalProtein').textContent} | Carbs: ${document.getElementById('totalCarbs').textContent} | Fat: ${document.getElementById('totalFat').textContent}`
+      ].join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = lines; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Order summary copied to clipboard!'); }
+      catch (err) { showToast('Unable to copy automatically.'); }
+      document.body.removeChild(ta);
+    });
+
+    document.getElementById('clearOrderBtn').addEventListener('click', () => {
+      order = []; renderOrderSummary(); showToast('Order cleared');
+    });
+
+    document.getElementById('mobViewOrderBtn').addEventListener('click', () => {
+      document.getElementById('orderSummaryCard').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Support pre-loading via ?add=id1,id2 or ?preset=key from sub-pages
+    const params = new URLSearchParams(window.location.search);
+    const addParam = params.get('add');
+    const presetParam = params.get('preset');
+    if (presetParam && PRESETS[presetParam]) {
+      PRESETS[presetParam].forEach(id => addById(id, false));
+    } else if (addParam) {
+      addParam.split(',').forEach(id => addById(id.trim(), false));
+    }
+
+    // Interactive Menu Showcase Carousel
     const CAROUSEL_SLIDES = [
       {
         img: 'images/Chick-fil-A%20Chicken%20Sandwich.png',
@@ -701,55 +751,6 @@
       startAuto();
     })();
 
-    renderCalcGrid();
-      });
-    });
-
-    document.getElementById('calcSearch').addEventListener('input', e => {
-      calcSearchQuery = e.target.value;
-      renderCalcGrid();
-    });
-
-    document.querySelectorAll('.preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const ids = PRESETS[btn.dataset.preset] || [];
-        order = [];
-        ids.forEach(id => addById(id, false));
-        showToast(`Loaded ${btn.textContent.trim()} preset`);
-      });
-    });
-
-    document.getElementById('copyOrderBtn').addEventListener('click', () => {
-      if (!order.length) { showToast('Add items to your order first.'); return; }
-      const lines = [
-        'Chick-fil-A Order Summary (EatOutNutrition.com):',
-        ...order.map(o => `- ${o.qty}x ${o.name} (${Math.round(o.cal * o.qty)} cal, $${(o.price * o.qty).toFixed(2)})`),
-        `Total: ${document.getElementById('totalCal').textContent} cal | Est. ${document.getElementById('totalPrice').textContent} | Protein: ${document.getElementById('totalProtein').textContent} | Carbs: ${document.getElementById('totalCarbs').textContent} | Fat: ${document.getElementById('totalFat').textContent}`
-      ].join('\n');
-      const ta = document.createElement('textarea');
-      ta.value = lines; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Order summary copied to clipboard!'); }
-      catch (err) { showToast('Unable to copy automatically.'); }
-      document.body.removeChild(ta);
-    });
-
-    document.getElementById('clearOrderBtn').addEventListener('click', () => {
-      order = []; renderOrderSummary(); showToast('Order cleared');
-    });
-
-    document.getElementById('mobViewOrderBtn').addEventListener('click', () => {
-      document.getElementById('orderSummaryCard').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // Support pre-loading via ?add=id1,id2 or ?preset=key from sub-pages
-    const params = new URLSearchParams(window.location.search);
-    const addParam = params.get('add');
-    const presetParam = params.get('preset');
-    if (presetParam && PRESETS[presetParam]) {
-      PRESETS[presetParam].forEach(id => addById(id, false));
-    } else if (addParam) {
-      addParam.split(',').forEach(id => addById(id.trim(), false));
-    }
 
     renderCalcGrid();
     renderOrderSummary();
