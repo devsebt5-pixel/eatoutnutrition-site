@@ -318,6 +318,8 @@ def page(brand, slug, title, desc, kicker, h1, lede, facts, sections, faqs, item
     <nav class="nav" aria-label="Site">
       <a href="../../jersey-mikes-nutrition-calculator/">Jersey Mike's</a>
       <a href="../../chipotle-nutrition-calculator/">Chipotle</a>
+      <a href="../../five-guys-nutrition-calculator/">Five Guys</a>
+      <a href="../../chick-fil-a/">Chick-fil-A</a>
       <a href="../../faq/">Calorie FAQ</a>
       <a href="../../about/">About</a>
     </nav>

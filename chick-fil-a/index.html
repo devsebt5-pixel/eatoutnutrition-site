@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-subnav>
 
 <head>
   <meta charset="UTF-8">
@@ -9,25 +9,43 @@
     content="Build your exact Chick-fil-A order and calculate real calories, protein, carbs, sodium, and estimated 2026 menu prices. Includes breakfast, sauces, salads, catering, and gluten-free filters.">
   <link rel="canonical" href="https://eatoutnutrition.com/chick-fil-a/">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B6B58">
 
   <!-- Open Graph / Social Meta Tags -->
-  <meta property="og:title" content="Chick-fil-A Nutrition Calculator & Menu Prices (2026) | EatOutNutrition">
+  <meta property="og:title" content="Chick-fil-A Nutrition Calculator &amp; Menu Prices (2026) | EatOutNutrition">
   <meta property="og:description"
     content="Build your exact Chick-fil-A order and calculate real calories, protein, carbs, sodium, and estimated 2026 menu prices. Includes breakfast, sauces, salads, catering, and gluten-free filters.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eatoutnutrition.com/chick-fil-a/">
   <meta property="og:site_name" content="EatOutNutrition">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://eatoutnutrition.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EatOutNutrition — Chick-fil-A Nutrition Calculator">
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Chick-fil-A Nutrition Calculator & Menu Prices (2026) | EatOutNutrition">
+  <meta name="twitter:title" content="Chick-fil-A Nutrition Calculator &amp; Menu Prices (2026) | EatOutNutrition">
   <meta name="twitter:description"
     content="Calculate Chick-fil-A calories, macros, and estimated 2026 US menu prices across entrees, breakfast, sauces, salads, and catering.">
+  <meta name="twitter:image" content="https://eatoutnutrition.com/og-image.png">
+  <meta name="twitter:image:alt" content="EatOutNutrition — Chick-fil-A Nutrition Calculator">
 
-  <!-- Fonts: Inter with System Sans-Serif Fallback -->
+  <!-- Icons -->
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+
+  <!-- Fonts & Site Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../early.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-709GQK4L75"></script>
+  <script src="../analytics.js"></script>
 
   <!-- Structured Data: WebApplication, BreadcrumbList, FAQPage -->
   <script type="application/ld+json">
@@ -128,80 +146,48 @@
 
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & BASE RESET (Lightweight, Zero External CSS Frameworks)
+       DESIGN TOKENS MAPPED TO EATOUTNUTRITION BRAND SYSTEM (styles.css)
        ========================================================================== */
     :root {
-      --bg-canvas: #F8F9FA;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F3F4F6;
-      --text-primary: #111827;
-      --text-secondary: #4B5563;
-      --text-muted: #6B7280;
-      --border-light: #E5E7EB;
-      --border-strong: #D1D5DB;
+      --bg-canvas: var(--ground);
+      --bg-surface: var(--surface);
+      --bg-subtle: var(--surface-2);
+      --text-primary: var(--ink);
+      --text-secondary: var(--ink-2);
+      --text-muted: var(--ink-3);
+      --border-light: var(--hair);
+      --border-strong: var(--hair);
 
       /* EatOutNutrition Primary (Emerald Green) */
-      --accent-green: #15803D;
-      --accent-green-hover: #166534;
-      --accent-green-soft: #DCFCE7;
-      --accent-green-text: #14532D;
+      --accent-green: var(--accent);
+      --accent-green-hover: #09614C;
+      --accent-green-soft: var(--accent-soft);
+      --accent-green-text: var(--accent);
 
       /* Chick-fil-A Hub Secondary (Subtle Coral Red) */
-      --accent-red: #DC2626;
-      --accent-red-hover: #B91C1C;
-      --accent-red-soft: #FEE2E2;
-      --accent-red-text: #991B1B;
+      --accent-red: #C13E2E;
+      --accent-red-hover: #9E3022;
+      --accent-red-soft: #FAE5E1;
+      --accent-red-text: #9E3022;
 
       /* Macro Colors */
-      --macro-protein: #15803D;
-      --macro-carbs: #D97706;
-      --macro-fat: #DC2626;
+      --macro-protein: var(--pro);
+      --macro-carbs: var(--carb);
+      --macro-fat: var(--fat);
 
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
-      --shadow-md: 0 4px 12px rgba(17, 24, 39, 0.08);
-      --shadow-lg: 0 10px 25px rgba(17, 24, 39, 0.12);
-      --max-w: 1220px;
+      --radius-sm: var(--r-sm);
+      --radius-md: var(--r);
+      --radius-lg: var(--r-lg);
+      --shadow-sm: 0 1px 2px rgba(15, 30, 20, 0.06);
+      --shadow-md: 0 2px 4px rgba(15, 30, 20, 0.05), 0 12px 28px -16px rgba(12, 55, 40, 0.22);
+      --shadow-lg: 0 4px 10px rgba(15, 30, 20, 0.06), 0 28px 68px -24px rgba(12, 55, 40, 0.28);
+      --max-w: 1060px;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 84px;
-      /* Space for mobile sticky bar */
-    }
-
-    @media (min-width: 1024px) {
+    @media (max-width: 1023px) {
       body {
-        padding-bottom: 0;
+        padding-bottom: 84px;
       }
-    }
-
-    a {
-      color: var(--accent-green);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
     }
 
     button,
@@ -215,150 +201,19 @@
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    @media (min-width: 768px) {
-      .container {
-        padding: 0 24px;
-      }
+      padding: 0 20px;
     }
 
     /* ==========================================================================
-       TOP BRAND NAVIGATION
-       ========================================================================== */
-    .site-header {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .top-nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 64px;
-      gap: 16px;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-      text-decoration: none !important;
-      white-space: nowrap;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      display: inline-block;
-    }
-
-    .top-nav-links {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      list-style: none;
-    }
-
-    @media (min-width: 860px) {
-      .top-nav-links {
-        display: flex;
-      }
-    }
-
-    .top-nav-links a {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      transition: background 0.15s, color 0.15s;
-      text-decoration: none;
-    }
-
-    .top-nav-links a:hover {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-    }
-
-    .top-nav-links a.active {
-      background: var(--accent-red-soft);
-      color: var(--accent-red-text);
-      font-weight: 600;
-    }
-
-    .mobile-menu-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
-      border: 1px solid var(--border-light);
-      background: var(--bg-surface);
-      border-radius: var(--radius-sm);
-      color: var(--text-primary);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    @media (min-width: 860px) {
-      .mobile-menu-btn {
-        display: none;
-      }
-    }
-
-    .mobile-nav-drawer {
-      display: none;
-      border-top: 1px solid var(--border-light);
-      padding: 12px 16px;
-      background: var(--bg-surface);
-    }
-
-    .mobile-nav-drawer.open {
-      display: block;
-    }
-
-    .mobile-nav-drawer ul {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .mobile-nav-drawer a {
-      display: block;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      font-weight: 500;
-      background: var(--bg-canvas);
-    }
-
-    .mobile-nav-drawer a.active {
-      background: var(--accent-red-soft);
-      color: var(--accent-red-text);
-      font-weight: 600;
-    }
-
-    /* ==========================================================================
-       STICKY SUB-HUB TAB BAR
+       STICKY SUB-HUB TAB BAR (Sits cleanly below .site header)
        ========================================================================== */
     .subhub-nav-wrap {
       position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-light);
-      box-shadow: var(--shadow-sm);
+      top: var(--header-h);
+      z-index: 29;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hair);
+      box-shadow: 0 1px 0 rgba(20, 28, 22, 0.02);
     }
 
     .subhub-tabs {
@@ -1374,43 +1229,25 @@
 </head>
 
 <body>
+  <a class="skip" href="#view-calculator">Skip to the calculator</a>
 
   <!-- ======================================================================
        TOP BRAND HEADER
        ====================================================================== -->
-  <header class="site-header">
-    <div class="container top-nav-inner">
-      <a href="#calculator" class="brand-logo" aria-label="EatOutNutrition Home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        EatOutNutrition
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="../#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">EatOut<em>Nutrition</em></span>
       </a>
-
-      <nav aria-label="Primary Brand Navigation">
-        <ul class="top-nav-links">
-          <li><a href="https://eatoutnutrition.com/jersey-mikes/">Jersey Mike's</a></li>
-          <li><a href="https://eatoutnutrition.com/chipotle/">Chipotle</a></li>
-          <li><a href="https://eatoutnutrition.com/five-guys/">Five Guys</a></li>
-          <li><a href="#calculator" class="active" aria-current="page">Chick-fil-A</a></li>
-          <li><a href="#faq-section">Calorie FAQ</a></li>
-          <li><a href="#methodology-section">About</a></li>
-        </ul>
+      <nav class="nav" aria-label="Site">
+        <a href="../jersey-mikes-nutrition-calculator/">Jersey Mike's</a>
+        <a href="../chipotle-nutrition-calculator/">Chipotle</a>
+        <a href="../five-guys-nutrition-calculator/">Five Guys</a>
+        <a href="#top" class="active" aria-current="page">Chick-fil-A</a>
+        <a href="../faq/">Calorie FAQ</a>
+        <a href="../about/">About</a>
       </nav>
-
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false"
-        aria-controls="mobileNavDrawer">
-        Menu ☰
-      </button>
-    </div>
-
-    <div class="mobile-nav-drawer" id="mobileNavDrawer">
-      <ul>
-        <li><a href="https://eatoutnutrition.com/jersey-mikes/">Jersey Mike's</a></li>
-        <li><a href="https://eatoutnutrition.com/chipotle/">Chipotle</a></li>
-        <li><a href="https://eatoutnutrition.com/five-guys/">Five Guys</a></li>
-        <li><a href="#calculator" class="active">Chick-fil-A</a></li>
-        <li><a href="#faq-section">Calorie FAQ</a></li>
-        <li><a href="#methodology-section">About</a></li>
-      </ul>
     </div>
   </header>
 
@@ -1436,13 +1273,13 @@
   <!-- ======================================================================
        MAIN CONTENT AREA
        ====================================================================== -->
-  <main class="container">
+  <main id="top" class="container">
 
     <!-- Dynamic Breadcrumb, URL Path Indicator & Hero -->
     <section class="hero-section" aria-label="Page Header">
       <div class="breadcrumb-bar">
         <ol class="breadcrumb-list" id="breadcrumbList">
-          <li><a href="https://eatoutnutrition.com/">Home</a></li>
+          <li><a href="../">Home</a></li>
           <li aria-hidden="true">/</li>
           <li><strong>Chick-fil-A</strong></li>
         </ol>
@@ -1944,43 +1781,68 @@
   <!-- ======================================================================
        FOOTER & INDEPENDENT LEGAL DISCLAIMER
        ====================================================================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="#calculator" class="brand-logo"><span class="brand-dot"></span> EatOutNutrition</a>
-          <p style="margin-top:8px;max-width:40ch;">Independent fast-food nutrition calculators, macro trackers, and
-            estimated menu price guides built for everyday meal planning.</p>
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand-col">
+          <a class="brand" href="../#top">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">EatOut<em>Nutrition</em></span>
+          </a>
+          <p class="foot-tag">
+            Restaurant nutrition, calculated properly &mdash; built from each
+            chain's own published data, not a rough menu average.
+          </p>
+          <a class="foot-badge" href="https://twelve.tools" target="_blank"><img
+              src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40" /></a>
         </div>
-        <div>
-          <h3>Restaurant Calculators</h3>
-          <ul class="footer-links">
-            <li><a href="https://eatoutnutrition.com/jersey-mikes/">Jersey Mike's Calculator</a></li>
-            <li><a href="https://eatoutnutrition.com/chipotle/">Chipotle Calculator</a></li>
-            <li><a href="https://eatoutnutrition.com/five-guys/">Five Guys Calculator</a></li>
-            <li><a href="#calculator">Chick-fil-A Calculator</a></li>
+
+        <nav class="foot-col" aria-label="Calculators">
+          <h3>Calculators</h3>
+          <ul>
+            <li><a href="../jersey-mikes-nutrition-calculator/">Jersey Mike's</a></li>
+            <li><a href="../chipotle-nutrition-calculator/">Chipotle</a></li>
+            <li><a href="../five-guys-nutrition-calculator/">Five Guys</a></li>
+            <li><a href="#top">Chick-fil-A</a></li>
           </ul>
-        </div>
-        <div>
-          <h3>Chick-fil-A Quick Links</h3>
-          <ul class="footer-links">
-            <li><a href="#" data-jump="menu-prices">Menu &amp; Prices (2026)</a></li>
-            <li><a href="#" data-jump="breakfast">Breakfast Menu &amp; Hours</a></li>
-            <li><a href="#" data-jump="sauces">Sauces &amp; Dressings</a></li>
-            <li><a href="#" data-jump="catering">Catering Cost Estimator</a></li>
+        </nav>
+
+        <nav class="foot-col" aria-label="Resources">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="../blog/">Blog</a></li>
+            <li><a href="../faq/">Calorie Calculator FAQ</a></li>
+            <li><a href="../about/">About this site</a></li>
+            <li><a href="#" data-jump="menu-prices">Chick-fil-A Menu &amp; Prices</a></li>
+            <li><a href="#" data-jump="breakfast">Chick-fil-A Breakfast</a></li>
+            <li><a href="#" data-jump="sauces">Chick-fil-A Sauces</a></li>
+          </ul>
+        </nav>
+
+        <div class="foot-col">
+          <h3>Legal</h3>
+          <p class="foot-legal">
+            Independent tool. Not affiliated with, endorsed by, or connected to
+            Chick-fil-A, Inc., Jersey Mike's Franchise Systems, Inc., Chipotle
+            Mexican Grill, Inc., or Five Guys Enterprises, LLC. Nutrition info
+            and estimated prices are general reference, not medical advice.
+          </p>
+          <ul class="foot-legal-links">
+            <li><a href="../privacy-policy/">Privacy Policy</a></li>
+            <li><a href="../terms-of-service/">Terms of Service</a></li>
+            <li><a href="../contact/">Contact</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="footer-disclaimer">
-        <strong>Independent Resource Disclaimer:</strong> EatOutNutrition.com is an independent informational website
-        and is not affiliated with, endorsed by, or sponsored by Chick-fil-A, Inc., Jersey Mike's Franchise Systems,
-        Inc., Chipotle Mexican Grill, Inc., or Five Guys Enterprises, LLC. All restaurant names and menu item names are
-        trademarks of their respective owners and are used strictly for descriptive identification. Nutrition values and
-        menu prices are estimates and subject to change without notice.
+      <div class="foot-bottom">
+        <p>&copy; 2026 EatOutNutrition</p>
+        <a href="#top" class="totop" id="totop">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
     </div>
   </footer>
+
+  <button type="button" id="fab-top" class="fab-top" aria-label="Back to top" hidden>&uarr;</button>
 
   <!-- Mobile Floating Order Bar -->
   <div class="mobile-order-bar" id="mobileOrderBar">
@@ -2178,9 +2040,9 @@
 
       const bc = document.getElementById('breadcrumbList');
       if (viewId === 'calculator') {
-        bc.innerHTML = `<li><a href="https://eatoutnutrition.com/">Home</a></li><li aria-hidden="true">/</li><li><strong>Chick-fil-A</strong></li>`;
+        bc.innerHTML = `<li><a href="../">Home</a></li><li aria-hidden="true">/</li><li><strong>Chick-fil-A</strong></li>`;
       } else {
-        bc.innerHTML = `<li><a href="https://eatoutnutrition.com/">Home</a></li><li aria-hidden="true">/</li><li><a href="#" onclick="switchView('calculator');return false;">Chick-fil-A</a></li><li aria-hidden="true">/</li><li><strong>${meta.crumb}</strong></li>`;
+        bc.innerHTML = `<li><a href="../">Home</a></li><li aria-hidden="true">/</li><li><a href="#" onclick="switchView('calculator');return false;">Chick-fil-A</a></li><li aria-hidden="true">/</li><li><strong>${meta.crumb}</strong></li>`;
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2195,13 +2057,6 @@
         e.preventDefault();
         switchView(link.dataset.jump);
       });
-    });
-
-    // Mobile Top Menu Toggle
-    document.getElementById('mobileMenuBtn').addEventListener('click', function () {
-      const drawer = document.getElementById('mobileNavDrawer');
-      const isOpen = drawer.classList.toggle('open');
-      this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
     // ======================================================================
@@ -2723,6 +2578,7 @@
     renderCatering();
     renderDietTable();
   </script>
+  <script src="../ui.js"></script>
 </body>
 
 </html>
