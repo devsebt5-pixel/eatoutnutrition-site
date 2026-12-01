@@ -134,6 +134,15 @@
     </section>
 
     <div id="main-content">
+    <section class="cfa-carousel-section" aria-label="Featured Chick-fil-A Menu Gallery">
+      <div class="cfa-carousel" id="cfaCarousel" tabindex="0" aria-roledescription="carousel">
+        <button type="button" class="cfa-carousel-btn cfa-carousel-prev" id="cfaPrev" aria-label="Previous slide">&lsaquo;</button>
+        <div class="cfa-carousel-track" id="cfaCarouselTrack"></div>
+        <button type="button" class="cfa-carousel-btn cfa-carousel-next" id="cfaNext" aria-label="Next slide">&rsaquo;</button>
+        <div class="cfa-carousel-dots" id="cfaCarouselDots" role="tablist" aria-label="Slide pagination"></div>
+      </div>
+    </section>
+
     <section id="view-calculator" class="view-panel active" aria-label="Interactive Meal Calculator">
       <div class="calc-layout">
         <div>
@@ -388,11 +397,18 @@
         grid.innerHTML = '<p style="color:var(--text-muted);grid-column:1/-1;padding:16px 0;">No menu items match your search.</p>';
         return;
       }
-      grid.innerHTML = filtered.map(item => `
+      grid.innerHTML = filtered.map(item => {
+        const img = getItemImage(item, 'images/');
+        return `
         <div class="menu-item-card" tabindex="0" role="button" aria-label="Add ${item.name} to order" onclick="addById('${item.id}', true)">
-          <div class="item-top-row">
-            <span class="item-name">${item.name}</span>
-            <span class="item-price">${item.price > 0 ? '$' + item.price.toFixed(2) : 'Free'}</span>
+          <div class="item-card-head">
+            ${img ? `<img class="item-thumb" src="${img.src}" alt="${img.alt}" loading="lazy">` : ''}
+            <div class="item-card-info">
+              <div class="item-top-row">
+                <span class="item-name">${item.name}</span>
+                <span class="item-price">${item.price > 0 ? '$' + item.price.toFixed(2) : 'Free'}</span>
+              </div>
+            </div>
           </div>
           <div class="item-meta-row">
             <span><strong>${item.cal}</strong> cal</span>
@@ -407,8 +423,8 @@
             </span>
             <span class="btn-add-sm">+ Add</span>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function addById(id, applyMods = false) {
@@ -522,7 +538,170 @@
         document.querySelectorAll('#calcCategoryPills .filter-pill').forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
         activeCalcCat = pill.dataset.cat;
-        renderCalcGrid();
+        // Interactive Menu Showcase Carousel
+    const CAROUSEL_SLIDES = [
+      {
+        img: 'images/Chick-fil-A%20Chicken%20Sandwich.png',
+        isProduct: true,
+        alt: 'Chick-fil-A Original Chicken Sandwich nutrition facts and calories',
+        badge: 'Classic Entree &bull; 440 Cal',
+        title: 'Chick-fil-A Chicken Sandwich',
+        caption: '440 calories, 28g protein, 40g carbs, and $5.49 est. price. Swap to a gluten-free bun or go no-bun to cut 150 calories.',
+        addId: 'cfa-sand',
+        linkHref: 'menu-prices/',
+        linkLabel: 'View Full Menu'
+      },
+      {
+        img: 'images/Grilled%20Nuggets.png',
+        isProduct: true,
+        alt: 'Chick-fil-A Grilled Nuggets high-protein low-calorie meal',
+        badge: 'High Protein &bull; Gluten-Free',
+        title: 'Grilled Nuggets (8-ct &amp; 12-ct)',
+        caption: 'Only 130–200 calories with 25g–38g protein and 1g–2g carbs. The #1 macro-friendly pick on the Chick-fil-A menu.',
+        addId: 'gnug-12',
+        linkHref: 'high-protein/',
+        linkLabel: 'High-Protein Guide'
+      },
+      {
+        img: 'images/breakfast.jpg',
+        isProduct: false,
+        alt: 'Chick-fil-A breakfast menu with Chicken Biscuit and Chick-n-Minis',
+        badge: 'Breakfast &bull; Until 10:30 AM',
+        title: 'Chick-fil-A Breakfast Favorites',
+        caption: 'From the 460-cal Chicken Biscuit and Chick-n-Minis to the 300-cal Egg White Grill (27g protein).',
+        addId: 'egg-white',
+        linkHref: 'breakfast/',
+        linkLabel: 'Breakfast Menu &amp; Hours'
+      },
+      {
+        img: 'images/salads.png',
+        isProduct: false,
+        alt: 'Chick-fil-A fresh salads and Grilled Chicken Cool Wrap',
+        badge: 'Salads &amp; Wraps',
+        title: 'Salads &amp; Grilled Cool Wrap',
+        caption: 'Compare Cobb, Market, and Spicy Southwest Salads with or without dressing—Avocado Lime Ranch adds 310 calories.',
+        addId: 'market-salad',
+        linkHref: 'salads-and-wraps/',
+        linkLabel: 'Compare Dressings'
+      },
+      {
+        img: 'images/Chick-fil-A%20Waffle%20Potato%20Fries.png',
+        isProduct: true,
+        alt: 'Chick-fil-A Waffle Potato Fries nutrition facts',
+        badge: 'Fan-Favorite Side &bull; GF',
+        title: 'Waffle Potato Fries',
+        caption: 'Small (320 cal), Medium (420 cal), or Large (600 cal). Cooked in dedicated fryers at most US locations.',
+        addId: 'fries-md',
+        linkHref: 'gluten-free/',
+        linkLabel: 'Gluten-Free Guide'
+      },
+      {
+        img: 'images/treats.jpg',
+        isProduct: false,
+        alt: 'Chick-fil-A milkshakes, Frosted Lemonade, cookies, and brownies',
+        badge: 'Drinks &amp; Treats',
+        title: 'Milkshakes, Frosted Lemonade &amp; Sweets',
+        caption: 'Compare sugar and calories across Lemonade (55g sugar), Diet Lemonade (10g sugar), and hand-spun Milkshakes.',
+        addId: 'treat-frosted',
+        linkHref: 'drinks-and-treats/',
+        linkLabel: 'Drinks &amp; Sugar Guide'
+      },
+      {
+        img: 'images/catering.jpg',
+        isProduct: false,
+        alt: 'Chick-fil-A catering nugget trays and boxed meals',
+        badge: 'Group Orders &amp; Events',
+        title: 'Chick-fil-A Catering Trays',
+        caption: 'Estimate total cost, cost per guest, and calories per person for Nugget Trays, Cool Wrap Trays, and Gallon Drinks.',
+        addId: null,
+        linkHref: 'catering/',
+        linkLabel: 'Open Catering Estimator'
+      },
+      {
+        img: 'images/limited-time-flavors.jpg',
+        isProduct: false,
+        alt: 'Chick-fil-A seasonal and limited-time menu items',
+        badge: 'Seasonal &bull; 2026–2027',
+        title: 'Seasonal &amp; Limited-Time Releases',
+        caption: 'Track returning favorites like Peach Milkshake, Cherry Berry drinks, Pretzel Cheddar Club, and Chicken Tortilla Soup.',
+        addId: null,
+        linkHref: 'seasonal-menu/',
+        linkLabel: 'View Seasonal Menu'
+      }
+    ];
+
+    (function initCfaCarousel() {
+      const track = document.getElementById('cfaCarouselTrack');
+      const dotsWrap = document.getElementById('cfaCarouselDots');
+      const carousel = document.getElementById('cfaCarousel');
+      if (!track || !dotsWrap || !carousel) return;
+
+      let idx = 0;
+      let timer = null;
+
+      track.innerHTML = CAROUSEL_SLIDES.map(s => `
+        <div class="cfa-slide">
+          <div class="cfa-slide-media">
+            <img src="${s.img}" alt="${s.alt}" class="${s.isProduct ? 'is-product' : ''}" loading="lazy">
+          </div>
+          <div class="cfa-slide-caption">
+            <span class="hero-badge" style="align-self:flex-start;margin-bottom:0;">${s.badge}</span>
+            <h3>${s.title}</h3>
+            <p>${s.caption}</p>
+            <div class="cfa-slide-actions">
+              ${s.addId ? `<button type="button" class="btn-add-sm" onclick="addById('${s.addId}', true)">+ Add to Calculator</button>` : ''}
+              <a href="${s.linkHref}" class="btn-secondary" style="padding:7px 14px;font-size:0.84rem;text-decoration:none;">${s.linkLabel} &rarr;</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      dotsWrap.innerHTML = CAROUSEL_SLIDES.map((s, i) => `
+        <button type="button" class="cfa-dot${i === 0 ? ' active' : ''}" aria-label="Go to slide ${i + 1}: ${s.title.replace(/<[^>]+>/g, '')}" data-slide="${i}"></button>
+      `).join('');
+
+      const dots = Array.from(dotsWrap.querySelectorAll('.cfa-dot'));
+
+      function goTo(n) {
+        idx = (n + CAROUSEL_SLIDES.length) % CAROUSEL_SLIDES.length;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+
+      document.getElementById('cfaPrev').addEventListener('click', () => goTo(idx - 1));
+      document.getElementById('cfaNext').addEventListener('click', () => goTo(idx + 1));
+      dots.forEach(d => d.addEventListener('click', () => goTo(parseInt(d.dataset.slide, 10))));
+
+      carousel.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') goTo(idx - 1);
+        if (e.key === 'ArrowRight') goTo(idx + 1);
+      });
+
+      // Touch swipe support
+      let startX = 0;
+      carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+      carousel.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) goTo(dx > 0 ? idx - 1 : idx + 1);
+      }, { passive: true });
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function startAuto() {
+        if (prefersReduced) return;
+        stopAuto();
+        timer = setInterval(() => goTo(idx + 1), 5500);
+      }
+      function stopAuto() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+      carousel.addEventListener('mouseenter', stopAuto);
+      carousel.addEventListener('mouseleave', startAuto);
+      carousel.addEventListener('focusin', stopAuto);
+      carousel.addEventListener('focusout', startAuto);
+      startAuto();
+    })();
+
+    renderCalcGrid();
       });
     });
 

@@ -117,7 +117,7 @@
           <p class="hero-subtitle">Toggle dressings on each Chick-fil-A salad or Cool Wrap to see the exact calorie, fat, carb, and sodium impact before you order.</p>
         </div>
         <div class="img-placeholder" role="img" aria-label="Chick-fil-A Nutrition Calculator Hero Banner">
-          <img src="../hero-image.jpg" alt="Chick-fil-A menu items and nutrition guide" />
+          <img src="../images/salads.png" alt="Chick-fil-A salads and Grilled Chicken Cool Wrap nutrition guide" />
         </div>
       </div>
     </section>
@@ -217,11 +217,16 @@
   <script>
     const salads = MENU_DATA.filter(m => m.isSalad);
     const dressings = MENU_DATA.filter(m => m.isDressing);
-    document.getElementById('saladCardsContainer').innerHTML = salads.map(s => `
+    document.getElementById('saladCardsContainer').innerHTML = salads.map(s => {
+      const img = getItemImage(s, '../images/');
+      return `
       <div class="salad-card" id="card-${s.id}">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-          <h3 style="font-size:1rem;">${s.name.replace(' (No Dressing)', '')}</h3>
-          <span style="font-weight:700;color:var(--accent-green-text);">$${s.price.toFixed(2)}</span>
+        <div class="salad-card-top">
+          ${img ? `<img class="salad-thumb" src="${img.src}" alt="${img.alt}" loading="lazy">` : ''}
+          <div style="flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+            <h3 style="font-size:1rem;">${s.name.replace(' (No Dressing)', '')}</h3>
+            <span style="font-weight:700;color:var(--accent-green-text);">$${s.price.toFixed(2)}</span>
+          </div>
         </div>
         <select class="dressing-select" aria-label="Select dressing for ${s.name}" onchange="updateSaladCard('${s.id}', this.value)">
           <option value="none">No Dressing (+0 cal)</option>
@@ -236,8 +241,8 @@
         <div style="margin-top:10px;">
           <a id="calc-link-${s.id}" href="../?add=${s.id}" class="btn-add-sm">+ Load in Calculator</a>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
 
     function updateSaladCard(saladId, dId) {
       const s = MENU_DATA.find(m => m.id === saladId);

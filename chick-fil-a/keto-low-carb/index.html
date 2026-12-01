@@ -235,15 +235,17 @@
       if ('keto' === 'low-sodium') return m.sod <= 700;
       return true;
     });
-    document.getElementById('dietTableBody').innerHTML = filtered.map(m => `
+    document.getElementById('dietTableBody').innerHTML = filtered.map(m => {
+      const img = getItemImage(m, '../images/');
+      return `
       <tr>
-        <td><strong>${m.name}</strong> ${m.gf ? '<span class="badge-gf">GF</span>' : ''}</td>
+        <td><div class="tbl-item-cell">${img ? `<img class="tbl-thumb" src="${img.src}" alt="${img.alt}" loading="lazy">` : ''}<div><strong>${m.name}</strong> ${m.gf ? '<span class="badge-gf">GF</span>' : ''}</div></div></td>
         <td>${m.cat}</td>
         <td><strong>${m.cal}</strong></td><td>${m.pro}g</td><td>${m.carb}g</td><td>${m.sod}mg</td>
         <td>${m.price > 0 ? '$' + m.price.toFixed(2) : 'Free'}</td>
         <td><a class="btn-add-sm" href="../?add=${m.id}">+ Add</a></td>
-      </tr>
-    `).join('');
+      </tr>`;
+    }).join('');
   </script>
   <script src="../../ui.js"></script>
 </body>

@@ -117,7 +117,7 @@
           <p class="hero-subtitle">Browse the complete Chick-fil-A menu with estimated US average prices, calories, protein, and sodium. Filter by gluten-free, high-protein, or under 400 calories.</p>
         </div>
         <div class="img-placeholder" role="img" aria-label="Chick-fil-A Nutrition Calculator Hero Banner">
-          <img src="../hero-image.jpg" alt="Chick-fil-A menu items and nutrition guide" />
+          <img src="../images/entrees.jpg" alt="Chick-fil-A entrees, chicken sandwiches, and nuggets menu" />
         </div>
       </div>
     </section>
@@ -246,15 +246,17 @@
         if (menuFilter === 'u400' && m.cal >= 400) return false;
         return true;
       });
-      tbody.innerHTML = filtered.map(m => `
+      tbody.innerHTML = filtered.map(m => {
+        const img = getItemImage(m, '../images/');
+        return `
         <tr>
-          <td><strong>${m.name}</strong> ${m.gf ? '<span class="badge-gf">GF</span>' : ''}</td>
+          <td><div class="tbl-item-cell">${img ? `<img class="tbl-thumb" src="${img.src}" alt="${img.alt}" loading="lazy">` : ''}<div><strong>${m.name}</strong> ${m.gf ? '<span class="badge-gf">GF</span>' : ''}</div></div></td>
           <td>${m.cat}</td>
           <td style="font-weight:700;color:var(--accent-green-text);">${m.price > 0 ? '$' + m.price.toFixed(2) : 'Free'}</td>
           <td><strong>${m.cal}</strong></td><td>${m.pro}g</td><td>${m.carb}g</td><td>${m.fat}g</td><td>${m.sod}mg</td>
           <td><a class="btn-add-sm" href="../?add=${m.id}">+ Add</a></td>
-        </tr>
-      `).join('');
+        </tr>`;
+      }).join('');
     }
     document.getElementById('menuTableSearch').addEventListener('input', e => { menuQuery = e.target.value; renderFullMenuTable(); });
     document.querySelectorAll('#menuTableFilters .filter-pill').forEach(pill => {

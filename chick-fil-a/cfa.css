@@ -1136,3 +1136,198 @@ a.subhub-tab {
   justify-content: center;
   text-decoration: none;
 }
+
+/* Product Thumbnails & Card Images */
+.item-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.item-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  object-fit: contain;
+  padding: 3px;
+  flex-shrink: 0;
+}
+.item-card-info {
+  flex: 1;
+  min-width: 0;
+}
+.tbl-item-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tbl-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  object-fit: contain;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.salad-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.salad-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  object-fit: contain;
+  padding: 4px;
+  flex-shrink: 0;
+}
+.build-thumb {
+  width: 100%;
+  height: 150px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  object-fit: cover;
+}
+.build-thumb.is-product {
+  object-fit: contain;
+  padding: 10px;
+}
+
+/* Interactive Image Carousel */
+.cfa-carousel-section {
+  margin-bottom: 24px;
+}
+.cfa-carousel {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.cfa-carousel-track {
+  display: flex;
+  transition: transform 0.4s cubic-bezier(0.22, 0.7, 0.32, 1);
+}
+.cfa-slide {
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  min-height: 270px;
+  background: var(--bg-surface);
+}
+@media (max-width: 760px) {
+  .cfa-slide {
+    grid-template-columns: 1fr;
+  }
+}
+.cfa-slide-media {
+  position: relative;
+  height: 270px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .cfa-slide-media {
+    height: 210px;
+  }
+}
+.cfa-slide-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cfa-slide-media img.is-product {
+  object-fit: contain;
+  padding: 16px;
+}
+.cfa-slide-caption {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .cfa-slide-caption {
+    padding: 18px 18px 22px;
+  }
+}
+.cfa-slide-caption h3 {
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--text-primary);
+}
+.cfa-slide-caption p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+.cfa-slide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.cfa-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.cfa-carousel-btn:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: var(--bg-surface);
+}
+.cfa-carousel-prev { left: 12px; }
+.cfa-carousel-next { right: 12px; }
+.cfa-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+.cfa-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.2s, background 0.2s;
+}
+.cfa-dot.active {
+  width: 24px;
+  background: var(--accent-green);
+}

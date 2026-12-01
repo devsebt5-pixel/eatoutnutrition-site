@@ -228,14 +228,16 @@
   <script src="../cfa-data.js"></script>
   <script>
     const items = MENU_DATA.filter(m => m.cat === 'Breakfast');
-    document.getElementById('breakfastTableBody').innerHTML = items.map(m => `
+    document.getElementById('breakfastTableBody').innerHTML = items.map(m => {
+      const img = getItemImage(m, '../images/');
+      return `
       <tr>
-        <td><strong>${m.name}</strong> ${m.gf ? '<span class="badge-gf">GF</span>' : ''}</td>
+        <td><div class="tbl-item-cell">${img ? `<img class="tbl-thumb" src="${img.src}" alt="${img.alt}" loading="lazy">` : ''}<div><strong>${m.name}</strong> ${m.gf ? '<span class="badge-gf">GF</span>' : ''}</div></div></td>
         <td style="font-weight:700;color:var(--accent-green-text);">$${m.price.toFixed(2)}</td>
         <td><strong>${m.cal}</strong></td><td>${m.pro}g</td><td>${m.carb}g</td><td>${m.fat}g</td><td>${m.sod}mg</td>
         <td><a class="btn-add-sm" href="../?add=${m.id}">+ Add</a></td>
-      </tr>
-    `).join('');
+      </tr>`;
+    }).join('');
   </script>
   <script src="../../ui.js"></script>
 </body>

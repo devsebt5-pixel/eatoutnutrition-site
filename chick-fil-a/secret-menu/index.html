@@ -223,8 +223,10 @@
       const pro = items.reduce((s, x) => s + x.pro, 0);
       const carb = items.reduce((s, x) => s + x.carb, 0);
       const price = items.reduce((s, x) => s + x.price, 0);
+      const img = items.length ? getItemImage(items[0], '../images/') : null;
       return `
         <article class="build-card">
+          ${img ? `<img class="build-thumb is-product" src="${img.src}" alt="${b.name} — ${img.alt}" loading="lazy">` : ''}
           <span class="hero-badge" style="align-self:flex-start;margin-bottom:0;">${b.tag}</span>
           <h3>${b.name}</h3>
           <p>${b.desc}</p>

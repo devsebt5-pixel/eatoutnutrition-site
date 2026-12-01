@@ -117,7 +117,7 @@
           <p class="hero-subtitle">An evergreen guide to Chick-fil-A's rotating Spring, Summer, Fall, and Winter limited-time releases with calories, macros, sugar, and estimated prices.</p>
         </div>
         <div class="img-placeholder" role="img" aria-label="Chick-fil-A Nutrition Calculator Hero Banner">
-          <img src="../hero-image.jpg" alt="Chick-fil-A menu items and nutrition guide" />
+          <img src="../images/limited-time-flavors.jpg" alt="Chick-fil-A seasonal and limited-time menu items" />
         </div>
       </div>
     </section>
@@ -241,8 +241,12 @@
       </tr>
     `).join('');
 
-    document.getElementById('seasonalCardsGrid').innerHTML = SEASONAL_MENU_ITEMS.map(item => `
+    document.getElementById('seasonalCardsGrid').innerHTML = SEASONAL_MENU_ITEMS.map(item => {
+      const img = getItemImage(item, '../images/');
+      const isPng = img && img.src.endsWith('.png');
+      return `
       <article class="build-card">
+        ${img ? `<img class="build-thumb ${isPng ? 'is-product' : ''}" src="${img.src}" alt="${img.alt}" loading="lazy">` : ''}
         <span class="hero-badge" style="align-self:flex-start;margin-bottom:0;">${item.season} &bull; ${item.status}</span>
         <h3>${item.name}</h3>
         <p>${item.desc}</p>
@@ -252,8 +256,8 @@
           <span><strong>${item.sug}g</strong> sugar</span>
           <span>Est. <strong>$${item.price.toFixed(2)}</strong></span>
         </div>
-      </article>
-    `).join('');
+      </article>`;
+    }).join('');
   </script>
   <script src="../../ui.js"></script>
 </body>

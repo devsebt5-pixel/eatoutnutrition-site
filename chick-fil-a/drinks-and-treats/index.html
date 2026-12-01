@@ -228,16 +228,18 @@
   <script src="../cfa-data.js"></script>
   <script>
     const drinks = MENU_DATA.filter(m => m.cat === 'Drinks & Treats');
-    document.getElementById('drinksTableBody').innerHTML = drinks.map(d => `
+    document.getElementById('drinksTableBody').innerHTML = drinks.map(d => {
+      const img = getItemImage(d, '../images/');
+      return `
       <tr>
-        <td><strong>${d.name}</strong></td>
+        <td><div class="tbl-item-cell">${img ? `<img class="tbl-thumb" src="${img.src}" alt="${img.alt}" loading="lazy">` : ''}<strong>${d.name}</strong></div></td>
         <td style="font-weight:700;color:var(--accent-green-text);">$${d.price.toFixed(2)}</td>
         <td><strong>${d.cal}</strong></td>
         <td style="color:${d.sug > 40 ? 'var(--accent-red-text)' : 'var(--accent-green-text)'};font-weight:700;">${d.sug}g</td>
         <td>${d.carb}g</td><td>${d.fat}g</td>
         <td><a class="btn-add-sm" href="../?add=${d.id}">+ Add</a></td>
-      </tr>
-    `).join('');
+      </tr>`;
+    }).join('');
   </script>
   <script src="../../ui.js"></script>
 </body>

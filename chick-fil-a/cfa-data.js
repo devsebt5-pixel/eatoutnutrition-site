@@ -173,6 +173,66 @@ const SEASONAL_MENU_ITEMS = [
   }
 ];
 
+const ITEM_IMAGE_MAP = {
+  'cfa-sand': ['Chick-fil-A Chicken Sandwich.png', 'Chick-fil-A Chicken Sandwich calories and nutrition facts'],
+  'spicy-sand': ['Spicy Chicken Sandwich.png', 'Chick-fil-A Spicy Chicken Sandwich nutrition and calories'],
+  'deluxe-sand': ['Chick-fil-A Deluxe Sandwich.png', 'Chick-fil-A Deluxe Sandwich with American cheese nutrition'],
+  'grilled-sand': ['Grilled Chicken Sandwich.png', 'Chick-fil-A Grilled Chicken Sandwich calories and protein'],
+  'grilled-club': ['Chick-fil-A Grilled Chicken Club Sandwich.png', 'Chick-fil-A Grilled Chicken Club Sandwich with Colby Jack'],
+  'nug-8': ['Chick-fil-A Nuggets.png', 'Chick-fil-A 8-count Nuggets calories and protein'],
+  'nug-12': ['Chick-fil-A Nuggets.png', 'Chick-fil-A 12-count Nuggets nutrition facts'],
+  'gnug-8': ['Grilled Nuggets.png', 'Chick-fil-A 8-count Grilled Nuggets high-protein nutrition'],
+  'gnug-12': ['Grilled Nuggets.png', 'Chick-fil-A 12-count Grilled Nuggets low-calorie protein'],
+  'strips-3': ['Chick-fil-A Chick-n-Strips.png', 'Chick-fil-A Chick-n-Strips 3-count nutrition and calories'],
+  'strips-4': ['Chick-fil-A Chick-n-Strips.png', 'Chick-fil-A Chick-n-Strips 4-count nutrition facts'],
+  'chkn-biscuit': ['Chick-fil-A® Chicken Biscuit.png', 'Chick-fil-A Chicken Biscuit breakfast nutrition'],
+  'spicy-biscuit': ['Spicy Chicken Biscuit.png', 'Chick-fil-A Spicy Chicken Biscuit breakfast calories'],
+  'minis-4': ['Chick-fil-A Chick-n-Minis.png', 'Chick-fil-A Chick-n-Minis 4-count breakfast nutrition'],
+  'egg-white': ['Egg White Grill.png', 'Chick-fil-A Egg White Grill high-protein breakfast'],
+  'hash-browns': ['Hash Browns.png', 'Chick-fil-A Hash Browns breakfast side calories'],
+  'scramble-bowl': ['Hash Brown Scramble Bowl.png', 'Chick-fil-A Hash Brown Scramble Bowl with Nuggets'],
+  'parfait': ['Berry Parfait.png', 'Chick-fil-A Greek Yogurt Parfait with Granola and berries'],
+  'cobb-nug': ['Cobb Salad.png', 'Chick-fil-A Cobb Salad with Nuggets nutrition facts'],
+  'cobb-grilled': ['Cobb Salad.png', 'Chick-fil-A Cobb Salad with Grilled Chicken Filet'],
+  'market-salad': ['Market Salad.png', 'Chick-fil-A Market Salad with Grilled Chicken'],
+  'southwest-salad': ['Spicy Southwest Salad.png', 'Chick-fil-A Spicy Southwest Salad nutrition'],
+  'cool-wrap': ['Chick-fil-A Cool Wrap.png', 'Chick-fil-A Grilled Chicken Cool Wrap protein and calories'],
+  'fries-sm': ['Chick-fil-A Waffle Potato Fries.png', 'Chick-fil-A Small Waffle Potato Fries nutrition'],
+  'fries-md': ['Chick-fil-A Waffle Potato Fries.png', 'Chick-fil-A Medium Waffle Potato Fries calories'],
+  'fries-lg': ['Chick-fil-A Waffle Potato Fries.png', 'Chick-fil-A Large Waffle Potato Fries nutrition facts'],
+  'mac-sm': ['Mac & Cheese.png', 'Chick-fil-A Small Mac and Cheese nutrition'],
+  'mac-md': ['Mac & Cheese.png', 'Chick-fil-A Medium Mac and Cheese calories and protein'],
+  'kale-crunch': ['Kale Crunch Side.png', 'Chick-fil-A Kale Crunch Side salad nutrition'],
+  'fruit-cup': ['Fruit Cup.png', 'Chick-fil-A Medium Fruit Cup calories and sugar'],
+  'noodle-soup': ['Chicken Noodle Soup.png', 'Chick-fil-A Chicken Noodle Soup nutrition facts'],
+  'side-salad': ['Side Salad.png', 'Chick-fil-A Side Salad nutrition and calories'],
+  'drink-lem': ['beverages.jpg', 'Chick-fil-A Freshly-Squeezed Lemonade nutrition'],
+  'drink-dlem': ['beverages.jpg', 'Chick-fil-A Diet Lemonade low-calorie drink'],
+  'drink-sunjoy': ['beverages.jpg', 'Chick-fil-A Sunjoy half sweet tea half lemonade'],
+  'drink-tea': ['beverages.jpg', 'Chick-fil-A Unsweetened Iced Tea zero calories'],
+  'treat-frosted': ['treats.jpg', 'Chick-fil-A Frosted Lemonade calories and sugar'],
+  'treat-shake': ['treats.jpg', 'Chick-fil-A Cookies and Cream Milkshake nutrition'],
+  'treat-cookie': ['treats.jpg', 'Chick-fil-A Chocolate Chunk Cookie calories'],
+  'treat-brownie': ['treats.jpg', 'Chick-fil-A Chocolate Fudge Brownie nutrition']
+};
+
+const SEASONAL_IMAGE_MAP = {
+  'Peach Milkshake (Medium)': ['treats.jpg', 'Chick-fil-A Peach Milkshake seasonal dessert nutrition'],
+  'Cherry Berry & Sprite / Sunjoy (Medium)': ['beverages.jpg', 'Chick-fil-A Cherry Berry seasonal beverage calories'],
+  'Pretzel Cheddar Club Sandwich (Grilled)': ['Chick-fil-A Grilled Chicken Club Sandwich.png', 'Chick-fil-A Pretzel Cheddar Club seasonal sandwich'],
+  'Chicken Tortilla Soup (Medium)': ['Chicken Tortilla Soup.png', 'Chick-fil-A Chicken Tortilla Soup seasonal nutrition'],
+  'Peppermint Chip Milkshake (Medium)': ['treats.jpg', 'Chick-fil-A Peppermint Chip Milkshake holiday nutrition']
+};
+
+function getItemImage(item, imgBase) {
+  const entry = ITEM_IMAGE_MAP[item.id] || SEASONAL_IMAGE_MAP[item.name];
+  if (!entry) return null;
+  return {
+    src: imgBase + encodeURIComponent(entry[0]),
+    alt: entry[1]
+  };
+}
+
 function initFaqAccordion() {
   document.querySelectorAll('.faq-btn').forEach(btn => {
     btn.addEventListener('click', () => {
