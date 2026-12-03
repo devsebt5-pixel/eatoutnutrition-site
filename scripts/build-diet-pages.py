@@ -188,7 +188,7 @@ BRANDS = {
     ),
     "ch": dict(
         folder="chipotle-nutrition-calculator", name="Chipotle",
-        theme="#A6320B", extra_css='<link rel="stylesheet" href="../theme.css">',
+        theme="#A6320B", extra_css='<link rel="stylesheet" href="../theme.min.css">',
         other="jersey-mikes-nutrition-calculator", other_name="Jersey Mike's",
         captured=CH.get("fetched", ""),
         source="Chipotle's own published nutrition facts chart",
@@ -299,9 +299,9 @@ def page(brand, slug, title, desc, kicker, h1, lede, facts, sections, faqs, item
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../styles.min.css">
 %(extra_css)s
-<script src="../../early.js"></script>
+<script src="../../early.min.js"></script>
 
 %(ld)s
 </head>
@@ -410,7 +410,7 @@ def page(brand, slug, title, desc, kicker, h1, lede, facts, sections, faqs, item
 
 <button type="button" id="fab-top" class="fab-top" aria-label="Back to top" hidden>&uarr;</button>
 
-<script src="../../ui.js"></script>
+<script src="../../ui.min.js"></script>
 </body>
 </html>
 """ % dict(
