@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panda Express Nutrition &amp; Calorie Calculator | EatOutNutrition</title>
+  <meta name="description" content="Calculate exact calories, protein, carbs, fat, and sodium for your Panda Express Bowl, Plate, Bigger Plate, or Kids Meal. Includes Wok Smart™ picks, half-and-half sides, and FDA Nutrition Facts.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://eatoutnutrition.com/panda-express-nutrition-calculator/">
+  <meta name="theme-color" content="#0C7A60">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Panda Express Nutrition &amp; Calorie Calculator | EatOutNutrition">
+  <meta property="og:description" content="Interactive Panda Express calorie counter and macro calculator with official Regular &amp; Kids Menu nutrition facts.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eatoutnutrition.com/panda-express-nutrition-calculator/">
+  <meta property="og:site_name" content="EatOutNutrition">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://eatoutnutrition.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EatOutNutrition — Panda Express Nutrition &amp; Calorie Calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Panda Express Nutrition &amp; Calorie Calculator | EatOutNutrition">
+  <meta name="twitter:description" content="Interactive Panda Express calorie counter and macro calculator with official Regular &amp; Kids Menu nutrition facts.">
+  <meta name="twitter:image" content="https://eatoutnutrition.com/og-image.png">
+  <meta name="twitter:image:alt" content="EatOutNutrition — Panda Express Nutrition &amp; Calorie Calculator">
+
+  <!-- Icons -->
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+
+  <!-- Fonts & Site Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../early.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-709GQK4L75"></script>
+  <script src="../analytics.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Public Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Bricolage Grotesque', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            mono: ['DM Mono', 'ui-monospace', 'Menlo', 'monospace'],
+          },
+          colors: {
+            panda: {
+              red: '#0C7A60',
+              dark: '#095E4A',
+              light: '#E1F1E9',
+            },
+            surface: '#F5F6EF',
+            surface2: '#FAFBF4',
+            charcoal: '#12180F',
+            hair: '#DEE3D3',
+            hair2: '#EEF0E5',
+            ink2: '#4A5348',
+            ink3: '#6D7669',
+            crit: '#C13E2E',
+            critsoft: '#FAE5E1',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Structured Data (JSON-LD) for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Panda Express Nutrition & Calorie Calculator",
+    "url": "https://eatoutnutrition.com/panda-express-nutrition-calculator/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any (runs in browser)",
+    "description": "Interactive Panda Express calorie counter and nutrition calculator for Bowls, Plates, Bigger Plates, and Kids Meals.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "EatOutNutrition", "url": "https://eatoutnutrition.com/" }
+  }
+  </script>
+
+  <style>
+    /* Minimal utility enhancements for smooth scrollbars and transitions */
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-charcoal font-sans antialiased selection:bg-panda-red selection:text-white pb-24 lg:pb-0">
+
+  <a class="skip" href="#calculator-main">Skip to the calculator</a>
+
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="../#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">EatOut<em>Nutrition</em></span>
+      </a>
+      <nav class="nav" aria-label="Site">
+        <a href="../jersey-mikes-nutrition-calculator/">Jersey Mike's</a>
+        <a href="../chipotle-nutrition-calculator/">Chipotle</a>
+        <a href="../five-guys-nutrition-calculator/">Five Guys</a>
+        <a href="../chick-fil-a/">Chick-fil-A</a>
+        <a href="#top" class="active" aria-current="page">Panda Express</a>
+        <a href="../faq/">Calorie FAQ</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed top-20 right-5 z-50 hidden items-center gap-2 bg-charcoal text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg transition-all duration-300">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="bg-surface2 border-b border-hair">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+        <nav aria-label="Breadcrumb" class="flex items-center text-xs text-ink3 gap-1.5 mb-3">
+          <a href="../" class="hover:text-panda-red transition-colors">Home</a>
+          <span>/</span>
+          <a href="../#calculators" class="hover:text-panda-red transition-colors">Calculators</a>
+          <span>/</span>
+          <span class="text-charcoal font-semibold truncate">Panda Express Nutrition Calculator</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-panda-light text-panda-red text-xs font-bold mb-3">
+              <span class="w-2 h-2 rounded-full bg-panda-red"></span>
+              Official Regular &amp; Panda Kids Nutrition Data
+            </div>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-charcoal leading-tight">
+              Panda Express Nutrition &amp; Calorie Calculator
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-ink2 leading-relaxed">
+              Build your exact Panda Express Bowl, Plate, Bigger Plate, or Kids Meal. Mix half-and-half sides, filter for Wok Smart™ high-protein picks, and track real-time calories, macros, and sodium.
+            </p>
+          </div>
+
+          <!-- Quick Meal Preset Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-ink3 uppercase tracking-wider w-full lg:w-auto mb-0.5 lg:mb-0">Quick Presets:</span>
+            <button type="button" onclick="applyPreset('bowl')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-hair2 hover:bg-panda-red hover:text-white text-charcoal transition-colors shadow-sm">
+              Bowl (1+1)
+            </button>
+            <button type="button" onclick="applyPreset('plate')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-hair2 hover:bg-panda-red hover:text-white text-charcoal transition-colors shadow-sm">
+              Plate (1+2)
+            </button>
+            <button type="button" onclick="applyPreset('bigger')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-hair2 hover:bg-panda-red hover:text-white text-charcoal transition-colors shadow-sm">
+              Bigger Plate (1+3)
+            </button>
+            <button type="button" onclick="clearMeal()" class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-hair bg-white hover:bg-surface2 text-ink2 transition-colors">
+              Reset Meal
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Calculator Workspace -->
+    <div id="calculator-main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT COLUMN: Menu Controls & Item Cards -->
+        <div class="lg:col-span-8 space-y-5">
+
+          <!-- Menu Mode Switcher + Search -->
+          <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <!-- Regular vs Kids Toggle -->
+              <div class="inline-flex p-1 bg-gray-100 rounded-xl self-start" role="tablist" aria-label="Menu Type">
+                <button id="btn-mode-regular" type="button" onclick="setMenuMode('regular')" class="px-4 py-2 text-sm font-bold rounded-lg bg-panda-red text-white shadow-sm transition-all">
+                  Regular Menu
+                </button>
+                <button id="btn-mode-kids" type="button" onclick="setMenuMode('kids')" class="px-4 py-2 text-sm font-bold rounded-lg text-gray-600 hover:text-charcoal transition-all">
+                  Panda Kids Meal
+                </button>
+              </div>
+
+              <!-- Live Search -->
+              <div class="relative flex-1 max-w-md">
+                <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+                <input id="search-input" type="search" placeholder="Search Orange Chicken, Chow Mein, Broccoli Beef..." oninput="handleSearch(this.value)" class="w-full pl-10 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-panda-red/30 focus:border-panda-red transition-all" />
+              </div>
+            </div>
+
+            <!-- Quick Dietary Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs font-semibold text-gray-400 mr-1">Filter:</span>
+              <button type="button" data-filter="all" onclick="setQuickFilter('all')" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-charcoal text-white transition-colors">All</button>
+              <button type="button" data-filter="woksmart" onclick="setQuickFilter('woksmart')" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">Wok Smart™ (≤300 Cal &amp; ≥8g Prot)</button>
+              <button type="button" data-filter="highprotein" onclick="setQuickFilter('highprotein')" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">High Protein (15g+)</button>
+              <button type="button" data-filter="lowcal" onclick="setQuickFilter('lowcal')" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">Low Calorie (≤250 Cal)</button>
+              <button type="button" data-filter="lowcarb" onclick="setQuickFilter('lowcarb')" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">Low Carb (≤20g)</button>
+              <button type="button" data-filter="spicy" onclick="setQuickFilter('spicy')" class="filter-pill px-3 py-1.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors">🌶️ Spicy</button>
+            </div>
+
+            <!-- Category Tabs -->
+            <div id="category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-gray-100">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Results Count -->
+          <div class="flex items-center justify-between px-1">
+            <p id="results-count" class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Showing all items</p>
+            <p class="text-xs text-gray-400">Tip: Use <strong class="text-charcoal">½</strong> for Half-and-Half sides</p>
+          </div>
+
+          <!-- Menu Item Cards Grid -->
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Empty Search State -->
+          <div id="empty-state" class="hidden bg-white rounded-2xl border border-gray-200 p-10 text-center">
+            <p class="text-base font-bold text-charcoal">No menu items match your filters</p>
+            <p class="text-sm text-gray-500 mt-1">Try clearing your search or switching back to "All" filters.</p>
+            <button type="button" onclick="resetFilters()" class="mt-4 px-4 py-2 text-sm font-semibold rounded-xl bg-panda-red text-white hover:bg-panda-dark transition-colors">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Sticky Live Nutrition Summary Panel (Desktop) -->
+        <aside id="summary-sidebar" class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+            <!-- Summary Header -->
+            <div class="bg-charcoal text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-gray-300 uppercase tracking-wider">Your Meal Total</p>
+                <div class="flex items-baseline gap-1.5 mt-0.5">
+                  <span id="total-cal" class="text-3xl font-black tracking-tight">0</span>
+                  <span class="text-sm font-semibold text-gray-300">kcal</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span id="item-count-badge" class="inline-block px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold text-white">0 items</span>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-5">
+              <!-- Visual Macro Progress Bar (% Calories from Protein, Carbs, Fat) -->
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-[#0C8A66]">Protein <span id="pct-prot">0%</span></span>
+                  <span class="text-[#E0670F]">Carbs <span id="pct-carb">0%</span></span>
+                  <span class="text-[#6C63D6]">Fat <span id="pct-fat">0%</span></span>
+                </div>
+                <div class="w-full h-3 bg-hair2 rounded-full overflow-hidden flex">
+                  <div id="bar-prot" class="bg-[#0C8A66] h-full transition-all duration-300" style="width: 0%"></div>
+                  <div id="bar-carb" class="bg-[#E0670F] h-full transition-all duration-300" style="width: 0%"></div>
+                  <div id="bar-fat" class="bg-[#6C63D6] h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+                  <div class="bg-[#E1F1E9] rounded-xl p-2">
+                    <p class="text-[11px] font-semibold text-[#0C8A66]">Protein</p>
+                    <p id="macro-prot" class="text-base font-extrabold text-charcoal">0g</p>
+                  </div>
+                  <div class="bg-[#FCEBDA] rounded-xl p-2">
+                    <p class="text-[11px] font-semibold text-[#E0670F]">Carbs</p>
+                    <p id="macro-carb" class="text-base font-extrabold text-charcoal">0g</p>
+                  </div>
+                  <div class="bg-[#EEEDFA] rounded-xl p-2">
+                    <p class="text-[11px] font-semibold text-[#6C63D6]">Total Fat</p>
+                    <p id="macro-fat" class="text-base font-extrabold text-charcoal">0g</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sodium Warning Badge (shows if > 2300mg) -->
+              <div id="sodium-alert" class="hidden items-start gap-2 bg-critsoft border border-crit/30 text-crit px-3.5 py-2.5 rounded-xl text-xs">
+                <svg class="w-4 h-4 text-crit shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                <span><strong>High Sodium Alert:</strong> Exceeds the FDA daily recommended limit of 2,300mg.</span>
+              </div>
+
+              <!-- Your Meal Itemized List -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500">Your Meal</h2>
+                  <button type="button" onclick="clearMeal()" class="text-xs font-semibold text-panda-red hover:underline">Clear All</button>
+                </div>
+                <div id="meal-items-list" class="space-y-2 max-h-56 overflow-y-auto pr-1">
+                  <p class="text-xs text-gray-400 italic py-3 text-center bg-gray-50 rounded-xl">No items added yet. Click "+ Add" on any menu item or pick a quick preset above.</p>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="copyMealBreakdown()" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-panda-red hover:bg-panda-dark text-white text-xs font-bold transition-colors shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  Copy Breakdown
+                </button>
+                <button type="button" onclick="clearMeal()" class="px-3 py-2.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-charcoal text-xs font-bold transition-colors">
+                  Clear All
+                </button>
+              </div>
+
+              <!-- FDA-Style Nutrition Facts Label -->
+              <div class="border-2 border-charcoal rounded-xl p-3.5 bg-white text-charcoal">
+                <div class="border-b-8 border-charcoal pb-1">
+                  <h3 class="text-xl font-black tracking-tight leading-none">Nutrition Facts</h3>
+                  <p class="text-[11px] text-gray-600 mt-1">Calculated Meal Total (% Daily Value based on 2,000 cal diet)</p>
+                </div>
+                <div class="flex items-baseline justify-between border-b-4 border-charcoal py-1.5">
+                  <div>
+                    <span class="text-base font-black">Calories</span>
+                    <span class="text-xs text-gray-500 ml-1">(From Fat: <span id="nf-calfat">0</span>)</span>
+                  </div>
+                  <span id="nf-cal" class="text-2xl font-black">0</span>
+                </div>
+                <div class="text-right text-[11px] font-bold border-b border-gray-300 py-1">% Daily Value*</div>
+                <div class="divide-y divide-gray-200 text-xs">
+                  <div class="flex justify-between py-1">
+                    <span><strong>Total Fat</strong> <span id="nf-fat">0g</span></span>
+                    <strong id="dv-fat">0%</strong>
+                  </div>
+                  <div class="flex justify-between py-1 pl-4">
+                    <span>Saturated Fat <span id="nf-sat">0g</span></span>
+                    <strong id="dv-sat">0%</strong>
+                  </div>
+                  <div class="flex justify-between py-1 pl-4">
+                    <span><em>Trans</em> Fat <span id="nf-trans">0g</span></span>
+                    <span></span>
+                  </div>
+                  <div class="flex justify-between py-1">
+                    <span><strong>Cholesterol</strong> <span id="nf-chol">0mg</span></span>
+                    <strong id="dv-chol">0%</strong>
+                  </div>
+                  <div class="flex justify-between py-1">
+                    <span><strong>Sodium</strong> <span id="nf-sod">0mg</span></span>
+                    <strong id="dv-sod">0%</strong>
+                  </div>
+                  <div class="flex justify-between py-1">
+                    <span><strong>Total Carbohydrate</strong> <span id="nf-carb">0g</span></span>
+                    <strong id="dv-carb">0%</strong>
+                  </div>
+                  <div class="flex justify-between py-1 pl-4">
+                    <span>Dietary Fiber <span id="nf-fib">0g</span></span>
+                    <strong id="dv-fib">0%</strong>
+                  </div>
+                  <div class="flex justify-between py-1 pl-4">
+                    <span>Total Sugars <span id="nf-sug">0g</span></span>
+                    <span></span>
+                  </div>
+                  <div class="flex justify-between py-1.5 border-t-4 border-charcoal">
+                    <span><strong>Protein</strong> <span id="nf-prot">0g</span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- SEO CONTENT & REFERENCE SECTION BELOW CALCULATOR -->
+      <section class="mt-14 space-y-12">
+
+        <!-- Best High-Protein & Wok Smart Picks -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+          <div class="max-w-3xl">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-charcoal">Best High-Protein &amp; Wok Smart™ Panda Express Picks</h2>
+            <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+              Looking to hit your fitness goals while eating out? Panda Express’s <strong>Wok Smart™</strong> entrees each contain <strong>300 calories or less and at least 8g of protein</strong>. Pair any of these with Mixed Vegetables (80 cal) or half-and-half Steamed Rice for a balanced, macro-friendly meal.
+            </p>
+          </div>
+
+          <div class="mt-6 overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b-2 border-gray-200 text-xs uppercase tracking-wider text-gray-500">
+                  <th class="py-3 pr-4">Entree</th>
+                  <th class="py-3 px-3">Serving</th>
+                  <th class="py-3 px-3">Calories</th>
+                  <th class="py-3 px-3">Protein</th>
+                  <th class="py-3 px-3">Carbs</th>
+                  <th class="py-3 px-3">Fat</th>
+                  <th class="py-3 pl-3">Sodium</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr class="hover:bg-gray-50">
+                  <td class="py-3 pr-4 font-bold text-charcoal">Grilled Teriyaki Chicken <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Wok Smart™</span></td>
+                  <td class="py-3 px-3 text-gray-600">6 oz</td>
+                  <td class="py-3 px-3 font-semibold">300</td>
+                  <td class="py-3 px-3 font-bold text-emerald-700">36g</td>
+                  <td class="py-3 px-3">8g</td>
+                  <td class="py-3 px-3">13g</td>
+                  <td class="py-3 pl-3">530mg</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="py-3 pr-4 font-bold text-charcoal">Teriyaki Chicken</td>
+                  <td class="py-3 px-3 text-gray-600">6 oz</td>
+                  <td class="py-3 px-3 font-semibold">340</td>
+                  <td class="py-3 px-3 font-bold text-emerald-700">41g</td>
+                  <td class="py-3 px-3">14g</td>
+                  <td class="py-3 px-3">13g</td>
+                  <td class="py-3 pl-3">630mg</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="py-3 pr-4 font-bold text-charcoal">Shanghai Angus Steak™</td>
+                  <td class="py-3 px-3 text-gray-600">5.4 oz</td>
+                  <td class="py-3 px-3 font-semibold">310</td>
+                  <td class="py-3 px-3 font-bold text-emerald-700">22g</td>
+                  <td class="py-3 px-3">16g</td>
+                  <td class="py-3 px-3">19g</td>
+                  <td class="py-3 pl-3">830mg</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="py-3 pr-4 font-bold text-charcoal">Kung Pao Chicken <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Wok Smart™</span></td>
+                  <td class="py-3 px-3 text-gray-600">6.2 oz</td>
+                  <td class="py-3 px-3 font-semibold">290</td>
+                  <td class="py-3 px-3 font-bold text-emerald-700">16g</td>
+                  <td class="py-3 px-3">14g</td>
+                  <td class="py-3 px-3">19g</td>
+                  <td class="py-3 pl-3">970mg</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="py-3 pr-4 font-bold text-charcoal">String Bean Chicken Breast <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Wok Smart™</span></td>
+                  <td class="py-3 px-3 text-gray-600">5.6 oz</td>
+                  <td class="py-3 px-3 font-semibold">190</td>
+                  <td class="py-3 px-3 font-bold text-emerald-700">14g</td>
+                  <td class="py-3 px-3">13g</td>
+                  <td class="py-3 px-3">9g</td>
+                  <td class="py-3 pl-3">590mg</td>
+                </tr>
+                <tr class="hover:bg-gray-50">
+                  <td class="py-3 pr-4 font-bold text-charcoal">Broccoli Beef <span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Wok Smart™</span></td>
+                  <td class="py-3 px-3 text-gray-600">5.4 oz</td>
+                  <td class="py-3 px-3 font-semibold">150</td>
+                  <td class="py-3 px-3 font-bold text-emerald-700">9g</td>
+                  <td class="py-3 px-3">13g</td>
+                  <td class="py-3 px-3">7g</td>
+                  <td class="py-3 pl-3">520mg</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Frequently Asked Questions (SEO Accordion) -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-charcoal mb-5">Frequently Asked Questions</h2>
+          <div class="divide-y divide-gray-200">
+            <details class="group py-4" open>
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-charcoal text-sm sm:text-base list-none">
+                <span>What is Panda Express Wok Smart™?</span>
+                <span class="text-panda-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                Wok Smart™ is Panda Express’s designation for healthier entrees that contain <strong>300 calories or less and at least 8 grams of protein</strong> per serving. Popular Wok Smart™ options include Grilled Teriyaki Chicken (300 cal, 36g protein), String Bean Chicken Breast (190 cal, 14g protein), Mushroom Chicken (170 cal, 12g protein), and Broccoli Beef (150 cal, 9g protein).
+              </p>
+            </details>
+
+            <details class="group py-4">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-charcoal text-sm sm:text-base list-none">
+                <span>What is the lowest calorie Panda Express meal?</span>
+                <span class="text-panda-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                For a Regular Bowl, pairing <strong>Mixed Vegetables (Side)</strong> (80 calories) with <strong>Broccoli Beef</strong> (150 calories) totals just <strong>230 calories and 13g of protein</strong>. If you want even more protein under 400 calories, choose Mixed Vegetables + Grilled Teriyaki Chicken for 380 calories and 40g of protein.
+              </p>
+            </details>
+
+            <details class="group py-4">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-charcoal text-sm sm:text-base list-none">
+                <span>What is the highest protein Panda Express entree?</span>
+                <span class="text-panda-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                <strong>Teriyaki Chicken</strong> and <strong>Asian Chicken</strong> lead the menu with <strong>41g of protein</strong> per 6 oz serving (340 calories). Close behind are <strong>Grilled Teriyaki Chicken</strong> and <strong>Grilled Asian Chicken</strong> with <strong>36g of protein</strong> for 300 calories.
+              </p>
+            </details>
+
+            <details class="group py-4">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-charcoal text-sm sm:text-base list-none">
+                <span>Does Panda Express have gluten-free or vegetarian dishes?</span>
+                <span class="text-panda-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                According to Panda Express’s official allergen statement, <strong>Panda Express does not have any vegetarian or gluten-free dishes</strong>. Entrees are prepared fresh using shared cooking equipment and sauces that may contain soy, wheat, or animal-derived broths, so cross-contact with major allergens can occur.
+              </p>
+            </details>
+
+            <details class="group py-4">
+              <summary class="flex items-center justify-between cursor-pointer font-bold text-charcoal text-sm sm:text-base list-none">
+                <span>How accurate are these Panda Express calories?</span>
+                <span class="text-panda-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                All values in this calculator are sourced directly from the official Panda Express Nutrition &amp; Allergen Information guide based on standardized recipes and serving sizes. Minor variations may occur due to hand-served portioning, regional suppliers, and seasonal ingredients.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Official Nutrition & Allergen Disclaimer -->
+        <div class="border-t border-gray-200 pt-6 pb-2 text-xs text-gray-500 space-y-2.5 leading-relaxed">
+          <p class="font-bold text-charcoal">Official Nutrition &amp; Allergen Disclaimer</p>
+          <p>
+            The Dietary Guidelines for Americans recommend limiting saturated fat to 20 grams and sodium to 2,300 milligrams for a typical adult eating 2,000 calories daily. Recommended limits may be higher or lower depending upon daily calorie consumption.
+          </p>
+          <p>
+            Panda Express uses ingredients that contain all major FDA allergens (peanuts, tree nuts, eggs, fish, shellfish, milk, soy, and wheat) and prepares entrees fresh with shared cooking equipment; therefore, allergens could be present in any entree. Panda Express does not have any vegetarian or gluten-free dishes. No MSG added except for that naturally occurring in certain ingredients. *Regional entrees / limited time only.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand-col">
+          <a class="brand" href="../#top">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">EatOut<em>Nutrition</em></span>
+          </a>
+          <p class="foot-tag">Restaurant nutrition, calculated properly &mdash; built from official published data, not a rough menu average.</p>
+          <a class="foot-badge" href="https://twelve.tools" target="_blank" rel="noopener"><img src="https://twelve.tools/badge0-white.svg" alt="Featured on Twelve Tools" width="148" height="40"></a>
+        </div>
+
+        <nav class="foot-col" aria-label="Calculators">
+          <h3>Calculators</h3>
+          <ul>
+            <li><a href="../jersey-mikes-nutrition-calculator/">Jersey Mike's</a></li>
+            <li><a href="../chipotle-nutrition-calculator/">Chipotle</a></li>
+            <li><a href="../five-guys-nutrition-calculator/">Five Guys</a></li>
+            <li><a href="../chick-fil-a/">Chick-fil-A</a></li>
+            <li><a href="#top">Panda Express</a></li>
+          </ul>
+        </nav>
+
+        <nav class="foot-col" aria-label="Resources">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="../blog/">Blog</a></li>
+            <li><a href="../faq/">Calorie Calculator FAQ</a></li>
+            <li><a href="../about/">About this site</a></li>
+          </ul>
+        </nav>
+
+        <div class="foot-col">
+          <h3>Legal</h3>
+          <p class="foot-legal">Independent tool. Not affiliated with, endorsed by, or connected to Panda Restaurant Group, Inc., Jersey Mike's Franchise Systems, Inc., Chipotle Mexican Grill, Inc., Five Guys Enterprises, LLC or Chick-fil-A, Inc. Nutrition info is general reference, not medical advice.</p>
+          <ul class="foot-legal-links">
+            <li><a href="../privacy-policy/">Privacy Policy</a></li>
+            <li><a href="../terms-of-service/">Terms of Service</a></li>
+            <li><a href="../contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <p>&copy; 2026 EatOutNutrition</p>
+        <a href="#top" class="totop" id="totop">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Summary Bar -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-charcoal text-white border-t border-ink2/40 px-4 py-3 shadow-2xl">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <div class="flex items-baseline gap-1.5">
+          <span id="mob-cal" class="text-xl font-black">0</span>
+          <span class="text-xs text-gray-300 font-semibold">kcal</span>
+          <span class="text-xs text-gray-400 mx-1">&bull;</span>
+          <span id="mob-prot" class="text-xs font-bold text-[#21C48A]">0g P</span>
+          <span id="mob-carb" class="text-xs font-bold text-[#F2A93B] ml-1.5">0g C</span>
+          <span id="mob-fat" class="text-xs font-bold text-[#9691E0] ml-1.5">0g F</span>
+        </div>
+      </div>
+      <a href="#summary-sidebar" class="px-4 py-2 rounded-xl bg-panda-red hover:bg-panda-dark text-white text-xs font-bold shadow-sm transition-colors">
+        View Summary (<span id="mob-count">0</span>)
+      </a>
+    </div>
+  </div>
+
+  <button type="button" id="fab-top" class="fab-top" aria-label="Back to top" hidden>&uarr;</button>
+
+  <!-- Application Logic & Complete Official Dataset -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE OFFICIAL PANDA EXPRESS NUTRITION DATASET (REGULAR & KIDS)
+    // =========================================================================
+    const REGULAR_MENU = [
+      // SIDES
+      { id: 'r-chow-mein', name: 'Chow Mein', cat: 'Sides', serv: '9.4 oz', cal: 510, calFat: 200, fat: 22, sat: 4, trans: 0, chol: 0, sod: 980, carb: 65, fib: 4, sug: 9, prot: 13 },
+      { id: 'r-chow-fun', name: 'Chow Fun*', cat: 'Sides', serv: '8.5 oz', cal: 410, calFat: 80, fat: 9, sat: 1, trans: 0, chol: 0, sod: 1110, carb: 73, fib: 1, sug: 6, prot: 9, regional: true },
+      { id: 'r-fried-rice', name: 'Fried Rice', cat: 'Sides', serv: '9.3 oz', cal: 520, calFat: 140, fat: 16, sat: 3, trans: 0, chol: 150, sod: 790, carb: 82, fib: 1, sug: 3, prot: 12 },
+      { id: 'r-brown-rice', name: 'Brown Steamed Rice', cat: 'Sides', serv: '10.4 oz', cal: 420, calFat: 35, fat: 4, sat: 1, trans: 0, chol: 0, sod: 15, carb: 86, fib: 4, sug: 1, prot: 9 },
+      { id: 'r-white-rice', name: 'White Steamed Rice', cat: 'Sides', serv: '8.1 oz', cal: 380, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 0, carb: 87, fib: 0, sug: 0, prot: 7 },
+      { id: 'r-mixed-veg-side', name: 'Mixed Vegetables (Side)', cat: 'Sides', serv: '8.6 oz', cal: 80, calFat: 5, fat: 0.5, sat: 0, trans: 0, chol: 0, sod: 540, carb: 16, fib: 5, sug: 5, prot: 4 },
+
+      // VEGGIES
+      { id: 'r-bean-curd', name: 'Country Style Bean Curd*', cat: 'Veggies', serv: '5.7 oz', cal: 191, calFat: 113, fat: 12, sat: 1.5, trans: 0, chol: 0, sod: 945, carb: 14, fib: 2, sug: 8, prot: 7, regional: true },
+      { id: 'r-eggplant-tofu', name: 'Eggplant Tofu*', cat: 'Veggies', serv: '6.1 oz', cal: 340, calFat: 210, fat: 24, sat: 3.5, trans: 0, chol: 0, sod: 520, carb: 23, fib: 3, sug: 17, prot: 7, spicy: true, regional: true },
+      { id: 'r-szechuan-tofu', name: 'Hot Szechuan Tofu*', cat: 'Veggies', serv: '5.5 oz', cal: 140, calFat: 70, fat: 8, sat: 1, trans: 0, chol: 0, sod: 580, carb: 10, fib: 2, sug: 5, prot: 6, regional: true },
+      { id: 'r-mixed-veg-ent', name: 'Mixed Veggies (Entree)', cat: 'Veggies', serv: '4.3 oz', cal: 35, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 280, carb: 8, fib: 3, sug: 2, prot: 2 },
+
+      // CHICKEN
+      { id: 'r-bp-chicken', name: 'Black Pepper Chicken', cat: 'Chicken', serv: '6.3 oz', cal: 280, calFat: 165, fat: 19, sat: 3, trans: 0, chol: 52, sod: 1140, carb: 14, fib: 1, sug: 7, prot: 13, wokSmart: true },
+      { id: 'r-kung-pao', name: 'Kung Pao Chicken', cat: 'Chicken', serv: '6.2 oz', cal: 290, calFat: 170, fat: 19, sat: 3, trans: 0, chol: 53, sod: 970, carb: 14, fib: 2, sug: 6, prot: 16, wokSmart: true, spicy: true },
+      { id: 'r-grilled-teriyaki', name: 'Grilled Teriyaki Chicken', cat: 'Chicken', serv: '6 oz', cal: 300, calFat: 120, fat: 13, sat: 4, trans: 0, chol: 185, sod: 530, carb: 8, fib: 0, sug: 8, prot: 36, wokSmart: true },
+      { id: 'r-grilled-asian', name: 'Grilled Asian Chicken', cat: 'Chicken', serv: '6 oz', cal: 300, calFat: 120, fat: 13, sat: 4, trans: 0, chol: 185, sod: 530, carb: 8, fib: 0, sug: 8, prot: 36, wokSmart: true },
+      { id: 'r-teriyaki-chk', name: 'Teriyaki Chicken', cat: 'Chicken', serv: '6 oz', cal: 340, calFat: 110, fat: 13, sat: 3.5, trans: 0, chol: 195, sod: 630, carb: 14, fib: 3, sug: 10, prot: 41 },
+      { id: 'r-asian-chk', name: 'Asian Chicken', cat: 'Chicken', serv: '6 oz', cal: 340, calFat: 110, fat: 13, sat: 3.5, trans: 0, chol: 195, sod: 630, carb: 14, fib: 3, sug: 10, prot: 41 },
+      { id: 'r-mushroom-chk', name: 'Mushroom Chicken', cat: 'Chicken', serv: '5.7 oz', cal: 170, calFat: 80, fat: 9, sat: 2, trans: 0, chol: 41, sod: 750, carb: 11, fib: 1, sug: 4, prot: 12, wokSmart: true },
+      { id: 'r-orange-chk', name: 'Orange Chicken', cat: 'Chicken', serv: '5.7 oz', cal: 380, calFat: 160, fat: 18, sat: 3.5, trans: 0, chol: 80, sod: 620, carb: 45, fib: 0, sug: 19, prot: 14 },
+      { id: 'r-potato-chk', name: 'Potato Chicken*', cat: 'Chicken', serv: '5.2 oz', cal: 190, calFat: 90, fat: 10, sat: 2, trans: 0, chol: 30, sod: 680, carb: 18, fib: 2, sug: 4, prot: 8, wokSmart: true, regional: true },
+
+      // CHICKEN BREAST
+      { id: 'r-string-bean', name: 'String Bean Chicken Breast', cat: 'Chicken Breast', serv: '5.6 oz', cal: 190, calFat: 80, fat: 9, sat: 2, trans: 0, chol: 34, sod: 590, carb: 13, fib: 4, sug: 4, prot: 14, wokSmart: true },
+      { id: 'r-sweetfire', name: 'SweetFire Chicken Breast™', cat: 'Chicken Breast', serv: '5.8 oz', cal: 380, calFat: 140, fat: 15, sat: 3, trans: 0, chol: 35, sod: 320, carb: 47, fib: 1, sug: 27, prot: 13 },
+      { id: 'r-sweet-sour-chk', name: 'Sweet & Sour Chicken Breast*', cat: 'Chicken Breast', serv: '5.5 oz', cal: 300, calFat: 110, fat: 12, sat: 3, trans: 0, chol: 25, sod: 260, carb: 40, fib: 1, sug: 24, prot: 10, wokSmart: true, regional: true },
+
+      // BEEF
+      { id: 'r-beijing-beef', name: 'Beijing Beef', cat: 'Beef', serv: '5.6 oz', cal: 470, calFat: 240, fat: 26, sat: 5, trans: 0, chol: 25, sod: 660, carb: 46, fib: 1, sug: 24, prot: 13, spicy: true },
+      { id: 'r-broccoli-beef', name: 'Broccoli Beef', cat: 'Beef', serv: '5.4 oz', cal: 150, calFat: 70, fat: 7, sat: 1.5, trans: 0, chol: 12, sod: 520, carb: 13, fib: 2, sug: 7, prot: 9, wokSmart: true },
+      { id: 'r-angus-steak', name: 'Shanghai Angus Steak™', cat: 'Beef', serv: '5.4 oz', cal: 310, calFat: 170, fat: 19, sat: 4, trans: 0, chol: 50, sod: 830, carb: 16, fib: 1, sug: 11, prot: 22 },
+
+      // PORK
+      { id: 'r-spare-ribs', name: 'Chinese Spare Ribs*', cat: 'Pork', serv: '5 pc', cal: 370, calFat: 230, fat: 25, sat: 9, trans: 0, chol: 90, sod: 740, carb: 7, fib: 1, sug: 7, prot: 28, regional: true },
+
+      // SEAFOOD
+      { id: 'r-crispy-shrimp-ent', name: 'Crispy Shrimp (Entree)', cat: 'Seafood', serv: '3.5 oz / 6 pcs', cal: 260, calFat: 120, fat: 13, sat: 2, trans: 0, chol: 60, sod: 800, carb: 26, fib: 1, sug: 2, prot: 9, wokSmart: true },
+      { id: 'r-honey-walnut', name: 'Honey Walnut Shrimp', cat: 'Seafood', serv: '3.7 oz', cal: 360, calFat: 200, fat: 23, sat: 3.5, trans: 0, chol: 100, sod: 440, carb: 35, fib: 2, sug: 9, prot: 13 },
+      { id: 'r-golden-shrimp', name: 'Golden Treasure Shrimp*', cat: 'Seafood', serv: '5 oz', cal: 360, calFat: 160, fat: 18, sat: 3, trans: 0, chol: 100, sod: 440, carb: 35, fib: 2, sug: 14, prot: 14, regional: true },
+      { id: 'r-ginger-fish', name: 'Steamed Ginger Fish*', cat: 'Seafood', serv: '6 oz', cal: 200, calFat: 110, fat: 12, sat: 2.5, trans: 0, chol: 40, sod: 1990, carb: 8, fib: 0, sug: 6, prot: 15, wokSmart: true, regional: true },
+
+      // APPETIZERS
+      { id: 'r-crispy-shrimp-app', name: 'Crispy Shrimp (Appetizer)', cat: 'Appetizers', serv: '1.8 oz / 3 pcs', cal: 130, calFat: 60, fat: 6, sat: 1, trans: 0, chol: 30, sod: 400, carb: 13, fib: 1, sug: 1, prot: 5 },
+      { id: 'r-egg-roll', name: 'Chicken Egg Roll', cat: 'Appetizers', serv: '3.3 oz / 3 pcs', cal: 160, calFat: 60, fat: 6, sat: 1.5, trans: 0, chol: 20, sod: 250, carb: 20, fib: 1, sug: 2, prot: 6 },
+      { id: 'r-potsticker', name: 'Chicken Potsticker', cat: 'Appetizers', serv: '3.3 oz / 3 pcs', cal: 160, calFat: 60, fat: 6, sat: 1.5, trans: 0, chol: 20, sod: 250, carb: 20, fib: 1, sug: 2, prot: 6 },
+      { id: 'r-rangoon', name: 'Cream Cheese Rangoon', cat: 'Appetizers', serv: '2.4 oz / 3 pcs', cal: 190, calFat: 70, fat: 8, sat: 5, trans: 0, chol: 35, sod: 180, carb: 24, fib: 2, sug: 1, prot: 5 },
+      { id: 'r-spring-roll', name: 'Veggie Spring Roll', cat: 'Appetizers', serv: '3.4 oz / 2 rolls', cal: 190, calFat: 80, fat: 8, sat: 1.5, trans: 0, chol: 0, sod: 520, carb: 27, fib: 2, sug: 3, prot: 3 },
+
+      // SOUP
+      { id: 'r-soup-cup', name: 'Hot & Sour Soup (Cup)', cat: 'Soup', serv: '12.2 oz', cal: 120, calFat: 40, fat: 4.5, sat: 0.5, trans: 0, chol: 65, sod: 880, carb: 14, fib: 1, sug: 4, prot: 7 },
+      { id: 'r-soup-bowl', name: 'Hot & Sour Soup (Bowl)', cat: 'Soup', serv: '17.4 oz', cal: 170, calFat: 60, fat: 6, sat: 1, trans: 0, chol: 90, sod: 1260, carb: 20, fib: 1, sug: 6, prot: 10 },
+
+      // SAUCES & COOKIES
+      { id: 'r-teriyaki-sauce', name: 'Teriyaki Sauce', cat: 'Sauces & Cookies', serv: '1.8 oz', cal: 70, calFat: 5, fat: 0, sat: 0, trans: 0, chol: 0, sod: 380, carb: 16, fib: 0, sug: 14, prot: 0 },
+      { id: 'r-sweet-sour-sauce', name: 'Sweet & Sour Sauce', cat: 'Sauces & Cookies', serv: '1.8 oz', cal: 70, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 115, carb: 21, fib: 0, sug: 20, prot: 0 },
+      { id: 'r-chili-sauce', name: 'Chili Sauce', cat: 'Sauces & Cookies', serv: '1 Packet (7 g)', cal: 10, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 125, carb: 2, fib: 0, sug: 2, prot: 0, spicy: true },
+      { id: 'r-soy-sauce', name: 'Soy Sauce', cat: 'Sauces & Cookies', serv: '1 Packet (7 g)', cal: 5, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 375, carb: 0, fib: 0, sug: 0, prot: 0 },
+      { id: 'r-potsticker-sauce', name: 'Potsticker Sauce', cat: 'Sauces & Cookies', serv: '1 Packet (11.4 g)', cal: 10, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 290, carb: 3, fib: 0, sug: 2, prot: 0 },
+      { id: 'r-hot-mustard', name: 'Hot Mustard', cat: 'Sauces & Cookies', serv: '1 Packet (7 g)', cal: 10, calFat: 10, fat: 1, sat: 0, trans: 0, chol: 0, sod: 115, carb: 0, fib: 0, sug: 0, prot: 0, spicy: true },
+      { id: 'r-plum-sauce', name: 'Plum Sauce', cat: 'Sauces & Cookies', serv: '1 Packet (7 g)', cal: 15, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 55, carb: 3, fib: 0, sug: 3, prot: 0 },
+      { id: 'r-fortune-cookie', name: 'Fortune Cookie', cat: 'Sauces & Cookies', serv: '8 g / 1 pc', cal: 32, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 8, carb: 7, fib: 0, sug: 3, prot: 1 },
+      { id: 'r-choc-cookie', name: 'Chocolate Chip Chunk Cookie', cat: 'Sauces & Cookies', serv: '1.2 oz / 1 pc', cal: 160, calFat: 60, fat: 7, sat: 3, trans: 0, chol: 5, sod: 125, carb: 25, fib: 0.5, sug: 14, prot: 2 },
+    ];
+
+    // Helper to expand Regular Beverages (Sm 22oz, Med 30oz, Lrg 42oz)
+    const REG_BEVS_RAW = [
+      ['Pepsi®', [240, 330, 460], [60, 80, 115], [67, 92, 129], [65, 89, 124]],
+      ['Diet Pepsi®', [0, 0, 0], [60, 80, 115], [0, 0, 0], [0, 0, 0]],
+      ['Mountain Dew®', [260, 360, 510], [85, 115, 160], [70, 95, 133], [70, 95, 133]],
+      ['Dr Pepper®', [206, 281, 394], [72, 98, 138], [56, 76, 106], [56, 76, 106]],
+      ['Mug Root Beer®', [240, 330, 460], [35, 50, 70], [63, 85, 119], [63, 85, 119]],
+      ['Sierra Mist®', [240, 330, 460], [50, 65, 90], [65, 89, 124], [65, 89, 124]],
+      ['Lipton No Calorie Brisk Peach®', [0, 0, 0], [170, 230, 320], [0, 0, 0], [0, 0, 0]],
+      ['Lipton Brisk Raspberry®', [190, 260, 370], [60, 80, 115], [51, 69, 96], [51, 69, 96]],
+      ['Sobe Lean®', [0, 0, 0], [60, 80, 115], [0, 0, 0], [0, 0, 0]],
+      ['Tropicana Fruit Punch®', [260, 360, 510], [60, 80, 115], [72, 98, 138], [72, 98, 138]],
+      ['Tropicana Lemonade®', [240, 330, 460], [255, 345, 480], [65, 89, 124], [65, 89, 124]],
+      ['Tropicana Pink Lemonade®', [240, 330, 460], [255, 345, 480], [65, 89, 124], [65, 89, 124]],
+      ['China Mist Iced Tea®', [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
+    ];
+    const SIZES = [['Sm', '22 oz'], ['Med', '30 oz'], ['Lrg', '42 oz']];
+    REG_BEVS_RAW.forEach(([name, cals, sods, carbs, sugs], idx) => {
+      SIZES.forEach(([sz, oz], sIdx) => {
+        REGULAR_MENU.push({
+          id: `r-bev-${idx}-${sz.toLowerCase()}`,
+          name: `${name} (${sz})`,
+          cat: 'Beverages',
+          serv: oz,
+          cal: cals[sIdx], calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0,
+          sod: sods[sIdx], carb: carbs[sIdx], fib: 0, sug: sugs[sIdx], prot: 0
+        });
+      });
+    });
+
+    // PANDA KIDS MENU
+    const KIDS_MENU = [
+      // SIDES
+      { id: 'k-chow-mein', name: 'Chow Mein (Kids)', cat: 'Sides', serv: '5.2 oz', cal: 280, calFat: 110, fat: 12, sat: 2, trans: 0, chol: 0, sod: 540, carb: 36, fib: 2, sug: 5, prot: 7 },
+      { id: 'k-chow-fun', name: 'Chow Fun* (Kids)', cat: 'Sides', serv: '6.2 oz', cal: 300, calFat: 60, fat: 6, sat: 0.5, trans: 0, chol: 0, sod: 810, carb: 53, fib: 1, sug: 4, prot: 6, regional: true },
+      { id: 'k-fried-rice', name: 'Fried Rice (Kids)', cat: 'Sides', serv: '6.2 oz', cal: 350, calFat: 90, fat: 11, sat: 2, trans: 0, chol: 100, sod: 530, carb: 55, fib: 0, sug: 2, prot: 8 },
+      { id: 'k-brown-rice', name: 'Brown Steamed Rice (Kids)', cat: 'Sides', serv: '7.8 oz', cal: 310, calFat: 25, fat: 3, sat: 0.5, trans: 0, chol: 0, sod: 10, carb: 64, fib: 3, sug: 1, prot: 7 },
+      { id: 'k-white-rice', name: 'White Steamed Rice (Kids)', cat: 'Sides', serv: '5.1 oz', cal: 240, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 0, carb: 54, fib: 0, sug: 0, prot: 5 },
+      { id: 'k-mixed-veg-side', name: 'Mixed Veggies Side (Kids)', cat: 'Sides', serv: '6.4 oz', cal: 70, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 400, carb: 12, fib: 4, sug: 4, prot: 3 },
+
+      // VEGGIES
+      { id: 'k-bean-curd', name: 'Country Style Bean Curd* (Kids)', cat: 'Veggies', serv: '4.1 oz', cal: 122, calFat: 70, fat: 8, sat: 1, trans: 0, chol: 0, sod: 600, carb: 9, fib: 1, sug: 5, prot: 4, regional: true },
+      { id: 'k-eggplant-tofu', name: 'Eggplant Tofu* (Kids)', cat: 'Veggies', serv: '4.6 oz', cal: 250, calFat: 160, fat: 18, sat: 2.5, trans: 0, chol: 0, sod: 390, carb: 17, fib: 2, sug: 13, prot: 5, spicy: true, regional: true },
+      { id: 'k-szechuan-tofu', name: 'Hot Szechuan Tofu* (Kids)', cat: 'Veggies', serv: '4.1 oz', cal: 100, calFat: 50, fat: 6, sat: 0.5, trans: 0, chol: 0, sod: 430, carb: 7, fib: 1, sug: 4, prot: 4, regional: true },
+      { id: 'k-mixed-veg-ent', name: 'Mixed Veggies Entree (Kids)', cat: 'Veggies', serv: '3.2 oz', cal: 30, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 200, carb: 6, fib: 2, sug: 2, prot: 2 },
+
+      // CHICKEN
+      { id: 'k-bp-chicken', name: 'Black Pepper Chicken (Kids)', cat: 'Chicken', serv: '4.6 oz', cal: 200, calFat: 120, fat: 14, sat: 2.5, trans: 0, chol: 40, sod: 830, carb: 11, fib: 0.5, sug: 5, prot: 10, wokSmart: true },
+      { id: 'k-kung-pao', name: 'Kung Pao Chicken (Kids)', cat: 'Chicken', serv: '4.4 oz', cal: 200, calFat: 120, fat: 14, sat: 2.5, trans: 0, chol: 40, sod: 690, carb: 10, fib: 2, sug: 4, prot: 11, wokSmart: true, spicy: true },
+      { id: 'k-grilled-teriyaki', name: 'Grilled Teriyaki Chicken (Kids)', cat: 'Chicken', serv: '3.6 oz', cal: 180, calFat: 70, fat: 8, sat: 2.5, trans: 0, chol: 110, sod: 320, carb: 5, fib: 0, sug: 5, prot: 22, wokSmart: true },
+      { id: 'k-grilled-asian', name: 'Grilled Asian Chicken (Kids)', cat: 'Chicken', serv: '3.6 oz', cal: 180, calFat: 70, fat: 8, sat: 2.5, trans: 0, chol: 110, sod: 320, carb: 5, fib: 0, sug: 5, prot: 22, wokSmart: true },
+      { id: 'k-teriyaki-chk', name: 'Teriyaki Chicken (Kids)', cat: 'Chicken', serv: '3.6 oz', cal: 200, calFat: 70, fat: 8, sat: 2, trans: 0, chol: 115, sod: 380, carb: 8, fib: 2, sug: 6, prot: 25, wokSmart: true },
+      { id: 'k-asian-chk', name: 'Asian Chicken (Kids)', cat: 'Chicken', serv: '3.6 oz', cal: 200, calFat: 70, fat: 8, sat: 2, trans: 0, chol: 115, sod: 380, carb: 8, fib: 2, sug: 6, prot: 25, wokSmart: true },
+      { id: 'k-mushroom-chk', name: 'Mushroom Chicken (Kids)', cat: 'Chicken', serv: '4.4 oz', cal: 130, calFat: 100, fat: 11, sat: 2, trans: 0, chol: 40, sod: 650, carb: 8, fib: 0, sug: 4, prot: 10, wokSmart: true },
+      { id: 'k-orange-chk', name: 'Orange Chicken (Kids)', cat: 'Chicken', serv: '4.1 oz', cal: 260, calFat: 120, fat: 13, sat: 2.5, trans: 0, chol: 60, sod: 450, carb: 32, fib: 0, sug: 14, prot: 10, wokSmart: true },
+      { id: 'k-potato-chk', name: 'Potato Chicken* (Kids)', cat: 'Chicken', serv: '3.9 oz', cal: 140, calFat: 70, fat: 8, sat: 1.5, trans: 0, chol: 20, sod: 510, carb: 15, fib: 0, sug: 3, prot: 6, regional: true },
+
+      // CHICKEN BREAST
+      { id: 'k-string-bean', name: 'String Bean Chicken Breast (Kids)', cat: 'Chicken Breast', serv: '4.2 oz', cal: 140, calFat: 60, fat: 7, sat: 1.5, trans: 0, chol: 26, sod: 440, carb: 10, fib: 3, sug: 3, prot: 11, wokSmart: true },
+      { id: 'k-sweetfire', name: 'SweetFire Chicken Breast (Kids)', cat: 'Chicken Breast', serv: '4.4 oz', cal: 280, calFat: 100, fat: 12, sat: 2, trans: 0, chol: 25, sod: 240, carb: 35, fib: 1, sug: 20, prot: 10, wokSmart: true },
+      { id: 'k-sweet-sour-chk', name: 'Sweet & Sour Chicken Breast* (Kids)', cat: 'Chicken Breast', serv: '4.1 oz', cal: 270, calFat: 90, fat: 10, sat: 2, trans: 0, chol: 20, sod: 220, carb: 35, fib: 1, sug: 21, prot: 9, wokSmart: true, regional: true },
+
+      // BEEF / PORK / SEAFOOD
+      { id: 'k-beijing-beef', name: 'Beijing Beef (Kids)', cat: 'Beef', serv: '4.2 oz', cal: 350, calFat: 180, fat: 20, sat: 4, trans: 0, chol: 20, sod: 490, carb: 34, fib: 1, sug: 18, prot: 10, spicy: true },
+      { id: 'k-broccoli-beef', name: 'Broccoli Beef (Kids)', cat: 'Beef', serv: '5.1 oz', cal: 110, calFat: 50, fat: 6, sat: 1, trans: 0, chol: 10, sod: 400, carb: 10, fib: 2, sug: 5, prot: 7 },
+      { id: 'k-angus-steak', name: 'Shanghai Angus Steak (Kids)', cat: 'Beef', serv: '4.1 oz', cal: 240, calFat: 130, fat: 14, sat: 3, trans: 0, chol: 40, sod: 630, carb: 12, fib: 0.5, sug: 8, prot: 17, wokSmart: true },
+      { id: 'k-spare-ribs', name: 'Chinese Spare Ribs* (Kids)', cat: 'Pork', serv: '3 pcs', cal: 240, calFat: 130, fat: 14, sat: 3, trans: 0, chol: 40, sod: 630, carb: 12, fib: 0.5, sug: 8, prot: 17, wokSmart: true, regional: true },
+      { id: 'k-crispy-shrimp', name: 'Crispy Shrimp (Kids)', cat: 'Seafood', serv: 'Kids Portion', cal: 170, calFat: 80, fat: 8, sat: 1.5, trans: 0, chol: 40, sod: 520, carb: 17, fib: 1, sug: 1, prot: 6 },
+      { id: 'k-honey-walnut', name: 'Honey Walnut Shrimp (Kids)', cat: 'Seafood', serv: 'Kids Portion', cal: 200, calFat: 110, fat: 13, sat: 2, trans: 0, chol: 55, sod: 240, carb: 14, fib: 1, sug: 5, prot: 7 },
+      { id: 'k-golden-shrimp', name: 'Golden Treasure Shrimp* (Kids)', cat: 'Seafood', serv: '5 oz', cal: 360, calFat: 160, fat: 18, sat: 3, trans: 0, chol: 100, sod: 440, carb: 35, fib: 2, sug: 14, prot: 14, regional: true },
+      { id: 'k-ginger-fish', name: 'Steamed Ginger Fish* (Kids)', cat: 'Seafood', serv: '2 oz', cal: 70, calFat: 35, fat: 4, sat: 1, trans: 0, chol: 15, sod: 660, carb: 3, fib: 0, sug: 2, prot: 5, regional: true },
+
+      // KIDS BEVERAGES (12 oz)
+      { id: 'k-bev-pepsi', name: 'Pepsi® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 130, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 35, carb: 37, fib: 0, sug: 35, prot: 0 },
+      { id: 'k-bev-diet-pepsi', name: 'Diet Pepsi® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 0, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 35, carb: 0, fib: 0, sug: 0, prot: 0 },
+      { id: 'k-bev-mtn-dew', name: 'Mountain Dew® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 140, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 45, carb: 38, fib: 0, sug: 38, prot: 0 },
+      { id: 'k-bev-dr-pepper', name: 'Dr Pepper® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 113, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 39, carb: 30, fib: 0, sug: 30, prot: 0 },
+      { id: 'k-bev-mug', name: 'Mug Root Beer® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 130, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 20, carb: 34, fib: 0, sug: 34, prot: 0 },
+      { id: 'k-bev-sierra', name: 'Sierra Mist® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 130, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 25, carb: 35, fib: 0, sug: 35, prot: 0 },
+      { id: 'k-bev-brisk-peach', name: 'Lipton No Calorie Brisk Peach® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 0, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 90, carb: 0, fib: 0, sug: 0, prot: 0 },
+      { id: 'k-bev-brisk-rasp', name: 'Lipton Brisk Raspberry® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 110, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 35, carb: 28, fib: 0, sug: 28, prot: 0 },
+      { id: 'k-bev-sobe', name: 'Sobe Lean® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 0, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 35, carb: 0, fib: 0, sug: 0, prot: 0 },
+      { id: 'k-bev-punch', name: 'Tropicana Fruit Punch® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 140, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 35, carb: 39, fib: 0, sug: 39, prot: 0 },
+      { id: 'k-bev-lem', name: 'Tropicana Lemonade® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 130, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 140, carb: 35, fib: 0, sug: 35, prot: 0 },
+      { id: 'k-bev-pink-lem', name: 'Tropicana Pink Lemonade® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 130, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 140, carb: 35, fib: 0, sug: 35, prot: 0 },
+      { id: 'k-bev-tea', name: 'China Mist Iced Tea® (Kids)', cat: 'Beverages', serv: '12 oz', cal: 0, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 0, carb: 0, fib: 0, sug: 0, prot: 0 },
+    ];
+
+    const ALL_ITEMS_MAP = new Map();
+    [...REGULAR_MENU, ...KIDS_MENU].forEach(item => ALL_ITEMS_MAP.set(item.id, item));
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      mode: 'regular',      // 'regular' | 'kids'
+      category: 'All',
+      quickFilter: 'all',
+      search: '',
+      meal: {}              // { itemId: quantity (supports 0.5 increments) }
+    };
+
+    const CATEGORIES_REGULAR = ['All', 'Sides', 'Veggies', 'Chicken', 'Chicken Breast', 'Beef', 'Pork', 'Seafood', 'Appetizers', 'Soup', 'Sauces & Cookies', 'Beverages'];
+    const CATEGORIES_KIDS = ['All', 'Sides', 'Veggies', 'Chicken', 'Chicken Breast', 'Beef', 'Pork', 'Seafood', 'Beverages'];
+
+    // =========================================================================
+    // 3. CORE RENDER FUNCTIONS
+    // =========================================================================
+    function getActiveDataset() {
+      return state.mode === 'regular' ? REGULAR_MENU : KIDS_MENU;
+    }
+
+    function renderCategoryTabs() {
+      const cats = state.mode === 'regular' ? CATEGORIES_REGULAR : CATEGORIES_KIDS;
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = cats.map(cat => {
+        const active = state.category === cat;
+        return `<button type="button" onclick="setCategory('${cat}')" class="whitespace-nowrap px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors ${
+          active ? 'bg-panda-red text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+      return getActiveDataset().filter(item => {
+        if (state.category !== 'All' && item.cat !== state.category) return false;
+        if (q && !item.name.toLowerCase().includes(q) && !item.cat.toLowerCase().includes(q)) return false;
+        if (state.quickFilter === 'woksmart' && !(item.wokSmart || (item.cal <= 300 && item.prot >= 8))) return false;
+        if (state.quickFilter === 'highprotein' && item.prot < 15) return false;
+        if (state.quickFilter === 'lowcal' && item.cal > 250) return false;
+        if (state.quickFilter === 'lowcarb' && item.carb > 20) return false;
+        if (state.quickFilter === 'spicy' && !item.spicy) return false;
+        return true;
+      });
+    }
+
+    function renderMenuGrid() {
+      const items = getFilteredItems();
+      const grid = document.getElementById('menu-grid');
+      const empty = document.getElementById('empty-state');
+      const countEl = document.getElementById('results-count');
+
+      countEl.textContent = `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'} (${state.mode === 'regular' ? 'Regular Menu' : 'Panda Kids'})`;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map(item => {
+        const qty = state.meal[item.id] || 0;
+        const isSelected = qty > 0;
+        const badges = [];
+        if (item.wokSmart) badges.push(`<span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-emerald-100 text-emerald-800">Wok Smart™</span>`);
+        if (item.spicy) badges.push(`<span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-orange-100 text-orange-800">🌶️ Spicy</span>`);
+        if (item.regional) badges.push(`<span class="px-2 py-0.5 text-[10px] font-bold rounded-md bg-gray-100 text-gray-600">*Regional/LTO</span>`);
+
+        return `
+          <div class="bg-white rounded-2xl border ${isSelected ? 'border-panda-red ring-1 ring-panda-red/20' : 'border-gray-200'} p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-charcoal text-sm sm:text-base leading-snug">${item.name}</h3>
+                  <p class="text-xs text-gray-400 mt-0.5">${item.cat} &bull; ${item.serv}</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="text-base font-black text-charcoal">${item.cal}</span>
+                  <span class="block text-[10px] font-semibold text-gray-400 uppercase">cal</span>
+                </div>
+              </div>
+
+              ${badges.length ? `<div class="flex flex-wrap gap-1.5 mt-2">${badges.join('')}</div>` : ''}
+
+              <!-- Quick Macro Strip -->
+              <div class="grid grid-cols-4 gap-1.5 mt-3 pt-3 border-t border-gray-100 text-center">
+                <div class="bg-gray-50 rounded-lg py-1">
+                  <span class="block text-[10px] text-gray-400 font-medium">Prot</span>
+                  <span class="text-xs font-bold text-emerald-700">${item.prot}g</span>
+                </div>
+                <div class="bg-gray-50 rounded-lg py-1">
+                  <span class="block text-[10px] text-gray-400 font-medium">Carb</span>
+                  <span class="text-xs font-bold text-charcoal">${item.carb}g</span>
+                </div>
+                <div class="bg-gray-50 rounded-lg py-1">
+                  <span class="block text-[10px] text-gray-400 font-medium">Fat</span>
+                  <span class="text-xs font-bold text-charcoal">${item.fat}g</span>
+                </div>
+                <div class="bg-surface2 rounded-lg py-1">
+                  <span class="block text-[10px] text-ink3 font-medium">Sod</span>
+                  <span class="text-xs font-bold ${item.sod >= 800 ? 'text-crit' : 'text-charcoal'}">${item.sod}mg</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Add / Inline Quantity Controls -->
+            <div class="pt-1">
+              ${!isSelected ? `
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="updateQty('${item.id}', 1)" class="flex-1 py-2 px-3 rounded-xl bg-panda-light hover:bg-panda-red text-panda-red hover:text-white text-xs font-bold transition-colors">
+                    + Add to Meal
+                  </button>
+                  <button type="button" onclick="updateQty('${item.id}', 0.5)" title="Add Half Serving (0.5x)" class="py-2 px-3 rounded-xl bg-gray-100 hover:bg-charcoal text-charcoal hover:text-white text-xs font-bold transition-colors">
+                    + ½
+                  </button>
+                </div>
+              ` : `
+                <div class="flex items-center justify-between gap-1.5 bg-panda-light/70 p-1.5 rounded-xl border border-panda-red/20">
+                  <div class="flex items-center gap-1">
+                    <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-charcoal hover:bg-gray-100 font-bold text-sm shadow-sm flex items-center justify-center">−</button>
+                    <button type="button" onclick="setExactQty('${item.id}', 0.5)" class="px-2 h-7 rounded-lg ${qty === 0.5 ? 'bg-panda-red text-white' : 'bg-white text-charcoal hover:bg-gray-100'} font-bold text-xs shadow-sm">½</button>
+                    <span class="px-2 text-xs font-extrabold text-charcoal">${formatQty(qty)}x</span>
+                    <button type="button" onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white text-charcoal hover:bg-gray-100 font-bold text-sm shadow-sm flex items-center justify-center">+</button>
+                  </div>
+                  <button type="button" onclick="setExactQty('${item.id}', 0)" title="Remove item" class="w-7 h-7 rounded-lg text-gray-400 hover:text-panda-red hover:bg-white flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSummary() {
+      const totals = { cal: 0, calFat: 0, fat: 0, sat: 0, trans: 0, chol: 0, sod: 0, carb: 0, fib: 0, sug: 0, prot: 0 };
+      const entries = Object.entries(state.meal).filter(([, qty]) => qty > 0);
+
+      entries.forEach(([id, qty]) => {
+        const item = ALL_ITEMS_MAP.get(id);
+        if (!item) return;
+        totals.cal += item.cal * qty;
+        totals.calFat += item.calFat * qty;
+        totals.fat += item.fat * qty;
+        totals.sat += item.sat * qty;
+        totals.trans += item.trans * qty;
+        totals.chol += item.chol * qty;
+        totals.sod += item.sod * qty;
+        totals.carb += item.carb * qty;
+        totals.fib += item.fib * qty;
+        totals.sug += item.sug * qty;
+        totals.prot += item.prot * qty;
+      });
+
+      const r = (n) => Math.round(n);
+      const r1 = (n) => Math.round(n * 10) / 10;
+
+      // Headline & Mobile Bar
+      document.getElementById('total-cal').textContent = r(totals.cal).toLocaleString();
+      document.getElementById('mob-cal').textContent = r(totals.cal).toLocaleString();
+      document.getElementById('mob-prot').textContent = `${r(totals.prot)}g P`;
+      document.getElementById('mob-carb').textContent = `${r(totals.carb)}g C`;
+      document.getElementById('mob-fat').textContent = `${r(totals.fat)}g F`;
+      document.getElementById('mob-count').textContent = entries.length;
+      document.getElementById('item-count-badge').textContent = `${entries.length} ${entries.length === 1 ? 'item' : 'items'}`;
+
+      // Macro Cards
+      document.getElementById('macro-prot').textContent = `${r1(totals.prot)}g`;
+      document.getElementById('macro-carb').textContent = `${r1(totals.carb)}g`;
+      document.getElementById('macro-fat').textContent = `${r1(totals.fat)}g`;
+
+      // Macro Calorie Percentages (4 cal/g prot, 4 cal/g carb, 9 cal/g fat)
+      const pCal = totals.prot * 4;
+      const cCal = totals.carb * 4;
+      const fCal = totals.fat * 9;
+      const mTotal = pCal + cCal + fCal;
+      const pPct = mTotal > 0 ? Math.round((pCal / mTotal) * 100) : 0;
+      const cPct = mTotal > 0 ? Math.round((cCal / mTotal) * 100) : 0;
+      const fPct = mTotal > 0 ? Math.max(0, 100 - pPct - cPct) : 0;
+
+      document.getElementById('pct-prot').textContent = `${pPct}%`;
+      document.getElementById('pct-carb').textContent = `${cPct}%`;
+      document.getElementById('pct-fat').textContent = `${fPct}%`;
+      document.getElementById('bar-prot').style.width = `${pPct}%`;
+      document.getElementById('bar-carb').style.width = `${cPct}%`;
+      document.getElementById('bar-fat').style.width = `${fPct}%`;
+
+      // Sodium Alert (> 2300mg)
+      const sodAlert = document.getElementById('sodium-alert');
+      if (totals.sod > 2300) {
+        sodAlert.classList.remove('hidden');
+        sodAlert.classList.add('flex');
+      } else {
+        sodAlert.classList.add('hidden');
+        sodAlert.classList.remove('flex');
+      }
+
+      // FDA Nutrition Facts Label (%DV based on FDA 2,000 cal reference: Fat 78g, Sat 20g, Chol 300mg, Sod 2300mg, Carb 275g, Fib 28g)
+      document.getElementById('nf-cal').textContent = r(totals.cal);
+      document.getElementById('nf-calfat').textContent = r(totals.calFat);
+      document.getElementById('nf-fat').textContent = `${r1(totals.fat)}g`;
+      document.getElementById('dv-fat').textContent = `${r((totals.fat / 78) * 100)}%`;
+      document.getElementById('nf-sat').textContent = `${r1(totals.sat)}g`;
+      document.getElementById('dv-sat').textContent = `${r((totals.sat / 20) * 100)}%`;
+      document.getElementById('nf-trans').textContent = `${r1(totals.trans)}g`;
+      document.getElementById('nf-chol').textContent = `${r(totals.chol)}mg`;
+      document.getElementById('dv-chol').textContent = `${r((totals.chol / 300) * 100)}%`;
+      document.getElementById('nf-sod').textContent = `${r(totals.sod)}mg`;
+      const dvSodEl = document.getElementById('dv-sod');
+      dvSodEl.textContent = `${r((totals.sod / 2300) * 100)}%`;
+      dvSodEl.className = totals.sod > 2300 ? 'text-crit font-black' : '';
+      document.getElementById('nf-carb').textContent = `${r1(totals.carb)}g`;
+      document.getElementById('dv-carb').textContent = `${r((totals.carb / 275) * 100)}%`;
+      document.getElementById('nf-fib').textContent = `${r1(totals.fib)}g`;
+      document.getElementById('dv-fib').textContent = `${r((totals.fib / 28) * 100)}%`;
+      document.getElementById('nf-sug').textContent = `${r1(totals.sug)}g`;
+      document.getElementById('nf-prot').textContent = `${r1(totals.prot)}g`;
+
+      // Itemized Meal List
+      const listEl = document.getElementById('meal-items-list');
+      if (entries.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-gray-400 italic py-3 text-center bg-gray-50 rounded-xl">No items added yet. Click "+ Add" on any menu item or pick a quick preset above.</p>`;
+      } else {
+        listEl.innerHTML = entries.map(([id, qty]) => {
+          const item = ALL_ITEMS_MAP.get(id);
+          return `
+            <div class="flex items-center justify-between gap-2 bg-gray-50 px-3 py-2 rounded-xl border border-gray-100">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-charcoal truncate">${item.name}</p>
+                <p class="text-[11px] text-gray-500">${formatQty(qty)}x &bull; ${r(item.cal * qty)} cal &bull; ${r1(item.prot * qty)}g P</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="updateQty('${id}', -0.5)" class="w-6 h-6 rounded-md bg-white border border-gray-200 text-xs font-bold hover:bg-gray-100">−</button>
+                <button type="button" onclick="updateQty('${id}', 0.5)" class="w-6 h-6 rounded-md bg-white border border-gray-200 text-xs font-bold hover:bg-gray-100">+</button>
+                <button type="button" onclick="setExactQty('${id}', 0)" class="w-6 h-6 rounded-md text-gray-400 hover:text-panda-red text-xs font-bold">&times;</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // 4. INTERACTION HANDLERS
+    // =========================================================================
+    function formatQty(q) {
+      return q === 0.5 ? '½' : (Number.isInteger(q) ? q : q.toFixed(1));
+    }
+
+    function setMenuMode(mode) {
+      state.mode = mode;
+      state.category = 'All';
+      const regBtn = document.getElementById('btn-mode-regular');
+      const kidsBtn = document.getElementById('btn-mode-kids');
+      if (mode === 'regular') {
+        regBtn.className = 'px-4 py-2 text-sm font-bold rounded-lg bg-panda-red text-white shadow-sm transition-all';
+        kidsBtn.className = 'px-4 py-2 text-sm font-bold rounded-lg text-gray-600 hover:text-charcoal transition-all';
+      } else {
+        kidsBtn.className = 'px-4 py-2 text-sm font-bold rounded-lg bg-panda-red text-white shadow-sm transition-all';
+        regBtn.className = 'px-4 py-2 text-sm font-bold rounded-lg text-gray-600 hover:text-charcoal transition-all';
+      }
+      renderCategoryTabs();
+      renderMenuGrid();
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      renderCategoryTabs();
+      renderMenuGrid();
+    }
+
+    function setQuickFilter(filter) {
+      state.quickFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = `filter-pill px-3 py-1.5 text-xs font-semibold rounded-full transition-colors ${
+          active ? 'bg-charcoal text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+        }`;
+      });
+      renderMenuGrid();
+    }
+
+    function handleSearch(val) {
+      state.search = val;
+      renderMenuGrid();
+    }
+
+    function resetFilters() {
+      state.category = 'All';
+      state.quickFilter = 'all';
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      setQuickFilter('all');
+      renderCategoryTabs();
+      renderMenuGrid();
+    }
+
+    function updateQty(id, delta) {
+      const current = state.meal[id] || 0;
+      const next = Math.max(0, Math.round((current + delta) * 2) / 2);
+      if (next <= 0) delete state.meal[id];
+      else state.meal[id] = next;
+      renderMenuGrid();
+      renderSummary();
+    }
+
+    function setExactQty(id, qty) {
+      if (qty <= 0) delete state.meal[id];
+      else state.meal[id] = qty;
+      renderMenuGrid();
+      renderSummary();
+    }
+
+    function clearMeal() {
+      state.meal = {};
+      renderMenuGrid();
+      renderSummary();
+      showToast('Meal cleared');
+    }
+
+    function applyPreset(type) {
+      setMenuMode('regular');
+      state.meal = {};
+      if (type === 'bowl') {
+        state.meal['r-chow-mein'] = 1;
+        state.meal['r-orange-chk'] = 1;
+        showToast('Loaded Bowl Preset (Chow Mein + Orange Chicken)');
+      } else if (type === 'plate') {
+        state.meal['r-chow-mein'] = 0.5;
+        state.meal['r-fried-rice'] = 0.5;
+        state.meal['r-orange-chk'] = 1;
+        state.meal['r-broccoli-beef'] = 1;
+        showToast('Loaded Plate Preset (½ Chow Mein, ½ Fried Rice + 2 Entrees)');
+      } else if (type === 'bigger') {
+        state.meal['r-white-rice'] = 1;
+        state.meal['r-grilled-teriyaki'] = 1;
+        state.meal['r-kung-pao'] = 1;
+        state.meal['r-string-bean'] = 1;
+        showToast('Loaded Bigger Plate Preset (1 Side + 3 Wok Smart™ Entrees)');
+      }
+      renderMenuGrid();
+      renderSummary();
+    }
+
+    function copyMealBreakdown() {
+      const entries = Object.entries(state.meal).filter(([, qty]) => qty > 0);
+      if (entries.length === 0) {
+        showToast('Add items to your meal first!');
+        return;
+      }
+      let lines = ['Panda Express Meal Breakdown (EatOutNutrition.com)', '--------------------------------------------------'];
+      entries.forEach(([id, qty]) => {
+        const it = ALL_ITEMS_MAP.get(id);
+        lines.push(`• ${formatQty(qty)}x ${it.name}: ${Math.round(it.cal * qty)} cal | ${Math.round(it.prot * qty)}g P | ${Math.round(it.carb * qty)}g C | ${Math.round(it.fat * qty)}g F`);
+      });
+      lines.push('--------------------------------------------------');
+      lines.push(`TOTAL: ${document.getElementById('nf-cal').textContent} cal | Protein: ${document.getElementById('nf-prot').textContent} | Carbs: ${document.getElementById('nf-carb').textContent} | Fat: ${document.getElementById('nf-fat').textContent} | Sodium: ${document.getElementById('nf-sod').textContent}`);
+
+      const text = lines.join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Meal breakdown copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Initialize App
+    renderCategoryTabs();
+    renderMenuGrid();
+    renderSummary();
+  </script>
+  <script src="../ui.js"></script>
+</body>
+</html>
