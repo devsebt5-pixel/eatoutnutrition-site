@@ -1,0 +1,59 @@
+# EatOutNutrition
+
+> Free, ingredient-level restaurant nutrition calculators built directly from each chain's own published nutrition data — calculate exact calories, protein, carbs, fat, saturated fat, cholesterol, sodium, fiber, and sugar for custom orders with no signup required.
+
+EatOutNutrition models restaurant menus at the individual ingredient, bread, scoop, sauce, and topping level rather than relying on rough menu averages. Selecting or removing any component recalculates full nutrition totals in real time in the browser.
+
+EatOutNutrition is an independent tool and is not affiliated with, endorsed by, or connected to Chick-fil-A, Inc., Jersey Mike's Franchise Systems, Inc., Chipotle Mexican Grill, Inc., or Five Guys Enterprises, LLC.
+
+## Nutrition Calculators
+
+- [EatOutNutrition Home](https://eatoutnutrition.com/): Hub linking to all restaurant nutrition calculators and overview FAQs.
+- [Jersey Mike's Nutrition Calculator](https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/): Ingredient-level calculator covering 85 menu items and 193 ingredients across Mini, Regular, Giant, Wrap, and Bowl (Sub in a Tub) formats, including bread swaps, Mike's Way, sides, drinks, allergen filters, compare tray, and sortable full-menu table.
+- [Chipotle Nutrition Calculator](https://eatoutnutrition.com/chipotle-nutrition-calculator/): Scoop-by-scoop calculator across 6 formats (Burrito, Burrito Bowl, Salad, Tacos, Kids Build Your Own, Kids Quesadilla) and 51 ingredients, including double/extra scoops, sides, drinks, allergen filters, and compare tray.
+- [Five Guys Nutrition Calculator](https://eatoutnutrition.com/five-guys-nutrition-calculator/): Build-your-order calculator for burgers and hot dogs with customizable patty/dog counts, bun or lettuce-wrap/no-bun options, cheese, bacon, fried egg, 9 toppings, 6 sauces, and 4 fry sizes (Five Guys style and Cajun style).
+- [Chick-fil-A Nutrition Calculator](https://eatoutnutrition.com/chick-fil-a/): Interactive Chick-fil-A nutrition calculator and estimated 2026 menu prices across entrees, breakfast, salads, wraps, sides, sauces, drinks, and treats, with gluten-free and dietary filters.
+
+## Jersey Mike's Diet Guides
+
+- [Keto & Low-Carb at Jersey Mike's](https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/low-carb/): Every Jersey Mike's sub in a tub ranked by net carbs, showing what dropping the bread saves.
+- [High-Protein Orders at Jersey Mike's](https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/high-protein/): Menu items ranked by protein per 100 calories from published per-ingredient data.
+- [Lowest-Sodium Orders at Jersey Mike's](https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/low-sodium/): Subs ranked by sodium alongside sub-in-a-tub comparisons.
+- [Gluten-Free at Jersey Mike's](https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/gluten-free/): Builds with no wheat-flagged ingredients and how the gluten-free bread option changes nutrition totals.
+- [Vegetarian Options at Jersey Mike's](https://eatoutnutrition.com/jersey-mikes-nutrition-calculator/vegetarian/): Meat-free builds as served and how to customize vegetarian orders.
+
+## Chipotle Diet Guides
+
+- [Keto & Low-Carb at Chipotle](https://eatoutnutrition.com/chipotle-nutrition-calculator/low-carb/): Ingredients ranked by net carbs plus sample keto bowl builds with exact totals.
+- [High-Protein Orders at Chipotle](https://eatoutnutrition.com/chipotle-nutrition-calculator/high-protein/): Ingredients ranked by protein per 100 calories plus high-protein bowl builds.
+- [Lowest-Sodium Orders at Chipotle](https://eatoutnutrition.com/chipotle-nutrition-calculator/low-sodium/): Ingredients ranked by sodium with low-sodium bowl vs. typical burrito comparisons.
+- [Gluten-Free at Chipotle](https://eatoutnutrition.com/chipotle-nutrition-calculator/gluten-free/): Gluten-containing vs. wheat-free ingredients and sample gluten-free builds.
+- [Vegetarian & Vegan at Chipotle](https://eatoutnutrition.com/chipotle-nutrition-calculator/vegetarian/): Vegetarian and vegan ingredient breakdown with calculated sofritas and cheese-and-beans bowls.
+
+## Chick-fil-A Menu & Diet Guides
+
+- [Chick-fil-A Menu & Prices (2026)](https://eatoutnutrition.com/chick-fil-a/menu-prices/): Complete Chick-fil-A menu with estimated 2026 US average prices, calories, protein, carbs, and sodium, plus gluten-free, high-protein, and under-400-calorie filters.
+- [Chick-fil-A Breakfast Menu, Hours & Calories](https://eatoutnutrition.com/chick-fil-a/breakfast/): Breakfast hours, estimated 2026 prices, and macro breakdowns for Chicken Biscuits, Chick-n-Minis, Egg White Grill, and breakfast sides.
+- [Chick-fil-A Sauces & Dressings Guide](https://eatoutnutrition.com/chick-fil-a/sauces/): Every Chick-fil-A dipping sauce and salad dressing compared by calories, fat, sugar, sodium, and gluten-free status.
+- [Chick-fil-A Drinks, Milkshakes & Desserts](https://eatoutnutrition.com/chick-fil-a/drinks-and-treats/): Sugar grams, calories, and estimated prices across Lemonade, Sunjoy, Frosted Lemonade, Milkshakes, Cookies, and Brownies.
+- [Chick-fil-A Salads & Wraps](https://eatoutnutrition.com/chick-fil-a/salads-and-wraps/): Salad and Cool Wrap macro breakdowns with dressing toggle comparisons.
+- [Chick-fil-A Catering Menu Prices & Cost Estimator](https://eatoutnutrition.com/chick-fil-a/catering/): Catering cost, cost per person, and calories per guest for Nugget Trays, Cool Wrap Trays, Mac & Cheese, and Gallon Beverages.
+- [Chick-fil-A Gluten-Free Menu & Allergen Guide](https://eatoutnutrition.com/chick-fil-a/gluten-free/): Gluten-free menu items including Grilled Nuggets, Waffle Potato Fries, Salads, Fruit Cup, and gluten-free sauces.
+- [Chick-fil-A Keto & Low-Carb Menu](https://eatoutnutrition.com/chick-fil-a/keto-low-carb/): Low-carb Chick-fil-A orders at 15g carbs or less, including Grilled Nuggets, low-carb dressings, and no-bun sandwich options.
+- [Chick-fil-A High-Protein Menu](https://eatoutnutrition.com/chick-fil-a/high-protein/): High-protein Chick-fil-A options with 30g+ protein per serving.
+- [Chick-fil-A Low-Sodium Menu](https://eatoutnutrition.com/chick-fil-a/low-sodium/): Lowest-sodium Chick-fil-A options under 700mg sodium, including 8-count Grilled Nuggets, Waffle Fries, Market Salad, and lower-sodium sauces.
+- [Chick-fil-A Secret Menu Hacks](https://eatoutnutrition.com/chick-fil-a/secret-menu/): Popular Chick-fil-A secret menu customizations with exact calories, protein, estimated prices, and pre-loaded calculator builds.
+- [Chick-fil-A Seasonal Menu (2026–2027)](https://eatoutnutrition.com/chick-fil-a/seasonal-menu/): Limited-time seasonal items including Peach Milkshake, Cherry Berry drinks, Pretzel Cheddar Club, Chicken Tortilla Soup, and Peppermint Chip Milkshake.
+
+## Guides & FAQ
+
+- [EatOutNutrition Blog](https://eatoutnutrition.com/blog/): Data-driven guides to eating well at fast food chains using published nutrition figures.
+- [Healthiest Fast Food Options: 25 Best Orders (2026)](https://eatoutnutrition.com/blog/healthy-fast-food-options/): Guide to 25 lower-calorie, high-protein fast food orders across Chipotle, Jersey Mike's, Subway, Five Guys, and other chains with calories, protein, carbs, sodium, and swaps.
+- [Calorie Calculator FAQ](https://eatoutnutrition.com/faq/): Plain-English answers to 21 common questions on daily calorie needs, maintenance calories (TDEE), calorie deficits, bulking, macros, pregnancy, and breastfeeding.
+
+## Optional
+
+- [About EatOutNutrition](https://eatoutnutrition.com/about/): Mission, data-sourcing methodology, and how ingredient-level totals are verified against published chain figures.
+- [Contact](https://eatoutnutrition.com/contact/): Contact details for data corrections, new restaurant requests, partnerships, and privacy inquiries.
+- [Privacy Policy](https://eatoutnutrition.com/privacy-policy/): Information on analytics, advertising cookies, and privacy choices.
+- [Terms of Service](https://eatoutnutrition.com/terms-of-service/): Terms governing the use of EatOutNutrition.
